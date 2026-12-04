@@ -31,7 +31,7 @@ Les photos de la carte sont générées par IA, sauf les boissons Coca-Cola, Coc
 - Coca-Cola Zero : « 2 cans of Coca-Cola Zero Sugar 20220124 », Solomon203, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:2_cans_of_Coca-Cola_Zero_Sugar_20220124.jpg). L'image dérivée `img/menu/coca-cola-zero.webp` est diffusée sous la même licence.
 - Orangina : « 025l MW Orangina Original », CF496233, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://commons.wikimedia.org/wiki/File:025l_MW_Orangina_Original.png)
 - Ice tea : « Soguk bir cay », Birbayi1, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:Soguk_bir_cay.jpg). L'image dérivée `img/menu/ice-tea.webp` est diffusée sous la même licence.
-- Bières : « AsahiSuperDry.jpg » et « TsingtaoBeer.jpg », [CC0](https://creativecommons.org/publicdomain/zero/1.0/), sources [Asahi](https://commons.wikimedia.org/wiki/File:AsahiSuperDry.jpg) et [Tsingtao](https://commons.wikimedia.org/wiki/File:TsingtaoBeer.jpg)
+- Bières : « AsahiSuperDry.jpg » et « TsingtaoBeer.jpg », Miguel Andrade, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), sources [Asahi](https://commons.wikimedia.org/wiki/File:AsahiSuperDry.jpg) et [Tsingtao](https://commons.wikimedia.org/wiki/File:TsingtaoBeer.jpg)
 
 Les marques citées appartiennent à leurs propriétaires.
 
