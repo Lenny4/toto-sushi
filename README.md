@@ -12,7 +12,14 @@ Proposition de refonte moderne du site de **Toto Sushi**, restaurant japonais au
 - Infos pratiques en 3 tuiles et plan Google Maps
 - Responsive, accessible, données structurées schema.org `Restaurant`
 
-Photos, logo et carte proviennent du site actuel du restaurant. Il s'agit d'un concept de refonte non officiel.
+Les photos de la carte sont générées par IA (OpenAI `gpt-image-2.6-sunburst`) à partir de la description de chaque plat, avec un style uniforme (fond noir, assiette noire, vue à 45°). Elles sont non contractuelles. Le logo, les photos de la galerie et la carte proviennent du site actuel du restaurant. Il s'agit d'un concept de refonte non officiel.
+
+### Régénérer les photos
+```bash
+export OPENAI_API_KEY=...
+python3 tools/generate_photos.py --model gpt-image-2.6-sunburst --only A5 D2 --force   # plats choisis
+python3 tools/finalize_photos.py                                                        # miniatures + liens dans js/menu.js
+```
 
 ## Stack
 HTML, CSS et JavaScript (modules ES), sans dépendance ni build.
@@ -22,6 +29,8 @@ index.html
 css/style.css
 js/menu.js   ← la carte (modifier ici les plats et les prix)
 js/main.js
+img/menu/     ← photos des plats (1536 px) et sm/ (640 px)
+tools/        ← scripts de génération des photos
 ```
 
 ## Lancer en local

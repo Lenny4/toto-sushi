@@ -6,7 +6,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const fmt = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 const norm = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const img = (id, w, h) => `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_80,enc_auto/plat.jpg`;
+const SM = (k) => `img/menu/sm/${k}.webp`;
+const LG = (k) => `img/menu/${k}.webp`;
+const SRCSET = (k) => `${SM(k)} 640w, ${LG(k)} 1536w`;
 
 function highlight(text, q) {
   if (!q) return esc(text);
@@ -26,7 +28,7 @@ $("[data-signatures]").innerHTML = sigs
   .map(
     (d) => `
     <button class="sig" data-id="${d.id}">
-      <img loading="lazy" src="${img(d.i, 640, 800)}" srcset="${img(d.i, 420, 525)} 420w, ${img(d.i, 840, 1050)} 840w" sizes="(max-width: 760px) 80vw, 420px" alt="${esc(d.n)}" />
+      <img loading="lazy" src="${SM(d.i)}" srcset="${SRCSET(d.i)}" sizes="(max-width: 760px) 80vw, 420px" alt="${esc(d.n)}" />
       <div class="sig__info"><h3>${esc(d.n)}</h3><span class="price">${fmt.format(d.p)}</span></div>
     </button>`
   )
@@ -52,7 +54,7 @@ const card = (d, q) => `
   <button class="card" data-id="${d.id}">
     ${
       d.i
-        ? `<div class="card__img"><img loading="lazy" src="${img(d.i, 480, 360)}" srcset="${img(d.i, 320, 240)} 320w, ${img(d.i, 640, 480)} 640w" sizes="(max-width: 760px) 50vw, 300px" alt="${esc(d.n)}" onload="this.classList.add('is-loaded')" />`
+        ? `<div class="card__img"><img loading="lazy" src="${SM(d.i)}" srcset="${SRCSET(d.i)}" sizes="(max-width: 760px) 50vw, 300px" alt="${esc(d.n)}" onload="this.classList.add('is-loaded')" />`
         : `<div class="card__img card__img--empty">寿`
     }
       ${d.c ? `<span class="card__code">${esc(d.c)}</span>` : ""}
@@ -113,7 +115,7 @@ function openDish(id) {
   const d = DISHES[id];
   const im = $("[data-dish-img]");
   im.hidden = !d.i;
-  if (d.i) { im.src = img(d.i, 1120, 840); im.alt = d.n; }
+  if (d.i) { im.src = LG(d.i); im.alt = d.n; }
   $("[data-dish-code]").textContent = d.c || "";
   $("[data-dish-name]").textContent = d.n;
   $("[data-dish-desc]").textContent = d.d || "";
