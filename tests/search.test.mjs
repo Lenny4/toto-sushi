@@ -385,6 +385,27 @@ for (const c of CASES) {
   if (!missing.length && !tooMany && !bad.length) ok++;
   else fails.push(`✗ « ${c.q} » → ${ids.length} résultat(s)${missing.length ? ` · manque ${missing.join(", ")}` : ""}${tooMany ? ` · trop (max ${c.max}) : ${[...got].slice(0, 8).join(", ")}…` : ""}${bad.length ? ` · ne devrait pas avoir ${bad.join(", ")}` : ""}`);
 }
+// ——— Classement : les premiers résultats doivent être les plus évidents ———
+const TOP = [
+  ["saumon", 3, ["SA1", "S1", "M13", "M14", "M2", "M6", "M21", "M27", "Y6", "C1", "C3", "08", "07", "F2"]],
+  ["salmon", 3, ["SA1", "S1", "M13", "M14", "M2", "M6", "M21", "M27", "Y6", "C1", "C3", "08", "07", "F2"]],
+  ["sashimi", 2, ["SA1", "SA2", "SA3", "SA4", "SA5", "A1", "A22", "A19", "A23", "bento-sashimi"]],
+  ["gyoza", 2, ["V3", "V4", "bento-gyoza"]],
+  ["california", 3, ["A", "B", "C", "D", "G", "M25", "M26", "D2"]],
+  ["poulet", 2, ["Y1", "Y2", "Y3", "C5", "C6", "NP", "V4", "M30"]],
+  ["thé", 1, ["ice-tea"]],
+  ["coca", 2, ["coca-cola", "coca-cola-zero"]],
+  ["edamame", 1, ["E3"]],
+  ["三文鱼", 3, ["SA1", "S1", "M13", "M14", "M2", "M6", "M21", "M27", "Y6", "C1", "C3", "08", "07", "F2"]],
+  ["dessert", 3, ["D4", "D5", "D6"]],
+];
+for (const [q, n, allowed] of TOP) {
+  const top = [...search(index, q).keys()].slice(0, n).map(label);
+  const wrong = top.filter((t) => !allowed.includes(t));
+  CASES.push(0);
+  if (wrong.length) fails.push(`✗ classement « ${q} » : premiers résultats ${top.join(", ")}`);
+  else ok++;
+}
 console.log(fails.join("\n"));
 console.log(`\n${ok}/${CASES.length} recherches correctes`);
 process.exit(fails.length ? 1 : 0);

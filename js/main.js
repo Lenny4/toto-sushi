@@ -14,17 +14,22 @@ const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Toto%20Sushi%2
 document.querySelectorAll("[data-order]").forEach((a) => (a.href = ORDER_URL));
 document.querySelectorAll("[data-maps]").forEach((a) => (a.href = MAPS_URL));
 
-const SM = (k) => `img/menu/sm/${k}.webp`;
-const LG = (k) => `img/menu/${k}.webp`;
+// Racine du site (fonctionne aussi depuis les pages /en/, /zh/…)
+const ROOT = new URL("../", import.meta.url).href;
+const SM = (k) => `${ROOT}img/menu/sm/${k}.webp`;
+const LG = (k) => `${ROOT}img/menu/${k}.webp`;
 
 /* ---------- Langues ---------- */
 const LANGS = { fr: "Français", en: "English", zh: "中文", ja: "日本語", ko: "한국어", es: "Español", it: "Italiano", de: "Deutsch" };
 const LOCALE = { fr: "fr-FR", en: "en-GB", zh: "zh-Hans", ja: "ja-JP", ko: "ko-KR", es: "es-ES", it: "it-IT", de: "de-DE" };
 // Priorité : ?lang= dans l'adresse, puis le choix mémorisé, puis la langue du navigateur.
 // Au moindre doute, français.
+// Page d'une langue (/en/, /zh/…) : <html data-page-lang="en">
+const PAGE_LANG = document.documentElement.dataset.pageLang;
 function pickLang() {
   const q = new URLSearchParams(location.search).get("lang");
   if (LANGS[q]) return q;
+  if (LANGS[PAGE_LANG] && PAGE_LANG !== "fr") return PAGE_LANG;
   try { const saved = localStorage.getItem("lang"); if (LANGS[saved]) return saved; } catch {}
   const list = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map((l) => l.toLowerCase());
   const codes = list.map((l) => l.split("-")[0]);
@@ -40,7 +45,7 @@ function pickLang() {
   return first || "fr";
 }
 const cache = {};
-const loadLang = (l) => (cache[l] ||= fetch(`js/i18n/${l}.json`).then((r) => r.json()).then((d) => ({ ui: d.ui || {}, menu: d.menu || {} })));
+const loadLang = (l) => (cache[l] ||= fetch(`${ROOT}js/i18n/${l}.json`).then((r) => r.json()).then((d) => ({ ui: d.ui || {}, menu: d.menu || {} })));
 let lang = pickLang();
 let T = { ui: {}, menu: {} };
 let fmt;
@@ -131,7 +136,11 @@ function applyUI() {
 async function setLang(l, { remember = false } = {}) {
   T = await loadLang(l);
   lang = l;
-  if (remember) try { localStorage.setItem("lang", l); } catch {}
+  if (remember) {
+    try { localStorage.setItem("lang", l); } catch {}
+    // L'adresse suit la langue choisie (/en/, /zh/… ; le français est à la racine)
+    history.replaceState(null, "", `${ROOT}${l === "fr" ? "" : l + "/"}${location.hash}`);
+  }
   fmt = new Intl.NumberFormat(LOCALE[l], { style: "currency", currency: "EUR" });
   if (sheet.open) sheet.close();
   applyUI();
@@ -201,24 +210,48 @@ function loadAllLangs() {
   return (allLoading ||= Promise.all(Object.keys(LANGS).map(loadLang)).then(refreshIndex).then(() => input.value && filter(input.value)));
 }
 
+// Remet des éléments frères dans l'ordre donné (sans toucher aux autres enfants du parent)
+function reorder(els, key) {
+  if (els.length < 2) return;
+  const sorted = [...els].sort((a, b) => key(b) - key(a) || a._pos - b._pos);
+  if (sorted.every((el, i) => el === els[i])) return;
+  const anchor = els[els.length - 1].nextSibling, parent = els[0].parentNode;
+  sorted.forEach((el) => parent.insertBefore(el, anchor));
+}
+
 function filter(q) {
   const res = search(searchIndex, q);
+  const score = (id) => (res ? res.get(id) || 0 : 0);
   let total = 0;
-  $$("[data-cat]").forEach((cat) => {
-    let catCount = 0;
-    $$("[data-sub]", cat).forEach((sub) => {
-      let n = 0;
-      $$(".dish", sub).forEach((el) => {
+  const cats = $$("[data-cat]");
+  cats.forEach((cat, ci) => {
+    cat._pos ??= ci;
+    let catCount = 0, catBest = 0;
+    const subs = $$("[data-sub]", cat);
+    subs.forEach((sub, si) => {
+      sub._pos ??= si;
+      let n = 0, best = 0;
+      const dishes = $$(".dish", sub);
+      dishes.forEach((el) => {
+        el._pos ??= +el.dataset.id;
         const show = !res || res.has(+el.dataset.id);
         el.hidden = !show;
         n += show;
+        best = Math.max(best, score(+el.dataset.id));
       });
+      // Résultats de recherche : les plats les plus pertinents d'abord (ordre de la carte sinon)
+      reorder(dishes, (el) => score(+el.dataset.id));
+      sub._best = best;
       sub.hidden = n === 0;
       catCount += n;
+      catBest = Math.max(catBest, best);
     });
+    reorder(subs, (el) => el._best);
+    cat._best = catBest;
     cat.hidden = catCount === 0;
     total += catCount;
   });
+  reorder(cats, (el) => el._best);
   empty.hidden = total > 0;
 }
 

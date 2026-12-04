@@ -28,6 +28,12 @@ python3 tools/finalize_photos.py                                                
 Le site est disponible en 8 langues : français, anglais, chinois (simplifié), japonais, coréen, espagnol, italien et allemand.
 La langue est choisie automatiquement d'après le navigateur ; en cas de doute (langue non proposée, français parmi les langues du visiteur, seulement de l'anglais annoncé sur un appareil à l'heure de Paris, comme en navigation privée Chrome), c'est le français. Diagnostic : ajouter `?debuglang` à l'adresse. Le visiteur peut en changer avec le sélecteur à côté de « La carte » ; son choix est mémorisé. On peut aussi forcer une langue dans l'adresse : `?lang=zh`.
 
+Chaque langue a sa propre page, que Google indexe séparément et qui s'affiche dans la bonne langue quand on partage le lien : [/en/](https://lenny4.github.io/toto-sushi/en/), [/zh/](https://lenny4.github.io/toto-sushi/zh/), [/ja/](https://lenny4.github.io/toto-sushi/ja/), [/ko/](https://lenny4.github.io/toto-sushi/ko/), [/es/](https://lenny4.github.io/toto-sushi/es/), [/it/](https://lenny4.github.io/toto-sushi/it/), [/de/](https://lenny4.github.io/toto-sushi/de/). Le français est à la racine. Ces pages, les balises `hreflang`, l'aperçu de lien (Open Graph, image `img/og/toto-sushi.jpg`) et `sitemap.xml` sont générés à partir d'`index.html` :
+
+```sh
+python3 tools/build_pages.py
+```
+
 - Textes de l'interface en français : `js/i18n/fr.json`.
 - Traductions (interface + carte) : `js/i18n/<langue>.json`, générées par `tools/translate.py` à partir du français :
 
@@ -36,14 +42,16 @@ OPENAI_API_KEY=... python3 tools/translate.py          # toutes les langues
 OPENAI_API_KEY=... python3 tools/translate.py zh ja    # seulement certaines
 ```
 
-Après une modification de la carte (`js/menu.js`, `tools/descriptions.py`) ou de `js/i18n/fr.json`, relancer la traduction.
+Après une modification de la carte (`js/menu.js`, `tools/descriptions.py`) ou de `js/i18n/fr.json`, relancer la traduction, puis `tools/build_pages.py`. Après une modification d'`index.html`, relancer `tools/build_pages.py`.
 
 ## Recherche
 
 La recherche de la carte (`js/search.js`) tolère les fautes de frappe (« saumno », « califronia »), les accents, les pluriels, et comprend toutes les langues du site quelle que soit la langue affichée (« salmon », « lachs », « 三文鱼 », « 연어 » trouvent le saumon), ainsi que des synonymes (« veggie », « spicy », « poisson », « ramen »…).
 Synonymes et mots-clés (végétarien, épicé) : listes `GROUPS`, `EXPAND` et `TAGS` dans `js/search.js`.
 
-Tests (près de 350 recherches réalistes dans 8 langues, avec et sans fautes) :
+Les résultats sont classés par pertinence : plats dont le nom contient le mot cherché d'abord (« saumon » → sashimi saumon, sushi saumon…), puis les autres (menus qui en contiennent).
+
+Tests (près de 360 recherches réalistes dans 8 langues, avec et sans fautes) :
 
 ```sh
 node tests/search.test.mjs
@@ -62,6 +70,10 @@ Les photos de la carte sont générées par IA, sauf les boissons Coca-Cola, Coc
 La photo de la terrasse (`img/lieu/`) vient du site actuel du restaurant.
 
 Les marques citées appartiennent à leurs propriétaires.
+
+## Polices
+
+Les polices (Inter, Cormorant Garamond, Noto Serif JP) sont hébergées sur le site (`fonts/`, `css/fonts.css`) : aucune requête vers Google Fonts, donc pas de transfert de l'adresse IP des visiteurs à Google (RGPD). Noto Serif JP ne contient que les quelques caractères japonais des titres de la carte (5 Ko) ; si on en ajoute, retélécharger le sous-ensemble depuis Google Fonts avec le paramètre `text=`.
 
 ## Stack
 HTML, CSS et JavaScript (modules ES), sans dépendance ni build.

@@ -164,11 +164,18 @@ export function buildIndex(menu, langs = {}) {
     g.sections.forEach((s, n) => {
       for (const it of s.items) {
         const texts = [it.n, it.t || "", it.d || "", s.title || "", g.title];
+        const names = [it.n], secs = [s.title || ""];
         for (const L of Object.values(langs)) {
           const m = L.menu || {};
           texts.push(m.i?.[it.i]?.n || "", m.i?.[it.i]?.t || "", m.s?.[`${g.id}/${n}`]?.title || "", m.g?.[g.id] || "");
+          names.push(m.i?.[it.i]?.n || "");
+          secs.push(m.s?.[`${g.id}/${n}`]?.title || "");
         }
-        out.push(buildEntry(id++, it.c, texts, tagsOf(it.i)));
+        const e = buildEntry(id++, it.c, texts, tagsOf(it.i));
+        e.name = buildEntry(e.id, "", names); // pour le classement : le mot est-il dans le nom du plat ?
+        e.sec = buildEntry(e.id, "", secs);
+        e.size = norm(it.n + " " + (it.t || "")).split(" ").length;
+        out.push(e);
       }
     });
   }
@@ -260,6 +267,14 @@ export function search(entries, query) {
       score += s;
       if (s && !optional.has(t)) hits++;
     });
+    // Classement : mot présent dans le nom du plat, puis texte court (plat « centré » sur la recherche)
+    // (mot dans le nom : +5 ; sinon, mot dans le titre de la section : +2)
+    if (e.name) toks.forEach((t, i) => {
+      if (!raw[k][i]) return;
+      if (tokenScore(e.name, t, alts.get(t), segs.get(t)) >= 4) score += 5;
+      else if (tokenScore(e.sec, t, alts.get(t), segs.get(t)) >= 4) score += 2;
+    });
+    if (score && e.size) score += 1 / e.size;
     return { id: e.id, score, hits };
   });
   const need = required.length;
@@ -269,5 +284,6 @@ export function search(entries, query) {
     const best = Math.max(...scored.map((r) => r.hits));
     if (best > 0) res = scored.filter((r) => r.hits === best);
   }
-  return new Map(res.map((r) => [r.id, r.score]));
+  // Du plus pertinent au moins pertinent
+  return new Map(res.sort((a, b) => b.score - a.score || a.id - b.id).map((r) => [r.id, r.score]));
 }
