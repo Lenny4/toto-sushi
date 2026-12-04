@@ -33,6 +33,8 @@ Les photos de la carte sont générées par IA, sauf les boissons Coca-Cola, Coc
 - Ice tea : « Soguk bir cay », Birbayi1, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:Soguk_bir_cay.jpg). L'image dérivée `img/menu/ice-tea.webp` est diffusée sous la même licence.
 - Bières : « AsahiSuperDry.jpg » et « TsingtaoBeer.jpg », Miguel Andrade, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), sources [Asahi](https://commons.wikimedia.org/wiki/File:AsahiSuperDry.jpg) et [Tsingtao](https://commons.wikimedia.org/wiki/File:TsingtaoBeer.jpg)
 
+La photo de la terrasse (`img/lieu/`) vient du site actuel du restaurant.
+
 Les marques citées appartiennent à leurs propriétaires.
 
 ## Stack

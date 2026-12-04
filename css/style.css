@@ -109,8 +109,9 @@ p { margin: 0; }
 .hours td { text-align: right; color: var(--muted); }
 .hours tr.is-today th { color: var(--gold); font-weight: 600; }
 .hours tr.is-today td { color: var(--paper); }
-.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: 2rem; }
-.photos img { aspect-ratio: 1; object-fit: cover; border-radius: 10px; width: 100%; }
+.lieu { position: relative; margin: 2rem 0 0; border-radius: 14px; overflow: hidden; }
+.lieu img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.lieu figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1rem .8rem; background: linear-gradient(transparent, rgba(0,0,0,.75)); font-family: var(--serif); font-size: 1.15rem; color: var(--paper); }
 .info__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 1.8rem; font-size: .75rem; color: var(--muted); }
 .social { display: flex; gap: .5rem; }
 .social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--paper); }
@@ -201,3 +202,7 @@ p { margin: 0; }
 .emo { font-style: normal; margin-right: .35em; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
 .cat h2 .emo { font-size: .8em; margin-right: -.2rem; }
 .legal a { color: inherit; text-decoration: underline; }
+@media (min-width: 960px) {
+  .lieu img { aspect-ratio: 21 / 9; object-position: center 75%; }
+  .lieu figcaption { font-size: 1.4rem; padding: 3rem 1.5rem 1.1rem; }
+}
