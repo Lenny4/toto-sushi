@@ -1,9 +1,9 @@
 import { MENU } from "./menu.js";
+import { buildIndex, search } from "./search.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-const norm = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /* ---------- Liens à adapter ---------- */
 // Commande en ligne : pour l'instant le module Wix du site actuel.
@@ -104,11 +104,7 @@ function renderMenu() {
   catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}"><i class="emo" aria-hidden="true">${g.e}</i>${esc(gTitle(g))}</a>`).join("");
   catLinks = $$("a", catsEl);
   syncCatsH();
-  // Recherche : langue courante + français + codes
-  DISHES.forEach((d) => {
-    const g = MENU.find((x) => x.id === d.g);
-    d.search = norm(`${d.c} ${dName(d)} ${dDesc(d)} ${d.n} ${d.t || ""} ${d.d || ""} ${sText(g, +d.sk.split("/")[1], d.sec).title} ${gTitle(g)}`);
-  });
+  refreshIndex();
 }
 
 /* ---------- Textes fixes de la page ---------- */
@@ -193,15 +189,27 @@ const box = $("[data-search-box]");
 const input = $("[data-search]");
 const empty = $("[data-empty]");
 
+// Index de recherche : toutes les langues chargées (toutes le sont dès qu'on ouvre la recherche)
+let searchIndex = [];
+async function refreshIndex() {
+  const loaded = {};
+  for (const l of Object.keys(cache)) loaded[l] = await cache[l];
+  searchIndex = buildIndex(MENU, loaded);
+}
+let allLoading = null;
+function loadAllLangs() {
+  return (allLoading ||= Promise.all(Object.keys(LANGS).map(loadLang)).then(refreshIndex).then(() => input.value && filter(input.value)));
+}
+
 function filter(q) {
-  q = norm(q.trim());
+  const res = search(searchIndex, q);
   let total = 0;
   $$("[data-cat]").forEach((cat) => {
     let catCount = 0;
     $$("[data-sub]", cat).forEach((sub) => {
       let n = 0;
       $$(".dish", sub).forEach((el) => {
-        const show = !q || DISHES[+el.dataset.id].search.includes(q);
+        const show = !res || res.has(+el.dataset.id);
         el.hidden = !show;
         n += show;
       });
@@ -215,6 +223,7 @@ function filter(q) {
 }
 
 $("[data-search-toggle]").addEventListener("click", () => {
+  loadAllLangs();
   box.hidden = false;
   input.focus();
 });
@@ -223,6 +232,7 @@ $("[data-search-close]").addEventListener("click", () => {
   filter("");
   box.hidden = true;
 });
+input.addEventListener("focus", loadAllLangs);
 input.addEventListener("input", () => {
   filter(input.value);
   const top = $(".menu").getBoundingClientRect().top + scrollY - stickyOffset();

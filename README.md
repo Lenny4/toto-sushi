@@ -38,6 +38,17 @@ OPENAI_API_KEY=... python3 tools/translate.py zh ja    # seulement certaines
 
 Après une modification de la carte (`js/menu.js`, `tools/descriptions.py`) ou de `js/i18n/fr.json`, relancer la traduction.
 
+## Recherche
+
+La recherche de la carte (`js/search.js`) tolère les fautes de frappe (« saumno », « califronia »), les accents, les pluriels, et comprend toutes les langues du site quelle que soit la langue affichée (« salmon », « lachs », « 三文鱼 », « 연어 » trouvent le saumon), ainsi que des synonymes (« veggie », « spicy », « poisson », « ramen »…).
+Synonymes et mots-clés (végétarien, épicé) : listes `GROUPS`, `EXPAND` et `TAGS` dans `js/search.js`.
+
+Tests (près de 350 recherches réalistes dans 8 langues, avec et sans fautes) :
+
+```sh
+node tests/search.test.mjs
+```
+
 ## Crédits photos
 
 Les photos de la carte sont générées par IA, sauf les boissons Coca-Cola, Coca-Cola Zero, Orangina, Ice tea et bières : elles ont été mises en scène (fond noir, assiette) à partir de ces photos de Wikimedia Commons, pour garder les vrais logos.
