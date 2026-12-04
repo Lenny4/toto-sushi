@@ -150,32 +150,39 @@ input.addEventListener("input", () => {
 /* ---------- Fiche plat ---------- */
 const sheet = $("[data-sheet]");
 const sheetImg = $("[data-sheet-img]");
+const panel = $(".sheet__panel");
 
 function openDish(id) {
   const d = DISHES[id];
   sheet.dataset.id = id;
+  // Miniature déjà décodée (affichée dans la grille) : ouverture instantanée.
   sheetImg.src = SM(d.i);
   sheetImg.alt = d.n;
-  const big = new Image();
-  big.onload = () => { if (sheet.open && sheet.dataset.id == id) sheetImg.src = big.src; };
-  big.src = LG(d.i);
   $("[data-sheet-code]").textContent = d.c || "";
   $("[data-sheet-name]").textContent = d.n;
   $("[data-sheet-desc]").textContent = d.d || "";
   $("[data-sheet-note]").textContent = d.note;
   $("[data-sheet-price]").textContent = fmt.format(d.p);
+  panel.scrollTop = 0;
   sheet.showModal();
-  document.documentElement.classList.add("no-scroll");
+  // Grande image : décodée hors du fil principal, puis échangée sans à-coup.
+  if (sheetImg.clientWidth * devicePixelRatio > 700) {
+    const big = new Image();
+    big.decoding = "async";
+    big.src = LG(d.i);
+    big.decode().then(() => {
+      if (sheet.open && sheet.dataset.id == id) sheetImg.src = big.src;
+    }).catch(() => {});
+  }
 }
 function closeSheet() {
-  if (!sheet.open) return;
+  if (!sheet.open || sheet.classList.contains("is-closing")) return;
   sheet.classList.add("is-closing");
   setTimeout(() => {
-    sheet.classList.remove("is-closing");
     sheet.close();
-  }, 200);
+    sheet.classList.remove("is-closing");
+  }, 220);
 }
-sheet.addEventListener("close", () => document.documentElement.classList.remove("no-scroll"));
 sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(); });
 sheet.addEventListener("click", (e) => {
   if (e.target === sheet || e.target.closest("[data-close]")) closeSheet();
@@ -186,17 +193,17 @@ $("[data-menu]").addEventListener("click", (e) => {
 });
 
 // Glisser vers le bas pour fermer (mobile)
-const panel = $(".sheet__panel");
 let startY = null;
 panel.addEventListener("touchstart", (e) => { if (panel.scrollTop <= 0) startY = e.touches[0].clientY; }, { passive: true });
 panel.addEventListener("touchmove", (e) => {
   if (startY === null) return;
   const dy = e.touches[0].clientY - startY;
-  if (dy > 0) panel.style.transform = `translateY(${dy}px)`;
+  if (dy > 0) { panel.style.transition = "none"; panel.style.transform = `translateY(${dy}px)`; }
 }, { passive: true });
 panel.addEventListener("touchend", (e) => {
   if (startY === null) return;
   const dy = e.changedTouches[0].clientY - startY;
+  panel.style.transition = "";
   panel.style.transform = "";
   startY = null;
   if (dy > 110) closeSheet();
