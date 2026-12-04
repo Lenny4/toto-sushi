@@ -170,7 +170,7 @@ T = {
     "Coca-Cola": "Canette bien fraîche.",
     "Coca-Cola zéro": "Canette bien fraîche, sans sucres.",
     "Orangina": "La petite bouteille ronde, bien fraîche.",
-    "Ice tea": "Canette de thé glacé à la pêche.",
+    "Ice tea": "Canette de Fuze Tea à la pêche, bien fraîche.",
     "Jus de fruits": "Un verre de jus de fruits bien frais.",
     "Asahi / Tsingtao 33 cl": "Bière blonde japonaise ou chinoise, 33 cl, bien fraîche.",
 }

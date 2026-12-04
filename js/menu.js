@@ -1334,7 +1334,7 @@ export const MENU = [
       "n": "Ice tea",
       "p": 3.8,
       "i": "ice-tea",
-      "t": "Canette de thé glacé à la pêche."
+      "t": "Canette de Fuze Tea à la pêche, bien fraîche."
      },
      {
       "c": "",
