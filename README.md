@@ -73,7 +73,14 @@ Les marques citées appartiennent à leurs propriétaires.
 
 ## Polices
 
-Les polices (Inter, Cormorant Garamond, Noto Serif JP) sont hébergées sur le site (`fonts/`, `css/fonts.css`) : aucune requête vers Google Fonts, donc pas de transfert de l'adresse IP des visiteurs à Google (RGPD). Noto Serif JP ne contient que les quelques caractères japonais des titres de la carte (5 Ko) ; si on en ajoute, retélécharger le sous-ensemble depuis Google Fonts avec le paramètre `text=`.
+Les polices (Inter, Cormorant Garamond, Noto Serif JP) sont hébergées sur le site (`fonts/`, déclarées en tête de `css/style.css`) : aucune requête vers Google Fonts, donc pas de transfert de l'adresse IP des visiteurs à Google (RGPD). Noto Serif JP ne contient que les caractères japonais des titres de la carte (champ `jp` de `js/menu.js`, 7 Ko) ; si on en ajoute, retélécharger le sous-ensemble depuis Google Fonts avec le paramètre `text=`.
+
+## Logo, icônes, Google
+
+- Logo et icônes hébergés sur le site (`img/logo.webp`, `img/icons/`), plus rien n'est chargé depuis Wix. `manifest.webmanifest` : « Ajouter à l'écran d'accueil » ouvre le site en plein écran avec l'icône Toto Sushi.
+- Chaque page de langue contient la carte complète au format schema.org (`Menu` → sections → plats avec prix, photo, mention végétarienne) : Google lit les plats sans exécuter le JavaScript. Généré par `tools/build_pages.py`.
+- Photos des cartes en deux tailles (`img/menu/xs` 360 px pour mobile, `img/menu/sm` 640 px), créées par `tools/finalize_photos.py`.
+- Lighthouse (décembre 2026) : performance 95 sur mobile et 100 sur ordinateur ; accessibilité, bonnes pratiques et référencement 100.
 
 ## Stack
 HTML, CSS et JavaScript (modules ES), sans dépendance ni build.

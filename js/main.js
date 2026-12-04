@@ -17,6 +17,7 @@ document.querySelectorAll("[data-maps]").forEach((a) => (a.href = MAPS_URL));
 // Racine du site (fonctionne aussi depuis les pages /en/, /zh/…)
 const ROOT = new URL("../", import.meta.url).href;
 const SM = (k) => `${ROOT}img/menu/sm/${k}.webp`;
+const XS = (k) => `${ROOT}img/menu/xs/${k}.webp`;
 const LG = (k) => `${ROOT}img/menu/${k}.webp`;
 
 /* ---------- Langues ---------- */
@@ -72,10 +73,11 @@ const dDesc = (d) => T.menu.i?.[d.i]?.t || d.t || d.d || "";
 const dNote = (d) => T.menu.s?.[d.sk]?.note || d.sec.note || "";
 
 /* ---------- Rendu de la carte ---------- */
+// Premières photos (visibles dès l'ouverture) chargées tout de suite, les autres au défilement
 const card = (d) => `
   <button class="dish" data-id="${d.id}">
     <span class="dish__img">
-      <img loading="lazy" decoding="async" src="${SM(d.i)}" alt="" width="640" height="427" />
+      <img ${d.id < 2 ? 'fetchpriority="high"' : d.id < 10 ? "" : 'loading="lazy"'} decoding="async" src="${SM(d.i)}" srcset="${XS(d.i)} 360w, ${SM(d.i)} 640w" sizes="(min-width: 1200px) 230px, (min-width: 960px) calc(25vw - 2rem), (min-width: 640px) calc(33vw - 1.5rem), calc(50vw - 1.4rem)" alt="" width="640" height="427" />
       ${d.c ? `<span class="dish__code">${esc(d.c)}</span>` : ""}
     </span>
     <span class="dish__name">${esc(dName(d))}</span>

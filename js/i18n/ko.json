@@ -48,7 +48,8 @@
    "piece": "단품",
    "yakitori": "야키토리",
    "partager": "함께 나누기",
-   "desserts": "디저트 & 음료"
+   "desserts": "디저트",
+   "boissons": "음료"
   },
   "s": {
    "menus/0": {
@@ -127,15 +128,11 @@
     "title": "포장 벤토",
     "note": ""
    },
-   "desserts/0": {
-    "title": "디저트",
-    "note": ""
-   },
-   "desserts/1": {
+   "boissons/0": {
     "title": "소프트드링크",
     "note": ""
    },
-   "desserts/2": {
+   "boissons/1": {
     "title": "맥주",
     "note": ""
    }

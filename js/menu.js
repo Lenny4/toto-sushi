@@ -1273,12 +1273,12 @@ export const MENU = [
  },
  {
   "id": "desserts",
-  "title": "Desserts & boissons",
+  "title": "Desserts",
   "jp": "甘味",
   "e": "🍡",
   "sections": [
    {
-    "title": "Desserts",
+    "title": null,
     "note": "",
     "items": [
      {
@@ -1303,7 +1303,15 @@ export const MENU = [
       "t": "Nougat chinois au sésame, croquant."
      }
     ]
-   },
+   }
+  ]
+ },
+ {
+  "id": "boissons",
+  "title": "Boissons",
+  "jp": "飲み物",
+  "e": "🥤",
+  "sections": [
    {
     "title": "Softs",
     "note": "",

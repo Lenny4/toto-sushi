@@ -48,7 +48,8 @@
    "piece": "Einzeln",
    "yakitori": "Yakitori",
    "partager": "Zum Teilen",
-   "desserts": "Desserts & Getränke"
+   "desserts": "Desserts",
+   "boissons": "Getränke"
   },
   "s": {
    "menus/0": {
@@ -127,15 +128,11 @@
     "title": "Bentos zum Mitnehmen",
     "note": ""
    },
-   "desserts/0": {
-    "title": "Desserts",
-    "note": ""
-   },
-   "desserts/1": {
+   "boissons/0": {
     "title": "Softdrinks",
     "note": ""
    },
-   "desserts/2": {
+   "boissons/1": {
     "title": "Biere",
     "note": ""
    }

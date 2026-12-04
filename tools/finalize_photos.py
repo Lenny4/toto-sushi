@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crée les miniatures 640 px (img/menu/sm) et relie chaque plat de js/menu.js à sa photo générée."""
+"""Crée les miniatures 640 px (img/menu/sm) et 360 px (img/menu/xs) et relie chaque plat de js/menu.js à sa photo générée."""
 import json, sys
 from pathlib import Path
 from PIL import Image
@@ -9,6 +9,8 @@ from generate_photos import MENU_JS, OUT, dish_list, load_menu, slug  # noqa: E4
 
 SM = OUT / "sm"
 SM.mkdir(parents=True, exist_ok=True)
+XS = OUT / "xs"  # 360 px : cartes sur mobile
+XS.mkdir(parents=True, exist_ok=True)
 
 made = 0
 for f in sorted(OUT.glob("*.webp")):
@@ -18,6 +20,8 @@ for f in sorted(OUT.glob("*.webp")):
     im = Image.open(f).convert("RGB")
     im.thumbnail((640, 640))
     im.save(t, "WEBP", quality=78, method=6)
+    im.thumbnail((360, 360))
+    im.save(XS / f.name, "WEBP", quality=74, method=6)
     made += 1
 
 menu = load_menu()

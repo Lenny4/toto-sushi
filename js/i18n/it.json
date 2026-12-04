@@ -48,7 +48,8 @@
    "piece": "Alla carta",
    "yakitori": "Yakitori",
    "partager": "Da condividere",
-   "desserts": "Dessert & bevande"
+   "desserts": "Dessert",
+   "boissons": "Bevande"
   },
   "s": {
    "menus/0": {
@@ -127,15 +128,11 @@
     "title": "Bento da asporto",
     "note": ""
    },
-   "desserts/0": {
-    "title": "Dessert",
-    "note": ""
-   },
-   "desserts/1": {
+   "boissons/0": {
     "title": "Analcolici",
     "note": ""
    },
-   "desserts/2": {
+   "boissons/1": {
     "title": "Birre",
     "note": ""
    }

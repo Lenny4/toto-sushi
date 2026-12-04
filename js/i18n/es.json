@@ -48,7 +48,8 @@
    "piece": "Por pieza",
    "yakitori": "Yakitori",
    "partager": "Para compartir",
-   "desserts": "Postres y bebidas"
+   "desserts": "Postres",
+   "boissons": "Bebidas"
   },
   "s": {
    "menus/0": {
@@ -127,15 +128,11 @@
     "title": "Bentos para llevar",
     "note": ""
    },
-   "desserts/0": {
-    "title": "Postres",
-    "note": ""
-   },
-   "desserts/1": {
+   "boissons/0": {
     "title": "Refrescos",
     "note": ""
    },
-   "desserts/2": {
+   "boissons/1": {
     "title": "Cervezas",
     "note": ""
    }

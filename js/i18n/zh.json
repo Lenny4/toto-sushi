@@ -48,7 +48,8 @@
    "piece": "单点",
    "yakitori": "烤串",
    "partager": "分享餐",
-   "desserts": "甜点 & 饮品"
+   "desserts": "甜点",
+   "boissons": "饮品"
   },
   "s": {
    "menus/0": {
@@ -127,15 +128,11 @@
     "title": "外带便当",
     "note": ""
    },
-   "desserts/0": {
-    "title": "甜点",
-    "note": ""
-   },
-   "desserts/1": {
+   "boissons/0": {
     "title": "软饮",
     "note": ""
    },
-   "desserts/2": {
+   "boissons/1": {
     "title": "啤酒",
     "note": ""
    }
