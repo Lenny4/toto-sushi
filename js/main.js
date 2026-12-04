@@ -20,16 +20,23 @@ const LG = (k) => `img/menu/${k}.webp`;
 /* ---------- Langues ---------- */
 const LANGS = { fr: "Français", en: "English", zh: "中文", ja: "日本語", ko: "한국어", es: "Español", it: "Italiano", de: "Deutsch" };
 const LOCALE = { fr: "fr-FR", en: "en-GB", zh: "zh-Hans", ja: "ja-JP", ko: "ko-KR", es: "es-ES", it: "it-IT", de: "de-DE" };
-// Priorité : ?lang= dans l'adresse, puis le choix mémorisé, puis la langue du navigateur, sinon l'anglais.
+// Priorité : ?lang= dans l'adresse, puis le choix mémorisé, puis la langue du navigateur.
+// Au moindre doute, français.
 function pickLang() {
   const q = new URLSearchParams(location.search).get("lang");
   if (LANGS[q]) return q;
   try { const saved = localStorage.getItem("lang"); if (LANGS[saved]) return saved; } catch {}
-  for (const l of navigator.languages || [navigator.language || ""]) {
-    const c = l.toLowerCase().split("-")[0];
-    if (LANGS[c]) return c;
-  }
-  return "en";
+  const list = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map((l) => l.toLowerCase());
+  const codes = list.map((l) => l.split("-")[0]);
+  // Le français figure parmi les langues du visiteur : français.
+  if (codes.includes("fr")) return "fr";
+  // Navigateurs « anti-pistage » (navigation privée de Firefox, Brave, Tor…) : ils annoncent toujours
+  // « en-US » et un fuseau UTC, quelle que soit la vraie langue → on ne peut pas savoir : français.
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  const spoofed = list.every((l) => l === "en-us" || l === "en") && /^(UTC|Etc\/UTC|Etc\/GMT|GMT)$/i.test(tz);
+  if (spoofed) return "fr";
+  const first = codes.find((c) => LANGS[c]);
+  return first || "fr";
 }
 const cache = {};
 const loadLang = (l) => (cache[l] ||= fetch(`js/i18n/${l}.json`).then((r) => r.json()).then((d) => ({ ui: d.ui || {}, menu: d.menu || {} })));
@@ -318,3 +325,14 @@ $("[data-year]").textContent = new Date().getFullYear();
 
 /* ---------- Démarrage ---------- */
 setLang(lang);
+
+// Diagnostic : ajouter ?debuglang à l'adresse pour voir ce que le navigateur annonce
+if (new URLSearchParams(location.search).has("debuglang")) {
+  const box = document.createElement("pre");
+  box.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#222;color:#fff;border:1px solid #c8a35a;padding:10px;font:12px/1.4 monospace;white-space:pre-wrap;border-radius:8px";
+  let saved = "";
+  try { saved = localStorage.getItem("lang") || "(aucune)"; } catch { saved = "(inaccessible)"; }
+  box.textContent = `navigator.languages : ${JSON.stringify(navigator.languages)}\nnavigator.language : ${navigator.language}\nfuseau : ${Intl.DateTimeFormat().resolvedOptions().timeZone}\nlangue mémorisée : ${saved}\nlangue choisie : ${lang}`;
+  box.addEventListener("click", () => box.remove());
+  document.body.append(box);
+}
