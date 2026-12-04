@@ -325,7 +325,7 @@ export const MENU = [
     ]
    },
    {
-    "title": "Menus mixtes G",
+    "title": "Menus mixtes",
     "note": "Avec soupe, salade & riz",
     "items": [
      {
@@ -355,13 +355,7 @@ export const MENU = [
       "p": 15.9,
       "d": "5 brochettes · 1 boulette de poulet, 1 poulet, 1 aile de poulet, 1 bœuf, 1 bœuf au fromage",
       "i": "g4-menu-g4"
-     }
-    ]
-   },
-   {
-    "title": "Menus mixtes K",
-    "note": "Avec soupe, salade & riz",
-    "items": [
+     },
      {
       "c": "K1",
       "n": "Menu K1",

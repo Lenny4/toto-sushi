@@ -2,15 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Toto Sushi · Restaurant japonais · Paris 12e</title>
-  <meta name="description" content="Toto Sushi, restaurant japonais au 151 rue de Charenton, Paris 12e. Sushi, sashimi, california rolls, donburi, poke bowls. Sur place, à emporter et réservation." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Toto Sushi · La carte · Restaurant japonais Paris 12e</title>
+  <meta name="description" content="La carte de Toto Sushi, 151 rue de Charenton, Paris 12e : sushi, sashimi, california, menus, donburi, poke bowls. Commandez par téléphone au 01 43 46 97 19." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_64,h_64,q_90/favicon.png" />
-  <link rel="preconnect" href="https://static.wixstatic.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="application/ld+json">
   {
@@ -20,6 +19,7 @@
     "servesCuisine": "Japonaise",
     "telephone": "+33143469719",
     "priceRange": "€€",
+    "hasMenu": "https://lenny4.github.io/toto-sushi/",
     "address": { "@type": "PostalAddress", "streetAddress": "151 Rue de Charenton", "postalCode": "75012", "addressLocality": "Paris", "addressCountry": "FR" },
     "geo": { "@type": "GeoCoordinates", "latitude": 48.8450175, "longitude": 2.3826113 },
     "openingHoursSpecification": [
@@ -30,150 +30,121 @@
   </script>
 </head>
 <body>
-  <header class="nav" id="top">
-    <div class="nav__inner">
-      <a href="#top" class="brand" aria-label="Toto Sushi, accueil">
-        <img src="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_240,h_180,q_90/logo.png" alt="Toto Sushi" width="80" height="60" />
+  <!-- EN-TÊTE -->
+  <header class="top">
+    <div class="top__inner">
+      <a href="#" class="top__logo" aria-label="Toto Sushi">
+        <img src="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_200,h_150,q_90/logo.png" alt="Toto Sushi" width="64" height="48" />
       </a>
-      <nav class="nav__links" aria-label="Navigation principale">
-        <a href="#carte">La carte</a>
-        <a href="#maison">La maison</a>
-        <a href="#infos">Infos</a>
-      </nav>
-      <div class="nav__cta">
-        <span class="status" data-status><span class="status__dot"></span><span data-status-text></span></span>
-        <a class="btn btn--gold btn--sm" href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">Commander</a>
-        <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="top__id">
+        <strong>Toto Sushi</strong>
+        <span class="status" data-status><i></i><span data-status-text>Horaires</span></span>
       </div>
+      <a class="call call--top" href="tel:0143469719">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <span>01 43 46 97 19</span>
+      </a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <img class="hero__img"
-        src="https://static.wixstatic.com/media/997ada_838bf6e48ede4e439ac4249d2d83bc3a~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,enc_auto/hero.jpg"
-        srcset="https://static.wixstatic.com/media/997ada_838bf6e48ede4e439ac4249d2d83bc3a~mv2.jpg/v1/fill/w_960,h_640,al_c,q_80,enc_auto/hero.jpg 960w,
-                https://static.wixstatic.com/media/997ada_838bf6e48ede4e439ac4249d2d83bc3a~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,enc_auto/hero.jpg 1920w"
-        sizes="100vw" alt="Assortiment de sushi, sashimi, gyoza et chirashi de Toto Sushi" fetchpriority="high" />
-      <div class="hero__content">
-        <p class="eyebrow">Restaurant japonais · Paris 12<sup>e</sup></p>
-        <h1>Toto <em>Sushi</em></h1>
-        <div class="hero__actions">
-          <a class="btn btn--gold" href="#carte">Voir la carte</a>
-          <a class="btn btn--ghost" href="tel:0143469719">Réserver</a>
-        </div>
-      </div>
-    </section>
+  <!-- INTRO COMPACTE -->
+  <section class="intro">
+    <h1>La carte</h1>
+    <p>Restaurant japonais · 151 rue de Charenton, Paris 12<sup>e</sup><br />Sur place, à emporter : <a href="tel:0143469719">appelez pour commander</a>.</p>
+  </section>
 
-    <!-- SIGNATURES -->
-    <section class="strip" aria-label="Nos signatures">
-      <div class="strip__head">
-        <h2>Signatures</h2>
-        <div class="strip__nav">
-          <button aria-label="Précédent" data-strip="-1">←</button>
-          <button aria-label="Suivant" data-strip="1">→</button>
-        </div>
-      </div>
-      <div class="strip__track" data-signatures></div>
-    </section>
+  <!-- NAVIGATION DE LA CARTE -->
+  <nav class="cats" aria-label="Catégories de la carte">
+    <div class="cats__inner">
+      <button class="cats__search" aria-label="Rechercher un plat" data-search-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div class="cats__list" data-cats></div>
+    </div>
+    <div class="search" data-search-box hidden>
+      <input type="search" placeholder="Saumon, tempura, végétarien…" data-search aria-label="Rechercher un plat" enterkeyhint="search" />
+      <button aria-label="Fermer la recherche" data-search-close>×</button>
+    </div>
+  </nav>
 
-    <!-- CARTE -->
-    <section class="section carte" id="carte">
-      <div class="carte__head">
-        <h2>La carte</h2>
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" placeholder="Rechercher" data-search aria-label="Rechercher un plat" />
-        </label>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Catégories" data-tabs></div>
-      <div data-menu></div>
-      <p class="carte__empty" data-empty hidden>Aucun plat trouvé.</p>
-      <p class="carte__legal">Photos non contractuelles.</p>
-    </section>
+  <!-- CARTE -->
+  <main class="menu" data-menu></main>
+  <p class="empty" data-empty hidden>Aucun plat ne correspond.</p>
+  <p class="legal">Photos non contractuelles · Prix TTC</p>
 
-    <!-- MAISON / GALERIE -->
-    <section class="section maison" id="maison">
-      <h2>Fait maison</h2>
-      <div class="gallery">
-        <figure class="g g--tall">
-          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_a3504b57b53c4c4a872c19a48df2da78~mv2.jpg/v1/fill/w_900,h_1200,al_c,q_80,enc_auto/terrasse.jpg" alt="Terrasse de Toto Sushi rue de Charenton" />
-          <figcaption>La terrasse</figcaption>
-        </figure>
-        <figure class="g">
-          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_b8ddadaa4a094827bdae8802c2cd6568f000.jpg/v1/fill/w_800,h_800,al_c,q_80,enc_auto/decoupe.jpg" alt="Découpe d'un filet de saumon frais" />
-          <figcaption>Découpe</figcaption>
-        </figure>
-        <figure class="g">
-          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_dfe24ced50dc47949c7abb623692e2edf000.jpg/v1/fill/w_800,h_800,al_c,q_80,enc_auto/riz.jpg" alt="Lavage du riz dans un baquet en bois" />
-          <figcaption>Riz</figcaption>
-        </figure>
-        <figure class="g g--wide">
-          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_65e60a6a4f2e4fe0bc645b93471c059af000.jpg/v1/fill/w_1200,h_800,al_c,q_80,enc_auto/cuisson.jpg" alt="Saumon saisi à la poêle" />
-          <figcaption>Cuisson</figcaption>
-        </figure>
+  <!-- INFOS -->
+  <footer class="info" id="infos">
+    <div class="info__grid">
+      <div class="info__block">
+        <h2>Commander</h2>
+        <a class="call call--big" href="tel:0143469719">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          01 43 46 97 19
+        </a>
+        <p class="muted">Sur place, à emporter ou <a href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">en ligne</a>.</p>
       </div>
-    </section>
+      <div class="info__block">
+        <h2>Horaires</h2>
+        <table class="hours" data-hours>
+          <tr data-days="1,2,3,4,5,6"><th>Lun – sam</th><td>12h–15h · 19h–23h</td></tr>
+          <tr data-days="0"><th>Dimanche</th><td>19h–23h</td></tr>
+        </table>
+      </div>
+      <div class="info__block">
+        <h2>Adresse</h2>
+        <p>151 rue de Charenton, 75012 Paris</p>
+        <p class="muted">Métro Reuilly–Diderot · Gare de Lyon</p>
+        <a class="btn" href="https://maps.google.com/?q=Toto+Sushi+151+rue+de+Charenton+75012+Paris" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+    </div>
 
-    <!-- INFOS -->
-    <section class="section infos" id="infos">
-      <div class="infos__tiles">
-        <a class="tile" href="https://maps.google.com/?q=Toto+Sushi+151+rue+de+Charenton+75012+Paris" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <strong>151 rue de Charenton</strong>
-          <span>75012 Paris</span>
-        </a>
-        <div class="tile">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <strong>12h–15h · 19h–23h</strong>
-          <span>Fermé dimanche midi</span>
-        </div>
-        <a class="tile" href="tel:0143469719">
-          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-          <strong>01 43 46 97 19</strong>
-          <span>Réservation</span>
-        </a>
-      </div>
-      <div class="infos__map">
-        <iframe title="Plan d'accès : Toto Sushi, 151 rue de Charenton" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=151%20rue%20de%20Charenton%2075012%20Paris&z=16&output=embed"></iframe>
-      </div>
-    </section>
-  </main>
+    <div class="photos" aria-label="Le restaurant">
+      <img loading="lazy" src="https://static.wixstatic.com/media/997ada_a3504b57b53c4c4a872c19a48df2da78~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80,enc_auto/terrasse.jpg" alt="La terrasse" />
+      <img loading="lazy" src="https://static.wixstatic.com/media/997ada_b8ddadaa4a094827bdae8802c2cd6568f000.jpg/v1/fill/w_600,h_600,al_c,q_80,enc_auto/decoupe.jpg" alt="Découpe du saumon" />
+      <img loading="lazy" src="https://static.wixstatic.com/media/997ada_dfe24ced50dc47949c7abb623692e2edf000.jpg/v1/fill/w_600,h_600,al_c,q_80,enc_auto/riz.jpg" alt="Préparation du riz" />
+      <img loading="lazy" src="https://static.wixstatic.com/media/997ada_65e60a6a4f2e4fe0bc645b93471c059af000.jpg/v1/fill/w_600,h_600,al_c,q_80,enc_auto/cuisson.jpg" alt="Cuisson du saumon" />
+    </div>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <img src="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_160,h_120,q_90/logo.png" alt="Toto Sushi" width="64" height="48" loading="lazy" />
-      <div class="footer__social">
-        <a href="https://www.instagram.com/totosushi12/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@totosushi" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg>
-        </a>
-        <a href="https://www.google.com/maps/place/Toto+Sushi./@48.845008,2.3826063,15z/data=!4m7!3m6!1s0x0:0x7d1299fa71b495b8!8m2!3d48.8450175!4d2.3826113!9m1!1b1" target="_blank" rel="noopener" aria-label="Avis Google">
-          <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
-        </a>
+    <div class="info__foot">
+      <div class="social">
+        <a href="https://www.instagram.com/totosushi12/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@totosushi" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg></a>
+        <a href="https://www.google.com/maps/place/Toto+Sushi./@48.845008,2.3826063,15z/data=!4m7!3m6!1s0x0:0x7d1299fa71b495b8!8m2!3d48.8450175!4d2.3826113!9m1!1b1" target="_blank" rel="noopener" aria-label="Avis Google"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></a>
       </div>
-      <p class="footer__copy">Concept de refonte non officiel · © <span data-year></span> Toto Sushi</p>
+      <p>Concept de refonte non officiel · © <span data-year></span> Toto Sushi</p>
     </div>
   </footer>
 
-  <a class="fab" href="tel:0143469719" aria-label="Appeler le restaurant">
-    <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-  </a>
+  <!-- BARRE D'APPEL MOBILE -->
+  <div class="callbar">
+    <a href="tel:0143469719" class="callbar__main">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      Appeler pour commander
+    </a>
+    <a href="#infos" class="callbar__info" aria-label="Horaires et adresse">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </a>
+  </div>
 
-  <dialog class="dish" data-dish>
-    <button class="dish__close" aria-label="Fermer" data-close>×</button>
-    <img data-dish-img alt="" />
-    <div class="dish__body">
-      <span class="dish__code" data-dish-code></span>
-      <h3 data-dish-name></h3>
-      <p data-dish-desc></p>
-      <div class="dish__foot">
-        <span class="price" data-dish-price></span>
-        <a class="btn btn--gold btn--sm" href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">Commander</a>
+  <!-- FICHE PLAT -->
+  <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
+    <div class="sheet__panel">
+      <button class="sheet__close" aria-label="Fermer" data-close>
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img data-sheet-img alt="" />
+      <div class="sheet__body">
+        <span class="sheet__code" data-sheet-code></span>
+        <h3 id="sheet-title" data-sheet-name></h3>
+        <p data-sheet-desc></p>
+        <p class="sheet__note" data-sheet-note></p>
+        <div class="sheet__foot">
+          <span class="price price--big" data-sheet-price></span>
+          <a class="call call--big" href="tel:0143469719">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            Commander
+          </a>
+        </div>
       </div>
     </div>
   </dialog>

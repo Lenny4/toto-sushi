@@ -8,171 +8,213 @@ const norm = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(
 const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const SM = (k) => `img/menu/sm/${k}.webp`;
 const LG = (k) => `img/menu/${k}.webp`;
-const SRCSET = (k) => `${SM(k)} 640w, ${LG(k)} 1536w`;
 
-function highlight(text, q) {
-  if (!q) return esc(text);
-  const i = norm(text).indexOf(q);
-  if (i < 0) return esc(text);
-  return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
+/* ---------- Données ---------- */
+const DISHES = [];
+MENU.forEach((g) =>
+  g.sections.forEach((s) =>
+    s.items.forEach((it) => {
+      it.id = DISHES.length;
+      it.note = s.note || "";
+      it.search = norm(`${it.c} ${it.n} ${it.d || ""} ${s.title || ""} ${g.title}`);
+      DISHES.push(it);
+    })
+  )
+);
+
+/* ---------- Rendu de la carte ---------- */
+const card = (d) => `
+  <button class="dish" data-id="${d.id}">
+    <span class="dish__img">
+      <img loading="lazy" decoding="async" src="${SM(d.i)}" alt="" width="640" height="427" />
+      ${d.c ? `<span class="dish__code">${esc(d.c)}</span>` : ""}
+    </span>
+    <span class="dish__name">${esc(d.n)}</span>
+    <span class="dish__price">${fmt.format(d.p)}</span>
+  </button>`;
+
+$("[data-menu]").innerHTML = MENU.map(
+  (g) => `
+  <section class="cat" id="${g.id}" data-cat>
+    <h2><span>${g.jp}</span>${g.title}</h2>
+    ${g.sections
+      .map(
+        (s) => `
+      <div class="sub" data-sub>
+        ${s.title || s.note ? `<div class="sub__head">${s.title ? `<h3>${s.title}</h3>` : ""}${s.note ? `<span>${s.note}</span>` : ""}</div>` : ""}
+        <div class="grid">${s.items.map(card).join("")}</div>
+      </div>`
+      )
+      .join("")}
+  </section>`
+).join("");
+
+/* ---------- Catégories (barre collante + suivi du défilement) ---------- */
+const catsEl = $("[data-cats]");
+catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}">${g.title}</a>`).join("");
+const catLinks = $$("a", catsEl);
+const stickyOffset = () => $(".cats").offsetHeight + $(".top").offsetHeight;
+
+function setActive(id) {
+  catLinks.forEach((a) => {
+    const on = a.dataset.target === id;
+    a.classList.toggle("is-active", on);
+    if (on) {
+      const box = catsEl.getBoundingClientRect();
+      const r = a.getBoundingClientRect();
+      if (r.left < box.left || r.right > box.right) catsEl.scrollTo({ left: a.offsetLeft - 56, behavior: "smooth" });
+    }
+  });
 }
 
-// Index plat par identifiant, pour la fenêtre de détail
-const DISHES = [];
-MENU.forEach((g) => g.sections.forEach((s) => s.items.forEach((it) => { it.id = DISHES.length; DISHES.push(it); })));
-
-/* ---------- Signatures ---------- */
-const SIG_NAMES = ["Grand dragon roll épicé", "California royal arc-en-ciel", "Box Sakura", "Sushi grillé caramélisé", "Donburi poisson", "Menu A8", "Poke bowl", "Maki grillé"];
-const sigs = SIG_NAMES.map((n) => DISHES.find((d) => d.n === n)).filter(Boolean);
-$("[data-signatures]").innerHTML = sigs
-  .map(
-    (d) => `
-    <button class="sig" data-id="${d.id}">
-      <img loading="lazy" src="${SM(d.i)}" srcset="${SRCSET(d.i)}" sizes="(max-width: 760px) 80vw, 420px" alt="${esc(d.n)}" />
-      <div class="sig__info"><h3>${esc(d.n)}</h3><span class="price">${fmt.format(d.p)}</span></div>
-    </button>`
-  )
-  .join("");
-$$("[data-strip]").forEach((b) =>
-  b.addEventListener("click", () => {
-    const t = $("[data-signatures]");
-    t.scrollBy({ left: +b.dataset.strip * (t.firstElementChild.offsetWidth + 19), behavior: "smooth" });
+let lockSpy = false;
+catLinks.forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const target = document.getElementById(a.dataset.target);
+    lockSpy = true;
+    setActive(a.dataset.target);
+    scrollTo({ top: target.getBoundingClientRect().top + scrollY - stickyOffset() + 2, behavior: "smooth" });
+    setTimeout(() => (lockSpy = false), 900);
   })
 );
 
-/* ---------- Carte ---------- */
-const state = { cat: MENU[0].id, q: "" };
-const tabsEl = $("[data-tabs]");
-const listEl = $("[data-menu]");
-const emptyEl = $("[data-empty]");
+function spyUpdate() {
+  if (lockSpy) return;
+  const line = stickyOffset() + 40;
+  let current = MENU[0].id;
+  for (const s of $$("[data-cat]")) {
+    if (s.hidden) continue;
+    if (s.getBoundingClientRect().top <= line) current = s.id;
+  }
+  setActive(current);
+}
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { spyUpdate(); ticking = false; });
+}, { passive: true });
+setActive(MENU[0].id);
 
-tabsEl.innerHTML = MENU.map(
-  (g) => `<button class="tab" role="tab" data-cat="${g.id}" aria-selected="${g.id === state.cat}"><span>${g.jp}</span>${g.title}</button>`
-).join("");
+/* ---------- Recherche ---------- */
+const box = $("[data-search-box]");
+const input = $("[data-search]");
+const empty = $("[data-empty]");
 
-const card = (d, q) => `
-  <button class="card" data-id="${d.id}">
-    ${
-      d.i
-        ? `<div class="card__img"><img loading="lazy" src="${SM(d.i)}" srcset="${SRCSET(d.i)}" sizes="(max-width: 760px) 50vw, 300px" alt="${esc(d.n)}" onload="this.classList.add('is-loaded')" />`
-        : `<div class="card__img card__img--empty">寿`
-    }
-      ${d.c ? `<span class="card__code">${esc(d.c)}</span>` : ""}
-      ${d.s ? `<span class="card__star">★</span>` : ""}
-    </div>
-    <div class="card__body">
-      <span class="card__name">${highlight(d.n, q)}</span>
-      <span class="price">${fmt.format(d.p)}</span>
-    </div>
-  </button>`;
-
-function render() {
-  const q = norm(state.q.trim());
-  let count = 0;
-  const groups = q ? MENU : MENU.filter((g) => g.id === state.cat);
-  listEl.innerHTML = groups
-    .flatMap((g) =>
-      g.sections.map((s) => {
-        const items = s.items.filter((d) => !q || norm(`${d.c} ${d.n} ${d.d || ""}`).includes(q));
-        if (!items.length) return "";
-        count += items.length;
-        const title = s.title || g.title;
-        return `
-          <div class="group">
-            <div class="group__head"><h3>${title}</h3>${s.note ? `<span class="group__note">${s.note}</span>` : ""}</div>
-            <div class="grid">${items.map((d) => card(d, q)).join("")}</div>
-          </div>`;
-      })
-    )
-    .join("");
-  emptyEl.hidden = count > 0;
+function filter(q) {
+  q = norm(q.trim());
+  let total = 0;
+  $$("[data-cat]").forEach((cat) => {
+    let catCount = 0;
+    $$("[data-sub]", cat).forEach((sub) => {
+      let n = 0;
+      $$(".dish", sub).forEach((el) => {
+        const show = !q || DISHES[+el.dataset.id].search.includes(q);
+        el.hidden = !show;
+        n += show;
+      });
+      sub.hidden = n === 0;
+      catCount += n;
+    });
+    cat.hidden = catCount === 0;
+    total += catCount;
+  });
+  empty.hidden = total > 0;
 }
 
-tabsEl.addEventListener("click", (e) => {
-  const btn = e.target.closest(".tab");
-  if (!btn) return;
-  state.cat = btn.dataset.cat;
-  state.q = "";
-  $("[data-search]").value = "";
-  $$(".tab", tabsEl).forEach((t) => t.setAttribute("aria-selected", t === btn));
-  btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  render();
-  const top = $("#carte").getBoundingClientRect().top + scrollY;
-  if (scrollY > top + 200) scrollTo({ top: top + 60, behavior: "smooth" });
+$("[data-search-toggle]").addEventListener("click", () => {
+  box.hidden = false;
+  input.focus();
+});
+$("[data-search-close]").addEventListener("click", () => {
+  input.value = "";
+  filter("");
+  box.hidden = true;
+});
+input.addEventListener("input", () => {
+  filter(input.value);
+  const top = $(".menu").getBoundingClientRect().top + scrollY - stickyOffset();
+  scrollTo({ top: Math.max(0, top) });
 });
 
-$("[data-search]").addEventListener("input", (e) => {
-  state.q = e.target.value;
-  $$(".tab", tabsEl).forEach((t) => t.setAttribute("aria-selected", !state.q && t.dataset.cat === state.cat));
-  render();
-});
+/* ---------- Fiche plat ---------- */
+const sheet = $("[data-sheet]");
+const sheetImg = $("[data-sheet-img]");
 
-render();
-
-/* ---------- Fenêtre de détail ---------- */
-const dlg = $("[data-dish]");
 function openDish(id) {
   const d = DISHES[id];
-  const im = $("[data-dish-img]");
-  im.hidden = !d.i;
-  if (d.i) { im.src = LG(d.i); im.alt = d.n; }
-  $("[data-dish-code]").textContent = d.c || "";
-  $("[data-dish-name]").textContent = d.n;
-  $("[data-dish-desc]").textContent = d.d || "";
-  $("[data-dish-price]").textContent = fmt.format(d.p);
-  dlg.showModal();
+  sheet.dataset.id = id;
+  sheetImg.src = SM(d.i);
+  sheetImg.alt = d.n;
+  const big = new Image();
+  big.onload = () => { if (sheet.open && sheet.dataset.id == id) sheetImg.src = big.src; };
+  big.src = LG(d.i);
+  $("[data-sheet-code]").textContent = d.c || "";
+  $("[data-sheet-name]").textContent = d.n;
+  $("[data-sheet-desc]").textContent = d.d || "";
+  $("[data-sheet-note]").textContent = d.note;
+  $("[data-sheet-price]").textContent = fmt.format(d.p);
+  sheet.showModal();
+  document.documentElement.classList.add("no-scroll");
 }
-document.addEventListener("click", (e) => {
-  const el = e.target.closest(".card, .sig");
+function closeSheet() {
+  if (!sheet.open) return;
+  sheet.classList.add("is-closing");
+  setTimeout(() => {
+    sheet.classList.remove("is-closing");
+    sheet.close();
+  }, 200);
+}
+sheet.addEventListener("close", () => document.documentElement.classList.remove("no-scroll"));
+sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(); });
+sheet.addEventListener("click", (e) => {
+  if (e.target === sheet || e.target.closest("[data-close]")) closeSheet();
+});
+$("[data-menu]").addEventListener("click", (e) => {
+  const el = e.target.closest(".dish");
   if (el) openDish(+el.dataset.id);
 });
-dlg.addEventListener("click", (e) => {
-  if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+
+// Glisser vers le bas pour fermer (mobile)
+const panel = $(".sheet__panel");
+let startY = null;
+panel.addEventListener("touchstart", (e) => { if (panel.scrollTop <= 0) startY = e.touches[0].clientY; }, { passive: true });
+panel.addEventListener("touchmove", (e) => {
+  if (startY === null) return;
+  const dy = e.touches[0].clientY - startY;
+  if (dy > 0) panel.style.transform = `translateY(${dy}px)`;
+}, { passive: true });
+panel.addEventListener("touchend", (e) => {
+  if (startY === null) return;
+  const dy = e.changedTouches[0].clientY - startY;
+  panel.style.transform = "";
+  startY = null;
+  if (dy > 110) closeSheet();
 });
 
 /* ---------- Ouvert / fermé (heure de Paris) ---------- */
 function parisNow() {
   const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
   const get = (t) => parts.find((p) => p.type === t).value;
-  return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), min: +get("hour") * 60 + +get("minute") };
+  return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), min: (+get("hour") % 24) * 60 + +get("minute") };
 }
 const slots = (day) => (day === 0 ? [[1140, 1380]] : [[720, 900], [1140, 1380]]);
+const h = (m) => `${m / 60}h`;
 function updateStatus() {
   const { day, min } = parisNow();
   const open = slots(day).find(([a, b]) => min >= a && min < b);
-  const next = slots(day).find(([a]) => min < a);
-  $("[data-status]").className = `status ${open ? "is-open" : "is-closed"}`;
-  $("[data-status-text]").textContent = open ? "Ouvert" : next ? `Ouvre à ${next[0] / 60}h` : "Fermé";
+  const laterToday = slots(day).find(([a]) => min < a);
+  const el = $("[data-status]");
+  el.className = `status ${open ? "is-open" : "is-closed"}`;
+  $("[data-status-text]").textContent = open
+    ? `Ouvert · jusqu'à ${h(open[1])}`
+    : laterToday
+      ? `Fermé · ouvre à ${h(laterToday[0])}`
+      : `Fermé · ouvre demain à ${h(slots((day + 1) % 7)[0][0])}`;
+  $$("[data-hours] tr").forEach((tr) => tr.classList.toggle("is-today", tr.dataset.days.split(",").includes(String(day))));
 }
 updateStatus();
 setInterval(updateStatus, 60_000);
-
-/* ---------- Navigation ---------- */
-const nav = $(".nav");
-const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 30);
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-const burger = $(".burger");
-burger.addEventListener("click", () => burger.setAttribute("aria-expanded", nav.classList.toggle("is-open")));
-$$(".nav__links a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", false); }));
-
-const links = $$(".nav__links a");
-const spy = new IntersectionObserver(
-  (entries) => entries.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle("is-active", l.hash === `#${e.target.id}`)); }),
-  { rootMargin: "-45% 0px -50% 0px" }
-);
-["carte", "maison", "infos"].forEach((id) => spy.observe(document.getElementById(id)));
-
-/* ---------- Apparition au scroll ---------- */
-const reveal = new IntersectionObserver(
-  (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); reveal.unobserve(e.target); } }),
-  { threshold: 0.1 }
-);
-$$(".g, .tile, .infos__map").forEach((el, i) => {
-  el.classList.add("reveal");
-  el.style.transitionDelay = `${(i % 4) * 80}ms`;
-  reveal.observe(el);
-});
 
 $("[data-year]").textContent = new Date().getFullYear();
