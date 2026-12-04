@@ -72,6 +72,9 @@ const card = (d) => `
 const catsEl = $("[data-cats]");
 let catLinks = [];
 const stickyOffset = () => $(".cats").offsetHeight + $(".top").offsetHeight;
+// Hauteur réelle de la barre (elle peut passer sur 2 lignes sur ordinateur) pour les ancres
+const syncCatsH = () => document.documentElement.style.setProperty("--cats-h-real", `${$(".cats").offsetHeight}px`);
+addEventListener("resize", syncCatsH);
 
 function renderMenu() {
   $("[data-menu]").innerHTML = MENU.map(
@@ -92,6 +95,7 @@ function renderMenu() {
   ).join("");
   catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}"><i class="emo" aria-hidden="true">${g.e}</i>${esc(gTitle(g))}</a>`).join("");
   catLinks = $$("a", catsEl);
+  syncCatsH();
   // Recherche : langue courante + français + codes
   DISHES.forEach((d) => {
     const g = MENU.find((x) => x.id === d.g);
