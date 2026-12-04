@@ -152,8 +152,13 @@ const sheet = $("[data-sheet]");
 const sheetImg = $("[data-sheet-img]");
 const panel = $(".sheet__panel");
 
+let closeTimer = 0;
 function openDish(id) {
   const d = DISHES[id];
+  // Si une fermeture est en cours, on l'annule proprement.
+  clearTimeout(closeTimer);
+  if (sheet.open) sheet.close();
+  sheet.classList.remove("is-closing");
   sheet.dataset.id = id;
   // Miniature déjà décodée (affichée dans la grille) : ouverture instantanée.
   sheetImg.src = SM(d.i);
@@ -165,6 +170,9 @@ function openDish(id) {
   $("[data-sheet-price]").textContent = fmt.format(d.p);
   panel.scrollTop = 0;
   sheet.showModal();
+  // Le focus initial ne doit jamais faire défiler la fiche.
+  sheet.scrollTop = 0;
+  sheet.focus({ preventScroll: true });
   // Grande image : décodée hors du fil principal, puis échangée sans à-coup.
   if (sheetImg.clientWidth * devicePixelRatio > 700) {
     const big = new Image();
@@ -178,7 +186,7 @@ function openDish(id) {
 function closeSheet() {
   if (!sheet.open || sheet.classList.contains("is-closing")) return;
   sheet.classList.add("is-closing");
-  setTimeout(() => {
+  closeTimer = setTimeout(() => {
     sheet.close();
     sheet.classList.remove("is-closing");
   }, 220);
