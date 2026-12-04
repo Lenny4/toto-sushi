@@ -205,7 +205,7 @@ def main():
         return
     OUT.mkdir(parents=True, exist_ok=True)
     # Photos faites à partir de vraies photos (voir README, Crédits photos) : jamais écrasées.
-    KEEP = {"coca-cola", "coca-cola-zero", "orangina", "ice-tea"}
+    KEEP = {"coca-cola", "coca-cola-zero", "orangina", "ice-tea", "asahi-tsingtao-33-cl"}
     todo = [d for d in dishes if d["key"] not in KEEP and (args.force or not (OUT / f"{d['key']}.webp").exists())]
     if args.limit:
         todo = todo[: args.limit]

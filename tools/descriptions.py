@@ -172,7 +172,7 @@ T = {
     "Orangina": "La petite bouteille ronde, bien fraîche.",
     "Ice tea": "Canette de Fuze Tea à la pêche, bien fraîche.",
     "Jus de fruits": "Un verre de jus de fruits bien frais.",
-    "Asahi / Tsingtao 33 cl": "Bière blonde japonaise ou chinoise, 33 cl, bien fraîche.",
+    "Asahi / Tsingtao 33 cl": "Au choix : Asahi Super Dry, la blonde japonaise, ou Tsingtao, la blonde chinoise. Bouteille de 33 cl bien fraîche.",
 }
 
 if __name__ == "__main__":

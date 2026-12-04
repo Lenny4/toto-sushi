@@ -1354,7 +1354,7 @@ export const MENU = [
       "n": "Asahi / Tsingtao 33 cl",
       "p": 4.5,
       "i": "asahi-tsingtao-33-cl",
-      "t": "Bière blonde japonaise ou chinoise, 33 cl, bien fraîche."
+      "t": "Au choix : Asahi Super Dry, la blonde japonaise, ou Tsingtao, la blonde chinoise. Bouteille de 33 cl bien fraîche."
      }
     ]
    }
