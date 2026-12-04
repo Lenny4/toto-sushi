@@ -26,7 +26,7 @@ python3 tools/finalize_photos.py                                                
 ## Langues
 
 Le site est disponible en 8 langues : français, anglais, chinois (simplifié), japonais, coréen, espagnol, italien et allemand.
-La langue est choisie automatiquement d'après le navigateur ; en cas de doute (langue non proposée, français parmi les langues du visiteur, navigateur anti-pistage qui masque sa langue), c'est le français. Diagnostic : ajouter `?debuglang` à l'adresse. Le visiteur peut en changer avec le sélecteur à côté de « La carte » ; son choix est mémorisé. On peut aussi forcer une langue dans l'adresse : `?lang=zh`.
+La langue est choisie automatiquement d'après le navigateur ; en cas de doute (langue non proposée, français parmi les langues du visiteur, seulement de l'anglais annoncé sur un appareil à l'heure de Paris, comme en navigation privée Chrome), c'est le français. Diagnostic : ajouter `?debuglang` à l'adresse. Le visiteur peut en changer avec le sélecteur à côté de « La carte » ; son choix est mémorisé. On peut aussi forcer une langue dans l'adresse : `?lang=zh`.
 
 - Textes de l'interface en français : `js/i18n/fr.json`.
 - Traductions (interface + carte) : `js/i18n/<langue>.json`, générées par `tools/translate.py` à partir du français :

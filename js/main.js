@@ -30,11 +30,12 @@ function pickLang() {
   const codes = list.map((l) => l.split("-")[0]);
   // Le français figure parmi les langues du visiteur : français.
   if (codes.includes("fr")) return "fr";
-  // Navigateurs « anti-pistage » (navigation privée de Firefox, Brave, Tor…) : ils annoncent toujours
-  // « en-US » et un fuseau UTC, quelle que soit la vraie langue → on ne peut pas savoir : français.
+  // Seulement de l'anglais annoncé, sur un appareil à l'heure de Paris ou en UTC : doute → français.
+  // C'est le cas de la navigation privée de Chrome (elle ne garde que la 1re langue des réglages)
+  // et des navigateurs « anti-pistage » (Firefox, Brave, Tor) qui annoncent toujours en-US + UTC.
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-  const spoofed = list.every((l) => l === "en-us" || l === "en") && /^(UTC|Etc\/UTC|Etc\/GMT|GMT)$/i.test(tz);
-  if (spoofed) return "fr";
+  const onlyEnglish = codes.every((c) => c === "en");
+  if (onlyEnglish && /^(Europe\/Paris|UTC|Etc\/UTC|Etc\/GMT|GMT)$/i.test(tz)) return "fr";
   const first = codes.find((c) => LANGS[c]);
   return first || "fr";
 }
