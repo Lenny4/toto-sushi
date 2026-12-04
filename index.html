@@ -40,6 +40,8 @@
         <strong>Toto Sushi</strong>
         <span class="status" data-status><i></i><span data-status-text>Horaires</span></span>
       </div>
+      <a class="ghost ghost--top" href="#" data-maps target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Itinéraire</span></a>
+      <a class="ghost ghost--top" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Commander en ligne</span></a>
       <a class="call call--top" href="tel:0143469719">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
         <span>01 43 46 97 19</span>
@@ -50,7 +52,7 @@
   <!-- INTRO COMPACTE -->
   <section class="intro">
     <h1>La carte</h1>
-    <p>Restaurant japonais · 151 rue de Charenton, Paris 12<sup>e</sup><br />Sur place, à emporter : <a href="tel:0143469719">appelez pour commander</a>.</p>
+    <p>Restaurant japonais · <a href="#" data-maps target="_blank" rel="noopener">151 rue de Charenton, Paris 12<sup>e</sup></a><br />Sur place ou à emporter : <a href="tel:0143469719">par téléphone</a> ou <a href="#" data-order target="_blank" rel="noopener">en ligne</a>.</p>
   </section>
 
   <!-- NAVIGATION DE LA CARTE -->
@@ -81,7 +83,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
           01 43 46 97 19
         </a>
-        <p class="muted">Sur place, à emporter ou <a href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">en ligne</a>.</p>
+        <a class="ghost" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander en ligne</a>
       </div>
       <div class="info__block">
         <h2>Horaires</h2>
@@ -94,7 +96,7 @@
         <h2>Adresse</h2>
         <p>151 rue de Charenton, 75012 Paris</p>
         <p class="muted">Métro Reuilly–Diderot · Gare de Lyon</p>
-        <a class="btn" href="https://maps.google.com/?q=Toto+Sushi+151+rue+de+Charenton+75012+Paris" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="ghost" href="#" data-maps target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ouvrir dans Google Maps</a>
       </div>
     </div>
 
@@ -117,13 +119,9 @@
 
   <!-- BARRE D'APPEL MOBILE -->
   <div class="callbar">
-    <a href="tel:0143469719" class="callbar__main">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-      Appeler pour commander
-    </a>
-    <a href="#infos" class="callbar__info" aria-label="Horaires et adresse">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-    </a>
+    <a href="tel:0143469719" class="callbar__btn callbar__btn--call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
+    <a href="#" data-order target="_blank" rel="noopener" class="callbar__btn callbar__btn--order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander</a>
+    <a href="#" data-maps target="_blank" rel="noopener" class="callbar__map" aria-label="Ouvrir dans Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
   </div>
 
   <!-- FICHE PLAT -->
@@ -138,12 +136,10 @@
         <h3 id="sheet-title" data-sheet-name></h3>
         <p data-sheet-desc></p>
         <p class="sheet__note" data-sheet-note></p>
-        <div class="sheet__foot">
-          <span class="price price--big" data-sheet-price></span>
-          <a class="call call--big" href="tel:0143469719">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-            Commander
-          </a>
+        <div class="sheet__price"><span class="price price--big" data-sheet-price></span></div>
+        <div class="sheet__actions">
+          <a class="call call--big" href="tel:0143469719"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
+          <a class="ghost ghost--big" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander en ligne</a>
         </div>
       </div>
     </div>

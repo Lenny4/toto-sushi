@@ -9,7 +9,8 @@ Site pensé pour le mobile et centré sur la carte : les visiteurs viennent voir
 - En-tête compact avec logo, statut « Ouvert / Fermé » en temps réel (heure de Paris) et numéro de téléphone
 - Carte complète (145 plats) sur une seule page, catégories collantes qui suivent le défilement, recherche
 - Fiche plat en panneau glissant (mobile) ou fenêtre (ordinateur) avec bouton « Commander » qui lance l'appel
-- Barre « Appeler pour commander » toujours visible sur mobile
+- Barre d'actions toujours visible sur mobile : Appeler, Commander en ligne, Google Maps
+- Commande en ligne : renvoie pour l'instant vers le module Wix du site actuel (`ORDER_URL` en haut de `js/main.js`, à remplacer par la future page de commande)
 - Infos pratiques (horaires avec le jour courant, adresse, itinéraire), photos du restaurant, réseaux sociaux
 - Données structurées schema.org `Restaurant`
 

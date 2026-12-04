@@ -6,6 +6,15 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const fmt = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 const norm = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/* ---------- Liens à adapter ---------- */
+// Commande en ligne : pour l'instant le module Wix du site actuel.
+// Remplacer par la future page de commande du site quand elle existera.
+const ORDER_URL = "https://www.totosushi.com/online-ordering";
+// Ouvre l'application Google Maps sur mobile, le site sur ordinateur.
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Toto%20Sushi%2C%20151%20rue%20de%20Charenton%2C%2075012%20Paris";
+document.querySelectorAll("[data-order]").forEach((a) => (a.href = ORDER_URL));
+document.querySelectorAll("[data-maps]").forEach((a) => (a.href = MAPS_URL));
+
 const SM = (k) => `img/menu/sm/${k}.webp`;
 const LG = (k) => `img/menu/${k}.webp`;
 
