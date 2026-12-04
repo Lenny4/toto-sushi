@@ -263,7 +263,7 @@ export const MENU = [
    },
    {
     "title": "Menus sushi & sashimi",
-    "note": "",
+    "note": "Avec soupe miso & salade",
     "items": [
      {
       "c": "A1",

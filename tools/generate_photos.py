@@ -19,7 +19,9 @@ STYLE = (
     "shot at a 45-degree angle, centered composition with some margin around the plate. "
     "Pure matte black background, soft warm studio key light from the upper left, subtle reflections, "
     "no people, no hands, no text, no logos, no watermark. Same setup for every dish of the menu: "
-    "served on a simple matte black stoneware plate unless stated otherwise."
+    "served on a simple matte black stoneware plate unless stated otherwise. "
+    "Restaurant rule: assorted sushi or sashimi ('assortiment', 'variés') only use salmon, tuna, sea bream and shrimp; "
+    "never show tamago omelette, octopus, inari, squid or any ingredient not listed."
 )
 
 GROUP_HINTS = {
@@ -42,6 +44,7 @@ SPECIAL = {
     "Litchi": "A small black bowl of peeled lychees in light syrup.",
     "Perle de coco": "Two Chinese coconut pearls (steamed glutinous rice balls covered with grated coconut) on a small plate with a drizzle of chocolate sauce.",
     "Nougat": "Pieces of Chinese sesame nougat on a small plate.",
+    "Petit chirashi": "A small bowl of vinegared sushi rice topped with diced raw salmon tartare and diced avocado, sprinkled with sesame seeds (small salmon-avocado chirashi).",
     "Bento sushi": "A kraft-paper takeaway bento box with compartments: assorted salmon sushi, california maki, edamame, shredded cabbage salad and rice.",
     "Bento sashimi": "A kraft-paper takeaway bento box with compartments: salmon and tuna sashimi, shredded cabbage salad, pickled radish and rice topped with nori.",
     "Bento brochettes": "A kraft-paper takeaway bento box with compartments: Japanese yakitori skewers (chicken meatballs, beef with cheese), shredded cabbage salad, pickled radish and rice topped with nori.",
@@ -50,7 +53,18 @@ SPECIAL = {
 
 # Descriptions plus précises que celles de la carte (intérieur / extérieur des rolls)
 DESC_OVERRIDE = {
-    "D2": "8 uramaki pieces filled with cream cheese and tempura shrimp, topped with thin slices of raw salmon and avocado, dusted with red spicy powder and drizzled with spicy mayo",
+    "D2": "8 uramaki pieces filled with cream cheese and tempura shrimp, topped with overlapping thin slices of green avocado and raw salmon (avocado clearly visible), dusted with red spicy powder and drizzled with spicy mayo",
+    "B": "8 crispy california roll pieces coated on the outside with orange crunchy tempura flakes (no sesame seeds), filled with fried salmon and cucumber, drizzled with spicy mayo",
+    "G": "8 california roll pieces filled with cooked tuna and avocado, the top drizzled with stripes of dark sweet brown sauce and sesame sauce",
+    "C": "about 8 small bite-size square pieces of layered pressed sushi (mille-feuille): alternating layers of sushi rice, raw salmon and raw tuna, each square topped with orange masago roe, with a drizzle of sweet sauce",
+    "E2": "4 elongated golden tempura-fried cheese sticks with a few fresh mint leaves",
+    "N5": "A bowl of white rice topped with large cubes of seared salmon, glazed and lightly grilled, with a small mix of sautéed vegetables",
+    "N7": "Katsudon: a bowl of white rice topped with a sliced breaded pork cutlet simmered together with beaten egg and onion",
+    "A22": "8 pieces of 'royal' california roll (avocado inside, each piece topped with a thin slice of raw salmon) and exactly 4 salmon nigiri sushi; 12 pieces in total",
+    "A19": "exactly 8 nigiri sushi (2 salmon, 2 tuna, 2 sea bream, 2 shrimp) and 6 classic salmon maki pieces with nori on the outside",
+    "A23": "8 pieces of 'royal' california roll (avocado inside, each piece topped with a thin slice of raw salmon) and 6 slices of raw salmon SASHIMI (plain sliced fish without rice) on shredded daikon; plus a separate small bowl of steamed white rice",
+    "A5": "6 california roll pieces salmon avocado (sesame outside), 5 nigiri sushi (2 salmon, 1 tuna, 1 sea bream, 1 shrimp), 3 salmon sashimi slices and 3 tuna sashimi slices (plain fish without rice); plus a separate small bowl of steamed white rice",
+    "K3": "exactly 6 nigiri sushi: 2 salmon, 2 tuna, 1 sea bream, 1 shrimp",
     "H": "8 grilled uramaki pieces filled with fried surimi and cucumber, topped with torched cream cheese and orange tobiko fish roe",
     "A": "8 rainbow california roll pieces topped alternately with raw salmon, avocado, raw tuna and sea bream slices",
     "M1": "6 pieces of 'salmon roll': small rolls of sushi rice wrapped on the outside with a thin slice of raw salmon (no nori, no sesame), filled with cream cheese",
@@ -59,7 +73,7 @@ DESC_OVERRIDE = {
     "M4": "6 pieces of 'salmon roll': small rolls of sushi rice wrapped on the outside with a thin slice of raw salmon (no nori, no sesame), filled with avocado",
     "M5": "6 pieces of 'salmon roll': small rolls of sushi rice wrapped on the outside with a thin slice of raw salmon (no nori, no sesame), filled with cream cheese and topped with finely chopped chives",
     "A7": "15 slices of assorted sashimi (salmon, tuna, sea bream) on the plate, plus a separate small bowl of steamed white rice clearly visible next to the plate",
-    "F": "8 torched caramelised nigiri sushi: 4 salmon, 2 sea bream, 1 shrimp, 1 grilled eel, with a small dish of spicy sauce",
+    "F": "8 nigiri sushi each covered with a baked, gratinated layer of creamy Japanese mayonnaise, lightly browned on top like a gratin: 4 salmon, 2 sea bream, 1 shrimp, 1 eel; a small dish of spicy sauce beside them",
 }
 
 SIDE_NOTES = {
@@ -112,6 +126,8 @@ def build_prompt(d):
             parts.append(f"Category: {ctx}.")
         if d.get("c") in DESC_OVERRIDE:
             desc = DESC_OVERRIDE[d["c"]]
+        if d["section"] == "Plateaux":
+            parts.append("Everything is presented on a traditional wooden Japanese sushi boat platter (bateau en bois), not on a plate.")
         if desc:
             parts.append(f"The plate must show exactly these components, with these piece counts (French description): {desc}.")
         parts.append("Every listed component must be clearly visible and recognisable; do not add other dishes.")
