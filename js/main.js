@@ -25,7 +25,7 @@ MENU.forEach((g) =>
     s.items.forEach((it) => {
       it.id = DISHES.length;
       it.note = s.note || "";
-      it.search = norm(`${it.c} ${it.n} ${it.d || ""} ${s.title || ""} ${g.title}`);
+      it.search = norm(`${it.c} ${it.n} ${it.d || ""} ${it.t || ""} ${s.title || ""} ${g.title}`);
       DISHES.push(it);
     })
   )
@@ -165,7 +165,7 @@ function openDish(id) {
   sheetImg.alt = d.n;
   $("[data-sheet-code]").textContent = d.c || "";
   $("[data-sheet-name]").textContent = d.n;
-  $("[data-sheet-desc]").textContent = d.d || "";
+  $("[data-sheet-desc]").textContent = d.t || d.d || "";
   $("[data-sheet-note]").textContent = d.note;
   $("[data-sheet-price]").textContent = fmt.format(d.p);
   panel.scrollTop = 0;
