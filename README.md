@@ -5,12 +5,14 @@ Proposition de refonte moderne du site de **Toto Sushi**, restaurant japonais au
 **🌐 Voir le site : https://lenny4.github.io/toto-sushi/**
 
 ## Contenu
-- Hero avec badge « Ouvert / Fermé » calculé en temps réel (heure de Paris)
-- Signatures de la maison
-- Carte complète et interactive : onglets par catégorie, recherche sans accents, filtres végétarien / signatures
-- Présentation, points forts relevés dans les avis, infos pratiques (horaires avec le jour courant mis en avant, carte Google Maps)
-- Liens vers la commande en ligne, Instagram et TikTok, bouton d'appel flottant sur mobile
-- Responsive, accessible (navigation clavier, `prefers-reduced-motion`), données structurées schema.org `Restaurant` pour le SEO
+- Hero plein écran avec la photo des plats et le vrai logo, badge « Ouvert / Fermé » en temps réel (heure de Paris)
+- Carrousel des signatures en grandes photos
+- Carte complète (145 plats, 9 catégories) en cartes photo, avec recherche ; un clic ouvre la fiche du plat
+- Galerie « Fait maison » (terrasse, découpe, riz, cuisson)
+- Infos pratiques en 3 tuiles et plan Google Maps
+- Responsive, accessible, données structurées schema.org `Restaurant`
+
+Photos, logo et carte proviennent du site actuel du restaurant. Il s'agit d'un concept de refonte non officiel.
 
 ## Stack
 HTML, CSS et JavaScript (modules ES), sans dépendance ni build.

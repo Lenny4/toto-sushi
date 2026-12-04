@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Toto Sushi · Restaurant japonais · Paris 12e</title>
   <meta name="description" content="Toto Sushi, restaurant japonais au 151 rue de Charenton, Paris 12e. Sushi, sashimi, california rolls, donburi, poke bowls. Sur place, à emporter et réservation." />
-  <meta name="theme-color" content="#0e0d0b" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23c8a35a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%230e0d0b' font-family='serif'>寿</text></svg>" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_64,h_64,q_90/favicon.png" />
+  <link rel="preconnect" href="https://static.wixstatic.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet" />
@@ -32,17 +33,15 @@
   <header class="nav" id="top">
     <div class="nav__inner">
       <a href="#top" class="brand" aria-label="Toto Sushi, accueil">
-        <span class="brand__mark">寿</span>
-        <span class="brand__name">Toto<em>Sushi</em></span>
+        <img src="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_240,h_180,q_90/logo.png" alt="Toto Sushi" width="80" height="60" />
       </a>
       <nav class="nav__links" aria-label="Navigation principale">
         <a href="#carte">La carte</a>
         <a href="#maison">La maison</a>
-        <a href="#avis">Avis</a>
         <a href="#infos">Infos</a>
       </nav>
       <div class="nav__cta">
-        <span class="status" data-status><span class="status__dot"></span><span data-status-text>…</span></span>
+        <span class="status" data-status><span class="status__dot"></span><span data-status-text></span></span>
         <a class="btn btn--gold btn--sm" href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">Commander</a>
         <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
       </div>
@@ -52,181 +51,99 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="hero__bg" aria-hidden="true">
-        <span class="hero__kanji">鮨</span>
-        <div class="hero__sun"></div>
-      </div>
+      <img class="hero__img"
+        src="https://static.wixstatic.com/media/997ada_838bf6e48ede4e439ac4249d2d83bc3a~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,enc_auto/hero.jpg"
+        srcset="https://static.wixstatic.com/media/997ada_838bf6e48ede4e439ac4249d2d83bc3a~mv2.jpg/v1/fill/w_960,h_640,al_c,q_80,enc_auto/hero.jpg 960w,
+                https://static.wixstatic.com/media/997ada_838bf6e48ede4e439ac4249d2d83bc3a~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,enc_auto/hero.jpg 1920w"
+        sizes="100vw" alt="Assortiment de sushi, sashimi, gyoza et chirashi de Toto Sushi" fetchpriority="high" />
       <div class="hero__content">
         <p class="eyebrow">Restaurant japonais · Paris 12<sup>e</sup></p>
-        <h1>Le poisson frais,<br /><em>roulé avec soin.</em></h1>
-        <p class="hero__lead">Sushi, sashimi, california rolls et donburi préparés à la minute, rue de Charenton. Sur place, en terrasse ou à emporter.</p>
+        <h1>Toto <em>Sushi</em></h1>
         <div class="hero__actions">
-          <a class="btn btn--gold" href="#carte">Découvrir la carte</a>
-          <a class="btn btn--ghost" href="tel:0143469719">Réserver · 01 43 46 97 19</a>
+          <a class="btn btn--gold" href="#carte">Voir la carte</a>
+          <a class="btn btn--ghost" href="tel:0143469719">Réserver</a>
         </div>
-        <ul class="hero__facts">
-          <li><strong>Terrasse</strong><span>Aux beaux jours</span></li>
-          <li><strong>90+</strong><span>Plats à la carte</span></li>
-          <li><strong>12–23h</strong><span>Midi & soir</span></li>
-        </ul>
       </div>
-      <a href="#signatures" class="hero__scroll" aria-label="Défiler">↓</a>
     </section>
 
     <!-- SIGNATURES -->
-    <section class="section signatures" id="signatures">
-      <div class="section__head">
-        <p class="eyebrow">Nos incontournables</p>
-        <h2>Les signatures de la maison</h2>
+    <section class="strip" aria-label="Nos signatures">
+      <div class="strip__head">
+        <h2>Signatures</h2>
+        <div class="strip__nav">
+          <button aria-label="Précédent" data-strip="-1">←</button>
+          <button aria-label="Suivant" data-strip="1">→</button>
+        </div>
       </div>
-      <div class="sig-grid">
-        <article class="sig sig--a">
-          <div class="sig__art" aria-hidden="true"><div class="roll"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="sig__body">
-            <span class="sig__code">A</span>
-            <h3>California royal arc-en-ciel</h3>
-            <p>Saumon, avocat, thon et daurade. Le roll que nos clients recommandent le plus.</p>
-            <span class="price">11,50 €</span>
-          </div>
-        </article>
-        <article class="sig sig--b">
-          <div class="sig__art" aria-hidden="true"><div class="flame"></div></div>
-          <div class="sig__body">
-            <span class="sig__code">D2</span>
-            <h3>Grand dragon roll épicé</h3>
-            <p>Cheese et tempura crevette, recouvert de saumon, avocat et poudre épicée.</p>
-            <span class="price">13,90 €</span>
-          </div>
-        </article>
-        <article class="sig sig--c">
-          <div class="sig__art" aria-hidden="true"><div class="bowl"></div></div>
-          <div class="sig__body">
-            <span class="sig__code">N3</span>
-            <h3>Donburi poisson</h3>
-            <p>Sashimi de saumon, thon et daurade, sushi anguille et crevette grillés, sur riz.</p>
-            <span class="price">17,80 €</span>
-          </div>
-        </article>
-      </div>
+      <div class="strip__track" data-signatures></div>
     </section>
 
     <!-- CARTE -->
     <section class="section carte" id="carte">
-      <div class="section__head">
-        <p class="eyebrow">お品書き · Menu</p>
+      <div class="carte__head">
         <h2>La carte</h2>
-        <p class="section__sub">Prix TTC. Tous nos plats sont disponibles sur place et à emporter.</p>
-      </div>
-
-      <div class="carte__tools">
-        <div class="tabs" role="tablist" aria-label="Catégories" data-tabs></div>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" placeholder="Rechercher un plat, un ingrédient…" data-search aria-label="Rechercher dans la carte" />
+          <input type="search" placeholder="Rechercher" data-search aria-label="Rechercher un plat" />
         </label>
       </div>
-      <div class="filters">
-        <button class="chip" data-filter="veggie" aria-pressed="false">🌱 Végétarien</button>
-        <button class="chip" data-filter="signature" aria-pressed="false">★ Signatures</button>
-      </div>
-
-      <div class="carte__list" data-menu aria-live="polite"></div>
-      <p class="carte__empty" data-empty hidden>Aucun plat ne correspond à votre recherche.</p>
+      <div class="tabs" role="tablist" aria-label="Catégories" data-tabs></div>
+      <div data-menu></div>
+      <p class="carte__empty" data-empty hidden>Aucun plat trouvé.</p>
     </section>
 
-    <!-- MAISON -->
+    <!-- MAISON / GALERIE -->
     <section class="section maison" id="maison">
-      <div class="maison__grid">
-        <div class="maison__text">
-          <p class="eyebrow">La maison</p>
-          <h2>Bienvenue chez Toto Sushi</h2>
-          <p>Notre cuisine mise sur des produits de qualité, une cuisson maîtrisée et des recettes originales, du california grillé au sushi caramélisé.</p>
-          <p>On vous accueille dans une salle chaleureuse ou en terrasse, avec un service attentionné. Les portions sont généreuses et le poisson arrive frais.</p>
-          <div class="maison__pillars">
-            <div><span>鮮</span><strong>Fraîcheur</strong><small>Poisson sélectionné chaque jour</small></div>
-            <div><span>技</span><strong>Savoir-faire</strong><small>Rolls préparés à la commande</small></div>
-            <div><span>和</span><strong>Convivialité</strong><small>Salle & terrasse</small></div>
-          </div>
-        </div>
-        <div class="maison__visual" aria-hidden="true">
-          <div class="noren"><span>と</span><span>と</span><span>寿</span><span>司</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AVIS -->
-    <section class="section avis" id="avis">
-      <div class="section__head">
-        <p class="eyebrow">Ils en parlent</p>
-        <h2>Ce qui revient dans les avis</h2>
-      </div>
-      <div class="avis__grid">
-        <figure class="review">
-          <span class="review__kanji">鮮</span>
-          <h3>Poisson frais</h3>
-          <p>C'est le point qui revient le plus souvent dans les avis de nos clients.</p>
+      <h2>Fait maison</h2>
+      <div class="gallery">
+        <figure class="g g--tall">
+          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_a3504b57b53c4c4a872c19a48df2da78~mv2.jpg/v1/fill/w_900,h_1200,al_c,q_80,enc_auto/terrasse.jpg" alt="Terrasse de Toto Sushi rue de Charenton" />
+          <figcaption>La terrasse</figcaption>
         </figure>
-        <figure class="review">
-          <span class="review__kanji">盛</span>
-          <h3>Portions généreuses</h3>
-          <p>Les menus sont copieux. L'assiette de makis royaux arc-en-ciel est souvent citée.</p>
+        <figure class="g">
+          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_b8ddadaa4a094827bdae8802c2cd6568f000.jpg/v1/fill/w_800,h_800,al_c,q_80,enc_auto/decoupe.jpg" alt="Découpe d'un filet de saumon frais" />
+          <figcaption>Découpe</figcaption>
         </figure>
-        <figure class="review">
-          <span class="review__kanji">笑</span>
-          <h3>Accueil & terrasse</h3>
-          <p>Une équipe sympathique, des commandes rapides et une terrasse agréable.</p>
+        <figure class="g">
+          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_dfe24ced50dc47949c7abb623692e2edf000.jpg/v1/fill/w_800,h_800,al_c,q_80,enc_auto/riz.jpg" alt="Lavage du riz dans un baquet en bois" />
+          <figcaption>Riz</figcaption>
+        </figure>
+        <figure class="g g--wide">
+          <img loading="lazy" src="https://static.wixstatic.com/media/997ada_65e60a6a4f2e4fe0bc645b93471c059af000.jpg/v1/fill/w_1200,h_800,al_c,q_80,enc_auto/cuisson.jpg" alt="Saumon saisi à la poêle" />
+          <figcaption>Cuisson</figcaption>
         </figure>
       </div>
-      <p class="avis__more"><a href="https://www.google.com/maps/place/Toto+Sushi./@48.845008,2.3826063,15z/data=!4m7!3m6!1s0x0:0x7d1299fa71b495b8!8m2!3d48.8450175!4d2.3826113!9m1!1b1" target="_blank" rel="noopener">Lire les avis sur Google →</a></p>
     </section>
 
     <!-- INFOS -->
     <section class="section infos" id="infos">
-      <div class="infos__grid">
-        <div class="infos__card">
-          <p class="eyebrow">Nous trouver</p>
-          <h2>Infos pratiques</h2>
-
-          <div class="infos__block">
-            <h3>Adresse</h3>
-            <p>151 rue de Charenton<br />75012 Paris</p>
-            <p class="muted">Métro Reuilly–Diderot (1, 8) · Gare de Lyon</p>
-          </div>
-
-          <div class="infos__block">
-            <h3>Horaires</h3>
-            <table class="hours" data-hours>
-              <tr data-day="1"><th>Lundi</th><td>12h–15h · 19h–23h</td></tr>
-              <tr data-day="2"><th>Mardi</th><td>12h–15h · 19h–23h</td></tr>
-              <tr data-day="3"><th>Mercredi</th><td>12h–15h · 19h–23h</td></tr>
-              <tr data-day="4"><th>Jeudi</th><td>12h–15h · 19h–23h</td></tr>
-              <tr data-day="5"><th>Vendredi</th><td>12h–15h · 19h–23h</td></tr>
-              <tr data-day="6"><th>Samedi</th><td>12h–15h · 19h–23h</td></tr>
-              <tr data-day="0"><th>Dimanche</th><td>19h–23h</td></tr>
-            </table>
-          </div>
-
-          <div class="infos__block">
-            <h3>Réservation & contact</h3>
-            <p><a class="link" href="tel:0143469719">01 43 46 97 19</a></p>
-          </div>
-
-          <div class="infos__actions">
-            <a class="btn btn--gold" href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">Commander à emporter</a>
-            <a class="btn btn--ghost" href="https://maps.google.com/?q=Toto+Sushi+151+rue+de+Charenton+75012+Paris" target="_blank" rel="noopener">Itinéraire</a>
-          </div>
+      <div class="infos__tiles">
+        <a class="tile" href="https://maps.google.com/?q=Toto+Sushi+151+rue+de+Charenton+75012+Paris" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <strong>151 rue de Charenton</strong>
+          <span>75012 Paris</span>
+        </a>
+        <div class="tile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <strong>12h–15h · 19h–23h</strong>
+          <span>Fermé dimanche midi</span>
         </div>
-        <div class="infos__map">
-          <iframe title="Carte : Toto Sushi, 151 rue de Charenton" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=151%20rue%20de%20Charenton%2075012%20Paris&z=16&output=embed"></iframe>
-        </div>
+        <a class="tile" href="tel:0143469719">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <strong>01 43 46 97 19</strong>
+          <span>Réservation</span>
+        </a>
+      </div>
+      <div class="infos__map">
+        <iframe title="Plan d'accès : Toto Sushi, 151 rue de Charenton" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=151%20rue%20de%20Charenton%2075012%20Paris&z=16&output=embed"></iframe>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer__inner">
-      <a href="#top" class="brand"><span class="brand__mark">寿</span><span class="brand__name">Toto<em>Sushi</em></span></a>
+      <img src="https://static.wixstatic.com/media/997ada_c4520219f608479396f4d121ed525588~mv2.png/v1/fit/w_160,h_120,q_90/logo.png" alt="Toto Sushi" width="64" height="48" loading="lazy" />
       <div class="footer__social">
         <a href="https://www.instagram.com/totosushi12/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
@@ -234,14 +151,31 @@
         <a href="https://www.tiktok.com/@totosushi" target="_blank" rel="noopener" aria-label="TikTok">
           <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg>
         </a>
+        <a href="https://www.google.com/maps/place/Toto+Sushi./@48.845008,2.3826063,15z/data=!4m7!3m6!1s0x0:0x7d1299fa71b495b8!8m2!3d48.8450175!4d2.3826113!9m1!1b1" target="_blank" rel="noopener" aria-label="Avis Google">
+          <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+        </a>
       </div>
-      <p class="footer__copy">© <span data-year></span> Toto Sushi · 151 rue de Charenton, 75012 Paris</p>
+      <p class="footer__copy">Concept de refonte non officiel · © <span data-year></span> Toto Sushi</p>
     </div>
   </footer>
 
   <a class="fab" href="tel:0143469719" aria-label="Appeler le restaurant">
     <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
   </a>
+
+  <dialog class="dish" data-dish>
+    <button class="dish__close" aria-label="Fermer" data-close>×</button>
+    <img data-dish-img alt="" />
+    <div class="dish__body">
+      <span class="dish__code" data-dish-code></span>
+      <h3 data-dish-name></h3>
+      <p data-dish-desc></p>
+      <div class="dish__foot">
+        <span class="price" data-dish-price></span>
+        <a class="btn btn--gold btn--sm" href="https://www.totosushi.com/online-ordering" target="_blank" rel="noopener">Commander</a>
+      </div>
+    </div>
+  </dialog>
 
   <script type="module" src="js/main.js"></script>
 </body>
