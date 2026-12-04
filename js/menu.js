@@ -2,214 +2,6 @@
 // c = code, n = nom, d = description, p = prix, i = photo (img/menu/<i>.webp), s = signature
 export const MENU = [
  {
-  "id": "signatures",
-  "title": "Spécial rolls",
-  "jp": "特製",
-  "sections": [
-   {
-    "title": null,
-    "note": "",
-    "items": [
-     {
-      "c": "D2",
-      "n": "Grand dragon roll épicé",
-      "p": 13.9,
-      "d": "8 pièces · cheese, tempura crevette · saumon avocat, poudre épicée",
-      "i": "d2-grand-dragon-roll-epice",
-      "s": 1,
-      "t": "8 pièces généreuses : cœur de crevette tempura et cream cheese, coiffées de saumon et d'avocat, relevées de mayo épicée et d'une pointe de piment."
-     },
-     {
-      "c": "B",
-      "n": "California saumon grillé",
-      "p": 11.5,
-      "d": "8 pièces · saumon frit, concombre sauce mayo épicée",
-      "i": "b-california-saumon-grille",
-      "t": "8 pièces à l'enrobage doré et croustillant, garnies de saumon frit et de concombre, avec un filet de mayo épicée."
-     },
-     {
-      "c": "D",
-      "n": "California dragon",
-      "p": 11.5,
-      "d": "8 pièces · tempura crevette, concombre",
-      "i": "d-california-dragon",
-      "t": "8 pièces garnies de crevette tempura et de concombre, enveloppées d'avocat fondant et nappées de sauce sucrée."
-     },
-     {
-      "c": "A",
-      "n": "California royal arc-en-ciel",
-      "p": 11.5,
-      "d": "8 pièces · saumon avocat thon daurade",
-      "i": "a-california-royal-arc-en-ciel",
-      "s": 1,
-      "t": "8 pièces arc-en-ciel : chaque california est coiffée tour à tour de saumon, d'avocat, de thon et de daurade."
-     },
-     {
-      "c": "G",
-      "n": "California frit",
-      "p": 11.5,
-      "d": "8 pièces · thon cuit, sauce sésame, avocat",
-      "i": "g-california-frit",
-      "t": "8 pièces frites et dorées, garnies de thon cuit et d'avocat, nappées de sauce sésame et de sauce sucrée."
-     },
-     {
-      "c": "H",
-      "n": "Cheese roll grillé",
-      "p": 12.5,
-      "d": "8 pièces · surimi frit, concombre · cheese, tobiko",
-      "i": "h-cheese-roll-grille",
-      "t": "8 pièces gratinées : surimi frit et concombre à l'intérieur, cream cheese doré au chalumeau et œufs de poisson tobiko sur le dessus."
-     },
-     {
-      "c": "I",
-      "n": "Futomaki grillé",
-      "p": 11.9,
-      "d": "5 pièces · saumon, tempura crevette, avocat, radis, concombre",
-      "i": "i-futomaki-grille",
-      "t": "5 grosses tranches à la nori grillée, garnies de saumon, crevette tempura, avocat, radis et concombre."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "entrees",
-  "title": "Entrées",
-  "jp": "前菜",
-  "sections": [
-   {
-    "title": null,
-    "note": "",
-    "items": [
-     {
-      "c": "E1",
-      "n": "Tempura crevette",
-      "p": 7.5,
-      "d": "4 pièces",
-      "i": "e1-tempura-crevette",
-      "t": "4 crevettes en tempura, dans une panure légère et croustillante."
-     },
-     {
-      "c": "E2",
-      "n": "Tempura cheese",
-      "p": 7.5,
-      "d": "4 pièces",
-      "i": "e2-tempura-cheese",
-      "t": "4 bâtonnets de fromage en tempura, croustillants dehors, fondants dedans."
-     },
-     {
-      "c": "NP",
-      "n": "Nem au poulet",
-      "p": 5.5,
-      "d": "4 pièces",
-      "i": "np-nem-au-poulet",
-      "t": "4 nems dorés et croustillants, farcis au poulet."
-     },
-     {
-      "c": "V4",
-      "n": "Gyoza au poulet grillé",
-      "p": 6.5,
-      "d": "6 pièces",
-      "i": "v4-gyoza-au-poulet-grille",
-      "t": "6 raviolis japonais au poulet, saisis à la poêle pour une base grillée et croustillante."
-     },
-     {
-      "c": "V3",
-      "n": "Gyoza grillé au flocon de neige",
-      "p": 7.5,
-      "d": "6 pièces",
-      "i": "v3-gyoza-grille-au-flocon-de-neige",
-      "t": "6 gyoza grillés, reliés par une fine dentelle croustillante : le « flocon de neige »."
-     },
-     {
-      "c": "NC",
-      "n": "Nem crevette",
-      "p": 5.9,
-      "d": "4 pièces",
-      "i": "nc-nem-crevette",
-      "t": "4 nems dorés et croustillants, farcis à la crevette."
-     },
-     {
-      "c": "E3",
-      "n": "Edamame",
-      "p": 4.5,
-      "i": "e3-edamame",
-      "t": "Fèves de soja dans leur cosse, cuites à la vapeur et légèrement salées, à grignoter du bout des doigts."
-     },
-     {
-      "c": "E4",
-      "n": "Salade d’algues",
-      "p": 5.0,
-      "i": "e4-salade-dalgues",
-      "t": "Algues wakame marinées et parsemées de sésame, fraîches et croquantes."
-     },
-     {
-      "c": "E5",
-      "n": "Salade verte saumon avocat",
-      "p": 7.5,
-      "i": "e5-salade-verte-saumon-avocat",
-      "t": "Salade verte croquante, dés de saumon cru et avocat."
-     },
-     {
-      "c": "E6",
-      "n": "Riz cantonais curry",
-      "p": 8.5,
-      "i": "e6-riz-cantonais-curry",
-      "t": "Riz sauté au wok façon cantonaise, parfumé au curry : œuf, jambon et petits pois."
-     },
-     {
-      "c": "E7",
-      "n": "Riz cantonais nature",
-      "p": 6.9,
-      "i": "e7-riz-cantonais-nature",
-      "t": "Riz sauté au wok façon cantonaise : œuf, jambon et petits pois."
-     }
-    ]
-   },
-   {
-    "title": "Accompagnements",
-    "note": "",
-    "items": [
-     {
-      "c": "",
-      "n": "Soupe miso",
-      "p": 3.5,
-      "i": "soupe-miso",
-      "t": "Bouillon miso au tofu, aux algues wakame et à la ciboule."
-     },
-     {
-      "c": "",
-      "n": "Salade de chou",
-      "p": 3.5,
-      "i": "salade-de-chou",
-      "t": "Chou blanc finement émincé et carotte, assaisonnement léger."
-     },
-     {
-      "c": "",
-      "n": "Riz nature",
-      "p": 3.5,
-      "i": "riz-nature",
-      "t": "Un bol de riz japonais blanc, cuit à la vapeur."
-     },
-     {
-      "c": "",
-      "n": "Riz vinaigré",
-      "p": 3.5,
-      "i": "riz-vinaigre",
-      "t": "Un bol de riz à sushi vinaigré, parsemé de sésame."
-     },
-     {
-      "c": "",
-      "n": "Petit chirashi",
-      "p": 7.9,
-      "i": "petit-chirashi",
-      "t": "Un petit bol de riz vinaigré garni de tartare de saumon et d'avocat, parsemé de sésame."
-     }
-    ]
-   }
-  ]
- },
- {
   "id": "menus",
   "title": "Menus",
   "jp": "定食",
@@ -485,6 +277,214 @@ export const MENU = [
       "d": "6 brochettes · 3 bœuf au fromage, 3 saumon",
       "i": "b5-menu-b5",
       "t": "6 brochettes grillées : 3 bœuf au fromage et 3 saumon."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "signatures",
+  "title": "Spécial rolls",
+  "jp": "特製",
+  "sections": [
+   {
+    "title": null,
+    "note": "",
+    "items": [
+     {
+      "c": "D2",
+      "n": "Grand dragon roll épicé",
+      "p": 13.9,
+      "d": "8 pièces · cheese, tempura crevette · saumon avocat, poudre épicée",
+      "i": "d2-grand-dragon-roll-epice",
+      "s": 1,
+      "t": "8 pièces généreuses : cœur de crevette tempura et cream cheese, coiffées de saumon et d'avocat, relevées de mayo épicée et d'une pointe de piment."
+     },
+     {
+      "c": "B",
+      "n": "California saumon grillé",
+      "p": 11.5,
+      "d": "8 pièces · saumon frit, concombre sauce mayo épicée",
+      "i": "b-california-saumon-grille",
+      "t": "8 pièces à l'enrobage doré et croustillant, garnies de saumon frit et de concombre, avec un filet de mayo épicée."
+     },
+     {
+      "c": "D",
+      "n": "California dragon",
+      "p": 11.5,
+      "d": "8 pièces · tempura crevette, concombre",
+      "i": "d-california-dragon",
+      "t": "8 pièces garnies de crevette tempura et de concombre, enveloppées d'avocat fondant et nappées de sauce sucrée."
+     },
+     {
+      "c": "A",
+      "n": "California royal arc-en-ciel",
+      "p": 11.5,
+      "d": "8 pièces · saumon avocat thon daurade",
+      "i": "a-california-royal-arc-en-ciel",
+      "s": 1,
+      "t": "8 pièces arc-en-ciel : chaque california est coiffée tour à tour de saumon, d'avocat, de thon et de daurade."
+     },
+     {
+      "c": "G",
+      "n": "California frit",
+      "p": 11.5,
+      "d": "8 pièces · thon cuit, sauce sésame, avocat",
+      "i": "g-california-frit",
+      "t": "8 pièces frites et dorées, garnies de thon cuit et d'avocat, nappées de sauce sésame et de sauce sucrée."
+     },
+     {
+      "c": "H",
+      "n": "Cheese roll grillé",
+      "p": 12.5,
+      "d": "8 pièces · surimi frit, concombre · cheese, tobiko",
+      "i": "h-cheese-roll-grille",
+      "t": "8 pièces gratinées : surimi frit et concombre à l'intérieur, cream cheese doré au chalumeau et œufs de poisson tobiko sur le dessus."
+     },
+     {
+      "c": "I",
+      "n": "Futomaki grillé",
+      "p": 11.9,
+      "d": "5 pièces · saumon, tempura crevette, avocat, radis, concombre",
+      "i": "i-futomaki-grille",
+      "t": "5 grosses tranches à la nori grillée, garnies de saumon, crevette tempura, avocat, radis et concombre."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "entrees",
+  "title": "Entrées",
+  "jp": "前菜",
+  "sections": [
+   {
+    "title": null,
+    "note": "",
+    "items": [
+     {
+      "c": "E1",
+      "n": "Tempura crevette",
+      "p": 7.5,
+      "d": "4 pièces",
+      "i": "e1-tempura-crevette",
+      "t": "4 crevettes en tempura, dans une panure légère et croustillante."
+     },
+     {
+      "c": "E2",
+      "n": "Tempura cheese",
+      "p": 7.5,
+      "d": "4 pièces",
+      "i": "e2-tempura-cheese",
+      "t": "4 bâtonnets de fromage en tempura, croustillants dehors, fondants dedans."
+     },
+     {
+      "c": "NP",
+      "n": "Nem au poulet",
+      "p": 5.5,
+      "d": "4 pièces",
+      "i": "np-nem-au-poulet",
+      "t": "4 nems dorés et croustillants, farcis au poulet."
+     },
+     {
+      "c": "V4",
+      "n": "Gyoza au poulet grillé",
+      "p": 6.5,
+      "d": "6 pièces",
+      "i": "v4-gyoza-au-poulet-grille",
+      "t": "6 raviolis japonais au poulet, saisis à la poêle pour une base grillée et croustillante."
+     },
+     {
+      "c": "V3",
+      "n": "Gyoza grillé au flocon de neige",
+      "p": 7.5,
+      "d": "6 pièces",
+      "i": "v3-gyoza-grille-au-flocon-de-neige",
+      "t": "6 gyoza grillés, reliés par une fine dentelle croustillante : le « flocon de neige »."
+     },
+     {
+      "c": "NC",
+      "n": "Nem crevette",
+      "p": 5.9,
+      "d": "4 pièces",
+      "i": "nc-nem-crevette",
+      "t": "4 nems dorés et croustillants, farcis à la crevette."
+     },
+     {
+      "c": "E3",
+      "n": "Edamame",
+      "p": 4.5,
+      "i": "e3-edamame",
+      "t": "Fèves de soja dans leur cosse, cuites à la vapeur et légèrement salées, à grignoter du bout des doigts."
+     },
+     {
+      "c": "E4",
+      "n": "Salade d’algues",
+      "p": 5.0,
+      "i": "e4-salade-dalgues",
+      "t": "Algues wakame marinées et parsemées de sésame, fraîches et croquantes."
+     },
+     {
+      "c": "E5",
+      "n": "Salade verte saumon avocat",
+      "p": 7.5,
+      "i": "e5-salade-verte-saumon-avocat",
+      "t": "Salade verte croquante, dés de saumon cru et avocat."
+     },
+     {
+      "c": "E6",
+      "n": "Riz cantonais curry",
+      "p": 8.5,
+      "i": "e6-riz-cantonais-curry",
+      "t": "Riz sauté au wok façon cantonaise, parfumé au curry : œuf, jambon et petits pois."
+     },
+     {
+      "c": "E7",
+      "n": "Riz cantonais nature",
+      "p": 6.9,
+      "i": "e7-riz-cantonais-nature",
+      "t": "Riz sauté au wok façon cantonaise : œuf, jambon et petits pois."
+     }
+    ]
+   },
+   {
+    "title": "Accompagnements",
+    "note": "",
+    "items": [
+     {
+      "c": "",
+      "n": "Soupe miso",
+      "p": 3.5,
+      "i": "soupe-miso",
+      "t": "Bouillon miso au tofu, aux algues wakame et à la ciboule."
+     },
+     {
+      "c": "",
+      "n": "Salade de chou",
+      "p": 3.5,
+      "i": "salade-de-chou",
+      "t": "Chou blanc finement émincé et carotte, assaisonnement léger."
+     },
+     {
+      "c": "",
+      "n": "Riz nature",
+      "p": 3.5,
+      "i": "riz-nature",
+      "t": "Un bol de riz japonais blanc, cuit à la vapeur."
+     },
+     {
+      "c": "",
+      "n": "Riz vinaigré",
+      "p": 3.5,
+      "i": "riz-vinaigre",
+      "t": "Un bol de riz à sushi vinaigré, parsemé de sésame."
+     },
+     {
+      "c": "",
+      "n": "Petit chirashi",
+      "p": 7.9,
+      "i": "petit-chirashi",
+      "t": "Un petit bol de riz vinaigré garni de tartare de saumon et d'avocat, parsemé de sésame."
      }
     ]
    }
