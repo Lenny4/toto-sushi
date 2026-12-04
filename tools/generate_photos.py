@@ -204,7 +204,9 @@ def main():
             print(f"--- {d['key']}\n{build_prompt(d).split(chr(10)+chr(10))[1]}\n")
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    todo = [d for d in dishes if args.force or not (OUT / f"{d['key']}.webp").exists()]
+    # Photos faites à partir de vraies photos (voir README, Crédits photos) : jamais écrasées.
+    KEEP = {"coca-cola", "coca-cola-zero", "orangina"}
+    todo = [d for d in dishes if d["key"] not in KEEP and (args.force or not (OUT / f"{d['key']}.webp").exists())]
     if args.limit:
         todo = todo[: args.limit]
     print(f"{len(todo)} image(s) à générer ({args.model}, {args.quality}, {args.size})")

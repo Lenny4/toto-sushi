@@ -1327,7 +1327,7 @@ export const MENU = [
       "n": "Orangina",
       "p": 2.8,
       "i": "orangina",
-      "t": "Canette bien fraîche."
+      "t": "La petite bouteille ronde, bien fraîche."
      },
      {
       "c": "",

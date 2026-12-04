@@ -200,3 +200,4 @@ p { margin: 0; }
 /* Emoji des catégories */
 .emo { font-style: normal; margin-right: .35em; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
 .cat h2 .emo { font-size: .8em; margin-right: -.2rem; }
+.legal a { color: inherit; text-decoration: underline; }

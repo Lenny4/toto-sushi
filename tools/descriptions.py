@@ -169,7 +169,7 @@ T = {
     "D5": "Nougat chinois au sésame, croquant.",
     "Coca-Cola": "Canette bien fraîche.",
     "Coca-Cola zéro": "Canette bien fraîche, sans sucres.",
-    "Orangina": "Canette bien fraîche.",
+    "Orangina": "La petite bouteille ronde, bien fraîche.",
     "Ice tea": "Canette de thé glacé à la pêche.",
     "Jus de fruits": "Un verre de jus de fruits bien frais.",
     "Asahi / Tsingtao 33 cl": "Bière blonde japonaise ou chinoise, 33 cl, bien fraîche.",

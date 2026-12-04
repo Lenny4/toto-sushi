@@ -23,6 +23,16 @@ python3 tools/generate_photos.py --model gpt-image-2.6-sunburst --only A5 D2 --f
 python3 tools/finalize_photos.py                                                        # miniatures + liens dans js/menu.js
 ```
 
+## Crédits photos
+
+Les photos de la carte sont générées par IA, sauf les boissons Coca-Cola, Coca-Cola Zero et Orangina : elles ont été mises en scène (fond noir, assiette) à partir de ces photos de Wikimedia Commons, pour garder les vrais logos.
+
+- Coca-Cola : « Coca-Cola Trio: Zero Sugar, Original, and Diet Coke », James Larrison, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [source](https://commons.wikimedia.org/wiki/File:Coca-Cola_Trio-_Zero_Sugar,_Original,_and_Diet_Coke.jpg)
+- Coca-Cola Zero : « 2 cans of Coca-Cola Zero Sugar 20220124 », Solomon203, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source](https://commons.wikimedia.org/wiki/File:2_cans_of_Coca-Cola_Zero_Sugar_20220124.jpg). L'image dérivée `img/menu/coca-cola-zero.webp` est diffusée sous la même licence.
+- Orangina : « 025l MW Orangina Original », CF496233, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://commons.wikimedia.org/wiki/File:025l_MW_Orangina_Original.png)
+
+Les marques citées appartiennent à leurs propriétaires.
+
 ## Stack
 HTML, CSS et JavaScript (modules ES), sans dépendance ni build.
 
