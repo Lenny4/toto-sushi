@@ -5,6 +5,7 @@ export const MENU = [
   "id": "menus",
   "title": "Menus",
   "jp": "定食",
+  "e": "🍱",
   "sections": [
    {
     "title": "Menus maki",
@@ -286,6 +287,7 @@ export const MENU = [
   "id": "signatures",
   "title": "Spécial rolls",
   "jp": "特製",
+  "e": "✨",
   "sections": [
    {
     "title": null,
@@ -357,6 +359,7 @@ export const MENU = [
   "id": "entrees",
   "title": "Entrées",
   "jp": "前菜",
+  "e": "🥟",
   "sections": [
    {
     "title": null,
@@ -494,6 +497,7 @@ export const MENU = [
   "id": "donburi",
   "title": "Chirashi & donburi",
   "jp": "丼",
+  "e": "🍚",
   "sections": [
    {
     "title": "Chirashi",
@@ -632,6 +636,7 @@ export const MENU = [
   "id": "bowls",
   "title": "Bowls & nouilles",
   "jp": "麺",
+  "e": "🍜",
   "sections": [
    {
     "title": "Poke bowl & bo bun",
@@ -683,6 +688,7 @@ export const MENU = [
   "id": "piece",
   "title": "À la pièce",
   "jp": "寿司",
+  "e": "🍣",
   "sections": [
    {
     "title": "Sashimi",
@@ -1119,6 +1125,7 @@ export const MENU = [
   "id": "yakitori",
   "title": "Yakitori",
   "jp": "焼鳥",
+  "e": "🍢",
   "sections": [
    {
     "title": null,
@@ -1196,6 +1203,7 @@ export const MENU = [
   "id": "partager",
   "title": "À partager",
   "jp": "舟盛",
+  "e": "🥢",
   "sections": [
    {
     "title": "Plateaux",
@@ -1267,6 +1275,7 @@ export const MENU = [
   "id": "desserts",
   "title": "Desserts & boissons",
   "jp": "甘味",
+  "e": "🍡",
   "sections": [
    {
     "title": "Desserts",

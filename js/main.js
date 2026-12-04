@@ -45,7 +45,7 @@ const card = (d) => `
 $("[data-menu]").innerHTML = MENU.map(
   (g) => `
   <section class="cat" id="${g.id}" data-cat>
-    <h2><span>${g.jp}</span>${g.title}</h2>
+    <h2><i class="emo" aria-hidden="true">${g.e}</i>${g.title}<span>${g.jp}</span></h2>
     ${g.sections
       .map(
         (s) => `
@@ -60,7 +60,7 @@ $("[data-menu]").innerHTML = MENU.map(
 
 /* ---------- Catégories (barre collante + suivi du défilement) ---------- */
 const catsEl = $("[data-cats]");
-catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}">${g.title}</a>`).join("");
+catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}"><i class="emo" aria-hidden="true">${g.e}</i>${g.title}</a>`).join("");
 const catLinks = $$("a", catsEl);
 const stickyOffset = () => $(".cats").offsetHeight + $(".top").offsetHeight;
 

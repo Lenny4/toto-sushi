@@ -196,3 +196,7 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Emoji des catégories */
+.emo { font-style: normal; margin-right: .35em; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+.cat h2 .emo { font-size: .8em; margin-right: -.2rem; }
