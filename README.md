@@ -2,6 +2,8 @@
 
 Proposition de refonte moderne du site de **Toto Sushi**, restaurant japonais au 151 rue de Charenton, Paris 12e (site actuel : https://www.totosushi.com/).
 
+**🌐 Voir le site : https://lenny4.github.io/toto-sushi/**
+
 ## Contenu
 - Hero avec badge « Ouvert / Fermé » calculé en temps réel (heure de Paris)
 - Signatures de la maison
@@ -27,4 +29,4 @@ python3 -m http.server 8000
 ```
 
 ## Déploiement
-Compatible GitHub Pages, Netlify, Vercel… (site statique).
+Déployé automatiquement sur GitHub Pages à chaque push sur `main` : https://lenny4.github.io/toto-sushi/
