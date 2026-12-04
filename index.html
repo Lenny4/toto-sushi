@@ -38,10 +38,10 @@
       </a>
       <div class="top__id">
         <strong>Toto Sushi</strong>
-        <span class="status" data-status><i></i><span data-status-text>Horaires</span></span>
+        <span class="status" data-status><i></i><span data-status-text></span></span>
       </div>
-      <a class="ghost ghost--top" href="#" data-maps target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Itinéraire</span></a>
-      <a class="ghost ghost--top" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Commander en ligne</span></a>
+      <a class="ghost ghost--top" href="#" data-maps target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="directions">Itinéraire</span></a>
+      <a class="ghost ghost--top" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i18n="orderOnline">Commander en ligne</span></a>
       <a class="call call--top" href="tel:0143469719">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
         <span>01 43 46 97 19</span>
@@ -51,81 +51,87 @@
 
   <!-- INTRO COMPACTE -->
   <section class="intro">
-    <h1>La carte</h1>
-    <p>Restaurant japonais · <a href="#" data-maps target="_blank" rel="noopener">151 rue de Charenton, Paris 12<sup>e</sup></a><br />Sur place ou à emporter : <a href="tel:0143469719">par téléphone</a> ou <a href="#" data-order target="_blank" rel="noopener">en ligne</a>.</p>
+    <div class="intro__row">
+      <h1 data-i18n="menuTitle">La carte</h1>
+      <label class="lang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        <select data-lang data-i18n-attr="aria-label:langLabel" aria-label="Langue"></select>
+      </label>
+    </div>
+    <p data-intro></p>
   </section>
 
   <!-- NAVIGATION DE LA CARTE -->
-  <nav class="cats" aria-label="Catégories de la carte">
+  <nav class="cats" aria-label="Catégories de la carte" data-i18n-attr="aria-label:catsLabel">
     <div class="cats__inner">
-      <button class="cats__search" aria-label="Rechercher un plat" data-search-toggle>
+      <button class="cats__search" aria-label="Rechercher un plat" data-i18n-attr="aria-label:searchLabel" data-search-toggle>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <div class="cats__list" data-cats></div>
     </div>
     <div class="search" data-search-box hidden>
-      <input type="search" placeholder="Saumon, tempura, végétarien…" data-search aria-label="Rechercher un plat" enterkeyhint="search" />
-      <button aria-label="Fermer la recherche" data-search-close>×</button>
+      <input type="search" placeholder="Saumon, tempura, végétarien…" data-search aria-label="Rechercher un plat" data-i18n-attr="placeholder:searchPlaceholder,aria-label:searchLabel" enterkeyhint="search" />
+      <button aria-label="Fermer la recherche" data-i18n-attr="aria-label:closeSearch" data-search-close>×</button>
     </div>
   </nav>
 
   <!-- CARTE -->
   <main class="menu" data-menu></main>
-  <p class="empty" data-empty hidden>Aucun plat ne correspond.</p>
-  <p class="legal">Photos non contractuelles · Prix TTC · <a href="https://github.com/Lenny4/toto-sushi#cr%C3%A9dits-photos" target="_blank" rel="noopener">Crédits photos</a></p>
+  <p class="empty" data-empty hidden data-i18n="empty">Aucun plat ne correspond.</p>
+  <p class="legal"><span data-i18n="legal">Photos non contractuelles · Prix TTC</span> · <a data-i18n="credits" href="https://github.com/Lenny4/toto-sushi#cr%C3%A9dits-photos" target="_blank" rel="noopener">Crédits photos</a></p>
 
   <!-- INFOS -->
   <footer class="info" id="infos">
     <div class="info__grid">
       <div class="info__block">
-        <h2>Commander</h2>
+        <h2 data-i18n="order">Commander</h2>
         <a class="call call--big" href="tel:0143469719">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
           01 43 46 97 19
         </a>
-        <a class="ghost" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander en ligne</a>
+        <a class="ghost" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i18n="orderOnline">Commander en ligne</span></a>
       </div>
       <div class="info__block">
-        <h2>Horaires</h2>
+        <h2 data-i18n="hHours">Horaires</h2>
         <table class="hours" data-hours>
-          <tr data-days="1,2,3,4,5,6"><th>Lun – sam</th><td>12h–15h · 19h–23h</td></tr>
-          <tr data-days="0"><th>Dimanche</th><td>19h–23h</td></tr>
+          <tr data-days="1,2,3,4,5,6"><th data-i18n="days16">Lun – sam</th><td data-i18n="slots16">12h–15h · 19h–23h</td></tr>
+          <tr data-days="0"><th data-i18n="days0">Dimanche</th><td data-i18n="slots0">19h–23h</td></tr>
         </table>
       </div>
       <div class="info__block">
-        <h2>Adresse</h2>
+        <h2 data-i18n="hAddress">Adresse</h2>
         <p>151 rue de Charenton, 75012 Paris</p>
-        <p class="muted">Métro Reuilly–Diderot · Gare de Lyon</p>
-        <a class="ghost" href="#" data-maps target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ouvrir dans Google Maps</a>
+        <p class="muted" data-i18n="metro">Métro Reuilly–Diderot · Gare de Lyon</p>
+        <a class="ghost" href="#" data-maps target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="openMaps">Ouvrir dans Google Maps</span></a>
       </div>
     </div>
 
     <figure class="lieu">
-      <img loading="lazy" decoding="async" src="img/lieu/terrasse.webp" srcset="img/lieu/terrasse-sm.webp 800w, img/lieu/terrasse.webp 1600w" sizes="(min-width: 1200px) 1100px, 100vw" width="1600" height="900" alt="La terrasse de Toto Sushi, rue de Charenton, avec des rolls et une bière sur la table" />
-      <figcaption>La terrasse, rue de Charenton</figcaption>
+      <img loading="lazy" decoding="async" src="img/lieu/terrasse.webp" srcset="img/lieu/terrasse-sm.webp 800w, img/lieu/terrasse.webp 1600w" sizes="(min-width: 1200px) 1100px, 100vw" width="1600" height="900" alt="La terrasse de Toto Sushi, rue de Charenton, avec des rolls et une bière sur la table" data-i18n-attr="alt:terraceAlt" />
+      <figcaption data-i18n="terraceCaption">La terrasse, rue de Charenton</figcaption>
     </figure>
 
     <div class="info__foot">
       <div class="social">
         <a href="https://www.instagram.com/totosushi12/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         <a href="https://www.tiktok.com/@totosushi" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg></a>
-        <a href="https://www.google.com/maps/place/Toto+Sushi./@48.845008,2.3826063,15z/data=!4m7!3m6!1s0x0:0x7d1299fa71b495b8!8m2!3d48.8450175!4d2.3826113!9m1!1b1" target="_blank" rel="noopener" aria-label="Avis Google"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></a>
+        <a href="https://www.google.com/maps/place/Toto+Sushi./@48.845008,2.3826063,15z/data=!4m7!3m6!1s0x0:0x7d1299fa71b495b8!8m2!3d48.8450175!4d2.3826113!9m1!1b1" target="_blank" rel="noopener" aria-label="Avis Google" data-i18n-attr="aria-label:googleReviews"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></a>
       </div>
-      <p>Concept de refonte non officiel · © <span data-year></span> Toto Sushi</p>
+      <p><span data-i18n="concept">Concept de refonte non officiel</span> · © <span data-year></span> Toto Sushi</p>
     </div>
   </footer>
 
   <!-- BARRE D'APPEL MOBILE -->
   <div class="callbar">
-    <a href="tel:0143469719" class="callbar__btn callbar__btn--call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
-    <a href="#" data-order target="_blank" rel="noopener" class="callbar__btn callbar__btn--order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander</a>
-    <a href="#" data-maps target="_blank" rel="noopener" class="callbar__map" aria-label="Ouvrir dans Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+    <a href="tel:0143469719" class="callbar__btn callbar__btn--call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="call">Appeler</span></a>
+    <a href="#" data-order target="_blank" rel="noopener" class="callbar__btn callbar__btn--order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i18n="order">Commander</span></a>
+    <a href="#" data-maps target="_blank" rel="noopener" class="callbar__map" aria-label="Ouvrir dans Google Maps" data-i18n-attr="aria-label:openMaps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
   </div>
 
   <!-- FICHE PLAT -->
   <dialog class="sheet" data-sheet aria-labelledby="sheet-title" tabindex="-1" autofocus>
     <div class="sheet__panel">
-      <button class="sheet__close" aria-label="Fermer" data-close>
+      <button class="sheet__close" aria-label="Fermer" data-i18n-attr="aria-label:close" data-close>
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
       <img data-sheet-img alt="" />
@@ -136,8 +142,8 @@
         <p class="sheet__note" data-sheet-note></p>
         <div class="sheet__price"><span class="price price--big" data-sheet-price></span></div>
         <div class="sheet__actions">
-          <a class="call call--big" href="tel:0143469719"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
-          <a class="ghost ghost--big" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Commander en ligne</a>
+          <a class="call call--big" href="tel:0143469719"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="call">Appeler</span></a>
+          <a class="ghost ghost--big" href="#" data-order target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i18n="orderOnline">Commander en ligne</span></a>
         </div>
       </div>
     </div>

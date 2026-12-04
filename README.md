@@ -23,6 +23,21 @@ python3 tools/generate_photos.py --model gpt-image-2.6-sunburst --only A5 D2 --f
 python3 tools/finalize_photos.py                                                        # miniatures + liens dans js/menu.js
 ```
 
+## Langues
+
+Le site est disponible en 8 langues : français, anglais, chinois (simplifié), japonais, coréen, espagnol, italien et allemand.
+La langue est choisie automatiquement d'après le navigateur (anglais si sa langue n'est pas proposée). Le visiteur peut en changer avec le sélecteur à côté de « La carte » ; son choix est mémorisé. On peut aussi forcer une langue dans l'adresse : `?lang=zh`.
+
+- Textes de l'interface en français : `js/i18n/fr.json`.
+- Traductions (interface + carte) : `js/i18n/<langue>.json`, générées par `tools/translate.py` à partir du français :
+
+```sh
+OPENAI_API_KEY=... python3 tools/translate.py          # toutes les langues
+OPENAI_API_KEY=... python3 tools/translate.py zh ja    # seulement certaines
+```
+
+Après une modification de la carte (`js/menu.js`, `tools/descriptions.py`) ou de `js/i18n/fr.json`, relancer la traduction.
+
 ## Crédits photos
 
 Les photos de la carte sont générées par IA, sauf les boissons Coca-Cola, Coca-Cola Zero, Orangina, Ice tea et bières : elles ont été mises en scène (fond noir, assiette) à partir de ces photos de Wikimedia Commons, pour garder les vrais logos.

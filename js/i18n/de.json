@@ -1,0 +1,726 @@
+{
+ "ui": {
+  "langName": "Deutsch",
+  "langLabel": "Sprache",
+  "title": "Toto Sushi · Speisekarte · Japanisches Restaurant Paris 12.",
+  "metaDesc": "Die Speisekarte von Toto Sushi, 151 rue de Charenton, Paris 12.: sushi, sashimi, california rolls, Menüs, donburi, poke bowls. Bestellen Sie telefonisch unter 01 43 46 97 19.",
+  "directions": "Route",
+  "orderOnline": "Online bestellen",
+  "order": "Bestellen",
+  "call": "Anrufen",
+  "menuTitle": "Speisekarte",
+  "introKind": "Japanisches Restaurant",
+  "introAddress": "151 rue de Charenton, Paris 12.",
+  "introOrder": "Vor Ort oder zum Mitnehmen: {phone} oder {online}.",
+  "introPhone": "telefonisch",
+  "introOnline": "online",
+  "catsLabel": "Speisekarten-Kategorien",
+  "searchLabel": "Gericht suchen",
+  "searchPlaceholder": "Lachs, Tempura, vegetarisch …",
+  "closeSearch": "Suche schließen",
+  "empty": "Kein Gericht passt dazu.",
+  "legal": "Fotos unverbindlich · Preise inkl. MwSt.",
+  "credits": "Bildnachweise",
+  "hHours": "Öffnungszeiten",
+  "hAddress": "Adresse",
+  "days16": "Mo – Sa",
+  "days0": "Sonntag",
+  "slots16": "12:00–15:00 · 19:00–23:00",
+  "slots0": "19:00–23:00",
+  "metro": "Métro Reuilly–Diderot · Bahnhof Gare de Lyon",
+  "openMaps": "In Google Maps öffnen",
+  "terraceAlt": "Die Terrasse von Toto Sushi, rue de Charenton, mit Rolls und einem Bier auf dem Tisch",
+  "terraceCaption": "Die Terrasse, rue de Charenton",
+  "concept": "Inoffizielles Redesign-Konzept",
+  "googleReviews": "Google-Bewertungen",
+  "close": "Schließen",
+  "openUntil": "Geöffnet · bis {h}",
+  "closedOpensAt": "Geschlossen · öffnet um {h}",
+  "closedOpensTomorrow": "Geschlossen · öffnet morgen um {h}"
+ },
+ "menu": {
+  "g": {
+   "menus": "Menüs",
+   "signatures": "Spezial-Rolls",
+   "entrees": "Vorspeisen",
+   "donburi": "Chirashi & donburi",
+   "bowls": "Bowls & Nudeln",
+   "piece": "Einzeln",
+   "yakitori": "Yakitori",
+   "partager": "Zum Teilen",
+   "desserts": "Desserts & Getränke"
+  },
+  "s": {
+   "menus/0": {
+    "title": "Maki-Menüs",
+    "note": "Mit Miso-Suppe & Salat"
+   },
+   "menus/1": {
+    "title": "Sushi- & Sashimi-Menüs",
+    "note": "Mit Miso-Suppe & Salat"
+   },
+   "menus/2": {
+    "title": "Gemischte Menüs",
+    "note": "Mit Suppe, Salat & Reis"
+   },
+   "menus/3": {
+    "title": "Spieß-Menüs",
+    "note": "Mit Suppe, Salat & Reis"
+   },
+   "entrees/1": {
+    "title": "Beilagen",
+    "note": ""
+   },
+   "donburi/0": {
+    "title": "Chirashi",
+    "note": "Mit Miso-Suppe & Salat"
+   },
+   "donburi/1": {
+    "title": "Donburi",
+    "note": "Mit Miso-Suppe & Salat"
+   },
+   "donburi/2": {
+    "title": "Carpaccio & Tatar",
+    "note": ""
+   },
+   "bowls/0": {
+    "title": "Poke bowl & Bo bun",
+    "note": ""
+   },
+   "bowls/1": {
+    "title": "Nudeln",
+    "note": ""
+   },
+   "piece/0": {
+    "title": "Sashimi",
+    "note": ""
+   },
+   "piece/1": {
+    "title": "Sushi",
+    "note": ""
+   },
+   "piece/2": {
+    "title": "California",
+    "note": ""
+   },
+   "piece/3": {
+    "title": "Temaki",
+    "note": ""
+   },
+   "piece/4": {
+    "title": "Maki",
+    "note": ""
+   },
+   "piece/5": {
+    "title": "Lachs-Roll & Frühlingsroll",
+    "note": ""
+   },
+   "piece/6": {
+    "title": "Schnee-Roll",
+    "note": ""
+   },
+   "partager/0": {
+    "title": "Platten",
+    "note": "Mit Suppen, Salaten & Reis"
+   },
+   "partager/1": {
+    "title": "Bentos zum Mitnehmen",
+    "note": ""
+   },
+   "desserts/0": {
+    "title": "Desserts",
+    "note": ""
+   },
+   "desserts/1": {
+    "title": "Softdrinks",
+    "note": ""
+   },
+   "desserts/2": {
+    "title": "Biere",
+    "note": ""
+   }
+  },
+  "i": {
+   "a6-menu-a6": {
+    "n": "Menü A6",
+    "t": "18 Stück: 6 Maki Lachs, 6 Maki Thunfisch und 6 California Lachs Avocado. Das klassische Trio."
+   },
+   "a15-menu-a15": {
+    "n": "Menü A15",
+    "t": "20 Stück: 6 Frühlingsrolls Lachs Avocado im Reispapier, 6 Lachs-Rolls und 8 knusprige California."
+   },
+   "a12-menu-a12": {
+    "n": "Menü A12",
+    "t": "18 California: 6 Lachs Avocado, 6 gekochter Thunfisch Avocado und 6 Hähnchen Avocado."
+   },
+   "a13-menu-a13": {
+    "n": "Menü A13",
+    "t": "16 knusprige California: 8 Lachs Avocado und 8 Lachs Avocado mit Röstzwiebeln."
+   },
+   "menu-vegetarien": {
+    "n": "Vegetarisches Menü",
+    "t": "18 Stück ohne Fisch und Fleisch: 6 California Avocado Cheese, 6 Maki Avocado und 6 Maki Gurke."
+   },
+   "e-maki-grille": {
+    "n": "Gegrillte Maki",
+    "t": "12 gegrillte Stücke, gefüllt mit Lachs, gekochtem Thunfisch, Avocado und Surimi, mit japanischer Mayo und einem Hauch Erdbeerkonfitüre."
+   },
+   "a16-menu-a16": {
+    "n": "Menü A16",
+    "t": "12 Stück: 6 Lachs-Rolls mit Schnittlauch und 6 in Omelett gerollte Rolls mit Cheese und Avocado."
+   },
+   "c-california-mille-feuilles": {
+    "n": "California Mille-feuilles",
+    "t": "Kleine Mille-feuilles-Quadrate: Schichten aus Reis, Lachs und Thunfisch, gekrönt mit Masago-Fischeiern."
+   },
+   "k20-menu-k20": {
+    "n": "Menü K20",
+    "t": "16 Stück: 8 Dragon Roll Avocado Lachs und 8 große Royal-Maki mit Cheese."
+   },
+   "a1-menu-a1": {
+    "n": "Menü A1",
+    "t": "8 Sushi Lachs, schöne Scheiben auf Essigreis."
+   },
+   "a22-menu-a22": {
+    "n": "Menü A22",
+    "t": "12 Stück: 8 Royal Lachs Avocado, mit einer Lachsscheibe belegt, und 4 Sushi Lachs."
+   },
+   "a19-menu-a19": {
+    "n": "Menü A19",
+    "t": "8 gemischte Sushi (Lachs, Thunfisch, Dorade, Garnele) und 6 Maki Lachs."
+   },
+   "a23-menu-a23": {
+    "n": "Menü A23",
+    "t": "8 Royal Lachs Avocado und 6 Sashimi Lachs, mit einer Schale Reis."
+   },
+   "a5-menu-a5": {
+    "n": "Menü A5",
+    "t": "6 California Lachs Avocado, 5 gemischte Sushi, 3 Sashimi Lachs und 3 Sashimi Thunfisch, mit einer Schale Reis."
+   },
+   "a7-menu-a7": {
+    "n": "Menü A7",
+    "t": "15 gemischte Sashimi (Lachs, Thunfisch, Dorade) oder nur Lachs, mit einer Schale Reis."
+   },
+   "a8-menu-a8": {
+    "n": "Menü A8",
+    "t": "20 gemischte Sashimi: Lachs, Thunfisch, Dorade, Makrele und Garnele, mit Reis."
+   },
+   "f-sushi-grille-caramelise": {
+    "n": "Gegrillte karamellisierte Sushi",
+    "t": "8 mit japanischer Mayo überbackene Sushi, oben goldbraun: 4 Lachs, 2 Dorade, 1 Garnele, 1 Aal. Scharfe Sauce nach Wahl."
+   },
+   "g1-menu-g1": {
+    "n": "Menü G1",
+    "t": "6 California Lachs Avocado und 2 Sushi Lachs."
+   },
+   "g2-menu-g2": {
+    "n": "Menü G2",
+    "t": "6 Maki Lachs, 3 Sushi Lachs und 3 Sashimi Lachs."
+   },
+   "g3-menu-g3": {
+    "n": "Menü G3",
+    "t": "6 Sushi: 2 Thunfisch, 2 Lachs, 2 Dorade."
+   },
+   "g4-menu-g4": {
+    "n": "Menü G4",
+    "t": "5 gegrillte Spieße: Hähnchenbällchen, Hähnchen, Hähnchenflügel, Rind und Rind mit Käse."
+   },
+   "k1-menu-k1": {
+    "n": "Menü K1",
+    "t": "8 Royal Lachs Avocado, jedes Stück mit einer Lachsscheibe belegt."
+   },
+   "k2-menu-k2": {
+    "n": "Menü K2",
+    "t": "6 Frühlingsrolls Lachs Avocado, in Reispapier mit knackigem Salat gerollt."
+   },
+   "k3-menu-k3": {
+    "n": "Menü K3",
+    "t": "6 gemischte Sushi (Lachs, Thunfisch, Dorade, Garnele) oder nur Lachs."
+   },
+   "k4-menu-k4": {
+    "n": "Menü K4",
+    "t": "6 California Lachs Avocado, in Sesam gerollt."
+   },
+   "k5-menu-k5": {
+    "n": "Menü K5",
+    "t": "9 schöne Scheiben Sashimi Lachs."
+   },
+   "k6-menu-k6": {
+    "n": "Menü K6",
+    "t": "6 Maki Lachs, 3 Sashimi Lachs und 3 Sushi Lachs: Lachs in allen Formen."
+   },
+   "b1-menu-b1": {
+    "n": "Menü B1",
+    "t": "5 gegrillte Spieße: Hähnchenbällchen, Hähnchen, Hähnchenflügel, Rind und Rind mit Käse."
+   },
+   "b2-menu-b2": {
+    "n": "Menü B2",
+    "t": "6 Spieße mit Rindfleisch, gerollt um einen schmelzenden Käsekern."
+   },
+   "b4-menu-b4": {
+    "n": "Menü B4",
+    "t": "7 gegrillte Spieße: 2 Hähnchenbällchen, 1 Hähnchen, 1 Hähnchenflügel, 1 Rind und 2 Rind mit Käse."
+   },
+   "b5-menu-b5": {
+    "n": "Menü B5",
+    "t": "6 gegrillte Spieße: 3 Rind mit Käse und 3 Lachs."
+   },
+   "d2-grand-dragon-roll-epice": {
+    "n": "Große scharfe Dragon Roll",
+    "t": "8 großzügige Stücke: Kern aus Garnelen-Tempura und Cream Cheese, belegt mit Lachs und Avocado, verfeinert mit scharfer Mayo und einer Prise Chili."
+   },
+   "b-california-saumon-grille": {
+    "n": "California gegrillter Lachs",
+    "t": "8 Stück mit goldbrauner, knuspriger Hülle, gefüllt mit frittiertem Lachs und Gurke, mit einem Schuss scharfer Mayo."
+   },
+   "d-california-dragon": {
+    "n": "California Dragon",
+    "t": "8 Stück, gefüllt mit Garnelen-Tempura und Gurke, umhüllt von zartschmelzender Avocado und mit süßer Sauce nappiert."
+   },
+   "a-california-royal-arc-en-ciel": {
+    "n": "California Royal Regenbogen",
+    "t": "8 Regenbogen-Stücke: jedes California ist abwechselnd mit Lachs, Avocado, Thunfisch und Dorade belegt."
+   },
+   "g-california-frit": {
+    "n": "Frittiertes California",
+    "t": "8 frittierte, goldbraune Stücke, gefüllt mit gekochtem Thunfisch und Avocado, mit Sesamsauce und süßer Sauce."
+   },
+   "h-cheese-roll-grille": {
+    "n": "Gegrillte Cheese Roll",
+    "t": "8 überbackene Stücke: innen frittierter Surimi und Gurke, oben flambierter Cream Cheese und Tobiko-Fischeier."
+   },
+   "i-futomaki-grille": {
+    "n": "Gegrillte Futomaki",
+    "t": "5 dicke Scheiben mit gegrilltem Nori, gefüllt mit Lachs, Garnelen-Tempura, Avocado, Rettich und Gurke."
+   },
+   "e1-tempura-crevette": {
+    "n": "Garnelen-Tempura",
+    "t": "4 Garnelen in Tempura, in leichter, knuspriger Panade."
+   },
+   "e2-tempura-cheese": {
+    "n": "Tempura Cheese",
+    "t": "4 Käsesticks in Tempura, außen knusprig, innen zartschmelzend."
+   },
+   "np-nem-au-poulet": {
+    "n": "Hähnchen-Nem",
+    "t": "4 goldbraune, knusprige Nems, gefüllt mit Hähnchen."
+   },
+   "v4-gyoza-au-poulet-grille": {
+    "n": "Gegrillte Hähnchen-Gyoza",
+    "t": "6 japanische Teigtaschen mit Hähnchen, in der Pfanne angebraten für einen gerösteten, knusprigen Boden."
+   },
+   "v3-gyoza-grille-au-flocon-de-neige": {
+    "n": "Gegrillte Schneeflocken-Gyoza",
+    "t": "6 gegrillte Gyoza, verbunden durch eine feine knusprige Spitze: die „Schneeflocke“."
+   },
+   "nc-nem-crevette": {
+    "n": "Garnelen-Nem",
+    "t": "4 goldbraune, knusprige Nems, gefüllt mit Garnele."
+   },
+   "e3-edamame": {
+    "n": "Edamame",
+    "t": "Sojabohnen in der Schote, gedämpft und leicht gesalzen, perfekt zum Snacken."
+   },
+   "e4-salade-dalgues": {
+    "n": "Algensalat",
+    "t": "Marinierte Wakame-Algen mit Sesam, frisch und knackig."
+   },
+   "e5-salade-verte-saumon-avocat": {
+    "n": "Grüner Salat Lachs Avocado",
+    "t": "Knackiger grüner Salat, Würfel von rohem Lachs und Avocado."
+   },
+   "e6-riz-cantonais-curry": {
+    "n": "Kanton-Reis Curry",
+    "t": "Im Wok gebratener Reis nach kantonesischer Art, mit Curry aromatisiert: Ei, Schinken und Erbsen."
+   },
+   "e7-riz-cantonais-nature": {
+    "n": "Kanton-Reis natur",
+    "t": "Im Wok gebratener Reis nach kantonesischer Art: Ei, Schinken und Erbsen."
+   },
+   "soupe-miso": {
+    "n": "Miso-Suppe",
+    "t": "Miso-Brühe mit Tofu, Wakame-Algen und Frühlingszwiebel."
+   },
+   "salade-de-chou": {
+    "n": "Krautsalat",
+    "t": "Fein geschnittener Weißkohl und Karotte, leichtes Dressing."
+   },
+   "riz-nature": {
+    "n": "Reis natur",
+    "t": "Eine Schale weißer japanischer Reis, gedämpft."
+   },
+   "riz-vinaigre": {
+    "n": "Essigreis",
+    "t": "Eine Schale Sushi-Reis mit Essig, mit Sesam bestreut."
+   },
+   "petit-chirashi": {
+    "n": "Kleiner Chirashi",
+    "t": "Eine kleine Schale Essigreis mit Lachstatar und Avocado, mit Sesam bestreut."
+   },
+   "n3-donburi-poisson": {
+    "n": "Donburi Fisch",
+    "t": "Eine Reisschale mit 12 Sashimi (Lachs, Thunfisch, Dorade), einem Sushi mit gegrilltem Aal und einem Sushi mit gegrillter Garnele."
+   },
+   "c1-chirashi-saumon": {
+    "n": "Chirashi Lachs",
+    "t": "Eine Rosette aus Lachsscheiben auf einem Bett aus Essigreis."
+   },
+   "c3-tartare-saumon": {
+    "n": "Lachstatar",
+    "t": "Tatar von Lachs und Avocado, auf Essigreis angerichtet."
+   },
+   "c4-tartare-thon-cuit": {
+    "n": "Tatar gekochter Thunfisch",
+    "t": "Gekochter Thunfisch und Avocado auf Essigreis, mit Sesamsauce."
+   },
+   "n7-donburi-porc-pane": {
+    "n": "Donburi paniertes Schwein",
+    "t": "Paniertes Schweinefleisch und zartes Rührei auf einer Reisschale, nach Katsudon-Art."
+   },
+   "n1-tonkatsu": {
+    "n": "Tonkatsu",
+    "t": "Knusprig panierte Schweinekotelett, mit grünem Salat und Reis."
+   },
+   "n2-unagidon": {
+    "n": "Unagidon",
+    "t": "Gegrillter, glasierter Aal auf einem Bett aus Ei und Zwiebel, mit Reis."
+   },
+   "n6-gyudon": {
+    "n": "Gyudon",
+    "t": "Fein geschnittenes Rindfleisch auf einem Bett aus Ei und Zwiebel, mit Reis."
+   },
+   "c6-poulet-pane-aigre-doux": {
+    "n": "Paniertes Hähnchen süß-sauer",
+    "t": "Paniertes Hähnchen mit süß-saurer Sauce auf einem Reisbett. Auch mit Chilisauce erhältlich."
+   },
+   "c5-poulet-pane-original": {
+    "n": "Paniertes Hähnchen Original",
+    "t": "Paniertes Hähnchen auf einem Bett aus Ei und Zwiebel, mit Reis."
+   },
+   "n5-saumon-don": {
+    "n": "Lachs Don",
+    "t": "Große Würfel gegrillter Lachs auf einer Reisschale, mit einer Gemüsemischung."
+   },
+   "f2-saumon-mi-cuit": {
+    "n": "Halb gegarter Lachs",
+    "t": "Halb gegarter Lachs, Haussauce und japanische Mayo, mit Reis und Gemüse."
+   },
+   "07-carpaccio-saumon": {
+    "n": "Lachs-Carpaccio",
+    "t": "18 feine Scheiben roher Lachs, als Rosette angerichtet, mit Suppe, Salat und Reis."
+   },
+   "08-tartare-saumon": {
+    "n": "Lachstatar",
+    "t": "Lachstatar mit einer speziellen Sauce verfeinert, mit Suppe, Salat und Reis."
+   },
+   "poke-bowl": {
+    "n": "Poke bowl",
+    "t": "Reisschale wahlweise mit Lachs, Garnelen-Tempura oder frittiertem Tofu, mit Avocado und Rohkost. Serviert mit einer Suppe oder einer Dose."
+   },
+   "bo-bun": {
+    "n": "Bo bun",
+    "t": "Reisnudeln, Rohkost und Erdnüsse, wahlweise mit Rind, Garnelen oder Hähnchen. Serviert mit einer Suppe oder einer Dose."
+   },
+   "06-soupe-de-nouilles-au-buf": {
+    "n": "Nudelsuppe mit Rind",
+    "t": "Heiße Brühe mit Nudeln und fein geschnittenem Rindfleisch, mit Gemüse und Krautsalat."
+   },
+   "05-yaki-udon": {
+    "n": "Yaki udon",
+    "t": "Gebratene Udon-Nudeln mit Gemüse, garniert mit frittierten Garnelen."
+   },
+   "sa1-saumon-shake": {
+    "n": "Lachs · Shake",
+    "t": "10 Scheiben roher Lachs."
+   },
+   "sa2-thon-maguro": {
+    "n": "Thunfisch · Maguro",
+    "t": "10 Scheiben roher Thunfisch."
+   },
+   "sa3-daurade-tai": {
+    "n": "Dorade · Tai",
+    "t": "10 Scheiben Dorade, weißes und zartes Fleisch."
+   },
+   "sa4-maquereau": {
+    "n": "Makrele",
+    "t": "10 Scheiben Makrele mit silbriger Haut."
+   },
+   "sa5-assortiment": {
+    "n": "Auswahl",
+    "t": "12 gemischte Sashimi: Lachs, Thunfisch und Dorade."
+   },
+   "s1-sushi-saumon": {
+    "n": "Sushi Lachs",
+    "t": "2 Sushi Lachs auf Essigreis."
+   },
+   "s2-sushi-thon": {
+    "n": "Sushi Thunfisch",
+    "t": "2 Sushi Thunfisch auf Essigreis."
+   },
+   "s3-sushi-daurade": {
+    "n": "Sushi Dorade",
+    "t": "2 Sushi Dorade auf Essigreis."
+   },
+   "s4-sushi-crevette": {
+    "n": "Sushi Garnele",
+    "t": "2 Sushi Garnele auf Essigreis."
+   },
+   "s6-sushi-anguille": {
+    "n": "Sushi Aal",
+    "t": "2 Sushi mit gegrilltem Aal, mit süßer Sauce glasiert."
+   },
+   "s7-sushi-avocat": {
+    "n": "Sushi Avocado",
+    "t": "2 Sushi mit Avocado, gehalten von einem Nori-Streifen."
+   },
+   "m21-saumon-avocat": {
+    "n": "Lachs Avocado",
+    "t": "6 California Lachs Avocado, in Sesam gerollt."
+   },
+   "m22-thon-avocat": {
+    "n": "Thunfisch Avocado",
+    "t": "6 California Thunfisch Avocado, in Sesam gerollt."
+   },
+   "m23-concombre-avocat": {
+    "n": "Gurke Avocado",
+    "t": "6 California Gurke Avocado, in Sesam gerollt."
+   },
+   "m24-avocat-cheese": {
+    "n": "Avocado Cheese",
+    "t": "6 California Avocado und Cream Cheese, in Sesam gerollt."
+   },
+   "m25-tempura-crevettes-avocat": {
+    "n": "Tempura Garnelen Avocado",
+    "t": "6 California Garnelen-Tempura und Avocado."
+   },
+   "m26-crevettes-avocat": {
+    "n": "Garnelen Avocado",
+    "t": "6 California Garnele und Avocado, in Sesam gerollt."
+   },
+   "m27-croustillant-saumon-avocat": {
+    "n": "Knusprig Lachs Avocado",
+    "t": "6 knusprige California Lachs Avocado."
+   },
+   "m28-thon-cuit-avocat": {
+    "n": "Gekochter Thunfisch Avocado",
+    "t": "California gekochter Thunfisch und Avocado, in Sesam gerollt."
+   },
+   "m29-royal-saumon-avocat": {
+    "n": "Royal Lachs Avocado",
+    "t": "6 California Royal Lachs Avocado."
+   },
+   "m30-poulet-avocat": {
+    "n": "Hähnchen Avocado",
+    "t": "6 California Hähnchen Avocado, in Sesam gerollt."
+   },
+   "t1-saumon-avocat": {
+    "n": "Lachs Avocado",
+    "t": "2 Nori-Tüten, gefüllt mit Reis, Lachs und Avocado."
+   },
+   "t2-thon-avocat": {
+    "n": "Thunfisch Avocado",
+    "t": "2 Nori-Tüten, gefüllt mit Reis, Thunfisch und Avocado."
+   },
+   "t3-crevette-avocat": {
+    "n": "Garnele Avocado",
+    "t": "2 Nori-Tüten, gefüllt mit Reis, Garnele und Avocado."
+   },
+   "t4-concombre-avocat": {
+    "n": "Gurke Avocado",
+    "t": "2 Nori-Tüten, gefüllt mit Reis, Gurke und Avocado."
+   },
+   "m33-saumon": {
+    "n": "Lachs",
+    "t": "6 Maki Lachs, in Nori-Blatt gerollt."
+   },
+   "m34-thon": {
+    "n": "Thunfisch",
+    "t": "6 Maki Thunfisch, in Nori-Blatt gerollt."
+   },
+   "m35-anguille": {
+    "n": "Aal",
+    "t": "6 Maki mit gegrilltem Aal."
+   },
+   "m36-saumon-cheese-ou-saumon-avocat": {
+    "n": "Lachs Cheese oder Lachs Avocado",
+    "t": "6 Maki nach Wahl: Lachs Cheese oder Lachs Avocado."
+   },
+   "m37-radis-marines": {
+    "n": "Eingelegter Rettich",
+    "t": "6 Maki mit gelbem eingelegtem Rettich, mild und knackig."
+   },
+   "m38-thon-cuit": {
+    "n": "Gekochter Thunfisch",
+    "t": "6 Maki mit gekochtem Thunfisch."
+   },
+   "m39-cheese": {
+    "n": "Cheese",
+    "t": "6 Maki mit Cream Cheese."
+   },
+   "m40-concombre": {
+    "n": "Gurke",
+    "t": "6 Maki mit Gurke, frisch und knackig."
+   },
+   "m41-avocat": {
+    "n": "Avocado",
+    "t": "6 Maki mit Avocado."
+   },
+   "m6-printemps-saumon-avocat": {
+    "n": "Frühlingsroll Lachs Avocado",
+    "t": "6 Frühlingsrolls im Reispapier: Lachs, Avocado und knackiger Salat."
+   },
+   "m7-printemps-thon-avocat": {
+    "n": "Frühlingsroll Thunfisch Avocado",
+    "t": "6 Frühlingsrolls im Reispapier: Thunfisch, Avocado und knackiger Salat."
+   },
+   "m8-printemps-thon-cuit-avocat": {
+    "n": "Frühlingsroll gekochter Thunfisch Avocado",
+    "t": "6 Frühlingsrolls im Reispapier: gekochter Thunfisch, Avocado und knackiger Salat."
+   },
+   "m10-printemps-concombre-avocat": {
+    "n": "Frühlingsroll Gurke Avocado",
+    "t": "6 Frühlingsrolls im Reispapier: Gurke, Avocado und knackiger Salat."
+   },
+   "m11-printemps-avocat-cheese": {
+    "n": "Frühlingsroll Avocado Cheese",
+    "t": "6 Frühlingsrolls im Reispapier: Avocado, Cream Cheese und knackiger Salat."
+   },
+   "m12-printemps-tempura-crevette-avocat": {
+    "n": "Frühlingsroll Tempura Garnele Avocado",
+    "t": "6 Frühlingsrolls im Reispapier: Garnelen-Tempura, Avocado und knackiger Salat."
+   },
+   "m1-roll-cheese": {
+    "n": "Roll Cheese",
+    "t": "6 Stück in eine Lachsscheibe gerollt, mit Cream-Cheese-Kern."
+   },
+   "m2-roll-saumon": {
+    "n": "Roll Lachs",
+    "t": "Rolls in eine Lachsscheibe gerollt, mit Lachskern."
+   },
+   "m3-roll-cheese-avocat": {
+    "n": "Roll Cheese Avocado",
+    "t": "Rolls in eine Lachsscheibe gerollt, mit Cream-Cheese- und Avocado-Kern."
+   },
+   "m4-roll-avocat": {
+    "n": "Roll Avocado",
+    "t": "Rolls in eine Lachsscheibe gerollt, mit Avocado-Kern."
+   },
+   "m5-roll-ciboulette": {
+    "n": "Roll Schnittlauch",
+    "t": "Rolls in eine Lachsscheibe gerollt, Cream-Cheese-Kern, mit Schnittlauch bestreut."
+   },
+   "m13-saumon": {
+    "n": "Lachs",
+    "t": "6 ganz weiße Rolls, ohne Nori, gefüllt mit Lachs."
+   },
+   "m14-saumon-cheese": {
+    "n": "Lachs Cheese",
+    "t": "6 ganz weiße Rolls, ohne Nori, gefüllt mit Lachs und Cream Cheese."
+   },
+   "m15-cheese": {
+    "n": "Cheese",
+    "t": "6 ganz weiße Rolls, ohne Nori, gefüllt mit Cream Cheese."
+   },
+   "m16-avocat": {
+    "n": "Avocado",
+    "t": "6 ganz weiße Rolls, ohne Nori, gefüllt mit Avocado."
+   },
+   "y1-boulettes-de-poulet": {
+    "n": "Hähnchenbällchen",
+    "t": "2 Spieße mit gegrillten, glasierten Hähnchenbällchen."
+   },
+   "y2-poulet": {
+    "n": "Hähnchen",
+    "t": "2 Spieße mit gegrilltem, glasiertem Hähnchen."
+   },
+   "y3-aile-de-poulet": {
+    "n": "Hähnchenflügel",
+    "t": "2 Spieße mit gegrillten, glasierten Hähnchenflügeln."
+   },
+   "y4-buf": {
+    "n": "Rind",
+    "t": "2 Spieße mit gegrilltem, glasiertem Rindfleisch."
+   },
+   "y5-buf-au-fromage": {
+    "n": "Rind mit Käse",
+    "t": "3 Spieße mit Rindfleisch, gerollt um einen schmelzenden Käsekern."
+   },
+   "y6-saumon": {
+    "n": "Lachs",
+    "t": "2 Spieße mit gegrilltem Lachs."
+   },
+   "y7-courgette": {
+    "n": "Zucchini",
+    "t": "2 Spieße mit gegrillter Zucchini."
+   },
+   "y8-thon": {
+    "n": "Thunfisch",
+    "t": "2 Spieße mit gegrilltem Thunfisch."
+   },
+   "box-a-partager": {
+    "n": "Box zum Teilen",
+    "t": "Für 2, in einem Holzboot: 12 Sashimi und 8 verschiedene Sushi, 4 Futomaki, 4 Maki Lachs und 4 Maki Thunfisch."
+   },
+   "box-sakura": {
+    "n": "Box Sakura",
+    "t": "Für 3, in einem Holzboot: 10 Sashimi und 10 verschiedene Sushi sowie 24 Maki (knusprig Lachs Avocado, California Tempura Garnele Avocado, Royal Lachs Avocado, Frühlingsroll Lachs Avocado)."
+   },
+   "box-duo": {
+    "n": "Box Duo",
+    "t": "Für 2, in einem Holzboot: 12 Sashimi und 8 gemischte Sushi, 8 California Lachs Avocado, 4 Maki Lachs und 4 Maki Thunfisch."
+   },
+   "bento-sushi": {
+    "n": "Bento Sushi",
+    "t": "Box zum Mitnehmen: Sushi Lachs, California, Edamame, Krautsalat und Reis."
+   },
+   "bento-sashimi": {
+    "n": "Bento Sashimi",
+    "t": "Box zum Mitnehmen: Sashimi Lachs und Thunfisch, Krautsalat, eingelegter Rettich und Reis."
+   },
+   "bento-brochettes": {
+    "n": "Bento Spieße",
+    "t": "Box zum Mitnehmen: Yakitori-Spieße, Krautsalat, eingelegter Rettich und Reis."
+   },
+   "bento-gyoza": {
+    "n": "Bento Gyoza",
+    "t": "Box zum Mitnehmen: gegrillte Gyoza, Hähnchenbällchen, Krautsalat und Reis."
+   },
+   "d4-litchi": {
+    "n": "Litschi",
+    "t": "Litschis in leichtem Sirup, gut gekühlt serviert."
+   },
+   "d6-perle-de-coco": {
+    "n": "Kokosperle",
+    "t": "Gedämpfte Klebreisbällchen, in Kokos gerollt."
+   },
+   "d5-nougat": {
+    "n": "Nougat",
+    "t": "Knuspriger chinesischer Sesam-Nougat."
+   },
+   "coca-cola": {
+    "n": "Coca-Cola",
+    "t": "Gut gekühlte Dose."
+   },
+   "coca-cola-zero": {
+    "n": "Coca-Cola Zero",
+    "t": "Gut gekühlte Dose, zuckerfrei."
+   },
+   "orangina": {
+    "n": "Orangina",
+    "t": "Die kleine runde Flasche, gut gekühlt."
+   },
+   "ice-tea": {
+    "n": "Ice tea",
+    "t": "Dose Fuze Tea Pfirsich, gut gekühlt."
+   },
+   "jus-de-fruits": {
+    "n": "Fruchtsaft",
+    "t": "Ein Glas gut gekühlter Fruchtsaft."
+   },
+   "asahi-tsingtao-33-cl": {
+    "n": "Asahi / Tsingtao 33 cl",
+    "t": "Zur Wahl: Asahi Super Dry, das japanische helle Bier, oder Tsingtao, das chinesische helle Bier. Gut gekühlte 33-cl-Flasche."
+   }
+  }
+ }
+}

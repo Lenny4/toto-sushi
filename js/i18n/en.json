@@ -1,0 +1,726 @@
+{
+ "ui": {
+  "langName": "English",
+  "langLabel": "Language",
+  "title": "Toto Sushi · Menu · Japanese Restaurant Paris 12th",
+  "metaDesc": "Toto Sushi menu, 151 rue de Charenton, Paris 12th: sushi, sashimi, california rolls, set menus, donburi, poke bowls. Order by phone on 01 43 46 97 19.",
+  "directions": "Directions",
+  "orderOnline": "Order online",
+  "order": "Order",
+  "call": "Call",
+  "menuTitle": "Menu",
+  "introKind": "Japanese restaurant",
+  "introAddress": "151 rue de Charenton, Paris 12th",
+  "introOrder": "Dine in or take away: {phone} or {online}.",
+  "introPhone": "by phone",
+  "introOnline": "online",
+  "catsLabel": "Menu categories",
+  "searchLabel": "Search for a dish",
+  "searchPlaceholder": "Salmon, tempura, vegetarian…",
+  "closeSearch": "Close search",
+  "empty": "No dish matches your search.",
+  "legal": "Photos for illustration only · VAT included",
+  "credits": "Photo credits",
+  "hHours": "Opening hours",
+  "hAddress": "Address",
+  "days16": "Mon – Sat",
+  "days0": "Sunday",
+  "slots16": "12:00–15:00 · 19:00–23:00",
+  "slots0": "19:00–23:00",
+  "metro": "Metro Reuilly–Diderot · Gare de Lyon station",
+  "openMaps": "Open in Google Maps",
+  "terraceAlt": "Toto Sushi terrace on rue de Charenton, with rolls and a beer on the table",
+  "terraceCaption": "The terrace, rue de Charenton",
+  "concept": "Unofficial redesign concept",
+  "googleReviews": "Google reviews",
+  "close": "Close",
+  "openUntil": "Open · until {h}",
+  "closedOpensAt": "Closed · opens at {h}",
+  "closedOpensTomorrow": "Closed · opens tomorrow at {h}"
+ },
+ "menu": {
+  "g": {
+   "menus": "Set menus",
+   "signatures": "Special rolls",
+   "entrees": "Starters",
+   "donburi": "Chirashi & donburi",
+   "bowls": "Bowls & noodles",
+   "piece": "By the piece",
+   "yakitori": "Yakitori",
+   "partager": "To share",
+   "desserts": "Desserts & drinks"
+  },
+  "s": {
+   "menus/0": {
+    "title": "Maki sets",
+    "note": "With miso soup & salad"
+   },
+   "menus/1": {
+    "title": "Sushi & sashimi sets",
+    "note": "With miso soup & salad"
+   },
+   "menus/2": {
+    "title": "Mixed sets",
+    "note": "With soup, salad & rice"
+   },
+   "menus/3": {
+    "title": "Skewer sets",
+    "note": "With soup, salad & rice"
+   },
+   "entrees/1": {
+    "title": "Sides",
+    "note": ""
+   },
+   "donburi/0": {
+    "title": "Chirashi",
+    "note": "With miso soup & salad"
+   },
+   "donburi/1": {
+    "title": "Donburi",
+    "note": "With miso soup & salad"
+   },
+   "donburi/2": {
+    "title": "Carpaccio & tartare",
+    "note": ""
+   },
+   "bowls/0": {
+    "title": "Poke bowl & bo bun",
+    "note": ""
+   },
+   "bowls/1": {
+    "title": "Noodles",
+    "note": ""
+   },
+   "piece/0": {
+    "title": "Sashimi",
+    "note": ""
+   },
+   "piece/1": {
+    "title": "Sushi",
+    "note": ""
+   },
+   "piece/2": {
+    "title": "California rolls",
+    "note": ""
+   },
+   "piece/3": {
+    "title": "Temaki",
+    "note": ""
+   },
+   "piece/4": {
+    "title": "Maki",
+    "note": ""
+   },
+   "piece/5": {
+    "title": "Salmon roll & spring rolls",
+    "note": ""
+   },
+   "piece/6": {
+    "title": "Snow roll",
+    "note": ""
+   },
+   "partager/0": {
+    "title": "Platters",
+    "note": "With soups, salads & rice"
+   },
+   "partager/1": {
+    "title": "Takeaway bentos",
+    "note": ""
+   },
+   "desserts/0": {
+    "title": "Desserts",
+    "note": ""
+   },
+   "desserts/1": {
+    "title": "Soft drinks",
+    "note": ""
+   },
+   "desserts/2": {
+    "title": "Beers",
+    "note": ""
+   }
+  },
+  "i": {
+   "a6-menu-a6": {
+    "n": "Set A6",
+    "t": "18 pieces: 6 salmon maki, 6 tuna maki and 6 salmon avocado california rolls. The classic trio."
+   },
+   "a15-menu-a15": {
+    "n": "Set A15",
+    "t": "20 pieces: 6 salmon avocado spring rolls in rice paper, 6 salmon rolls and 8 crunchy california rolls."
+   },
+   "a12-menu-a12": {
+    "n": "Set A12",
+    "t": "18 california rolls: 6 salmon avocado, 6 cooked tuna avocado and 6 chicken avocado."
+   },
+   "a13-menu-a13": {
+    "n": "Set A13",
+    "t": "16 crunchy california rolls: 8 salmon avocado and 8 salmon avocado with fried onion."
+   },
+   "menu-vegetarien": {
+    "n": "Vegetarian set",
+    "t": "18 pieces with no fish or meat: 6 avocado cream cheese california rolls, 6 avocado maki and 6 cucumber maki."
+   },
+   "e-maki-grille": {
+    "n": "Grilled maki",
+    "t": "12 grilled pieces filled with salmon, cooked tuna, avocado and surimi, topped with Japanese mayo and a touch of strawberry jam."
+   },
+   "a16-menu-a16": {
+    "n": "Set A16",
+    "t": "12 pieces: 6 salmon rolls with chives and 6 rolls wrapped in omelette, with cream cheese and avocado."
+   },
+   "c-california-mille-feuilles": {
+    "n": "California mille-feuille",
+    "t": "Small mille-feuille squares: layers of rice, salmon and tuna, topped with masago fish roe."
+   },
+   "k20-menu-k20": {
+    "n": "Set K20",
+    "t": "16 pieces: 8 dragon roll avocado salmon and 8 large royal maki with cream cheese."
+   },
+   "a1-menu-a1": {
+    "n": "Set A1",
+    "t": "8 salmon sushi, beautiful slices on vinegared rice."
+   },
+   "a22-menu-a22": {
+    "n": "Set A22",
+    "t": "12 pieces: 8 royal salmon avocado, topped with a slice of salmon, and 4 salmon sushi."
+   },
+   "a19-menu-a19": {
+    "n": "Set A19",
+    "t": "8 assorted sushi (salmon, tuna, sea bream, shrimp) and 6 salmon maki."
+   },
+   "a23-menu-a23": {
+    "n": "Set A23",
+    "t": "8 royal salmon avocado and 6 salmon sashimi, with a bowl of rice."
+   },
+   "a5-menu-a5": {
+    "n": "Set A5",
+    "t": "6 salmon avocado california rolls, 5 assorted sushi, 3 salmon sashimi and 3 tuna sashimi, with a bowl of rice."
+   },
+   "a7-menu-a7": {
+    "n": "Set A7",
+    "t": "15 assorted sashimi (salmon, tuna, sea bream) or all salmon, with a bowl of rice."
+   },
+   "a8-menu-a8": {
+    "n": "Set A8",
+    "t": "20 assorted sashimi: salmon, tuna, sea bream, mackerel and shrimp, with rice."
+   },
+   "f-sushi-grille-caramelise": {
+    "n": "Grilled caramelized sushi",
+    "t": "8 sushi gratinated with Japanese mayo and browned on top: 4 salmon, 2 sea bream, 1 shrimp, 1 eel. Spicy sauce of your choice."
+   },
+   "g1-menu-g1": {
+    "n": "Set G1",
+    "t": "6 salmon avocado california rolls and 2 salmon sushi."
+   },
+   "g2-menu-g2": {
+    "n": "Set G2",
+    "t": "6 salmon maki, 3 salmon sushi and 3 salmon sashimi."
+   },
+   "g3-menu-g3": {
+    "n": "Set G3",
+    "t": "6 sushi: 2 tuna, 2 salmon, 2 sea bream."
+   },
+   "g4-menu-g4": {
+    "n": "Set G4",
+    "t": "5 grilled skewers: chicken meatball, chicken, chicken wing, beef and beef with cheese."
+   },
+   "k1-menu-k1": {
+    "n": "Set K1",
+    "t": "8 royal salmon avocado, each piece topped with a slice of salmon."
+   },
+   "k2-menu-k2": {
+    "n": "Set K2",
+    "t": "6 salmon avocado spring rolls, wrapped in rice paper with crisp salad."
+   },
+   "k3-menu-k3": {
+    "n": "Set K3",
+    "t": "6 assorted sushi (salmon, tuna, sea bream, shrimp) or all salmon."
+   },
+   "k4-menu-k4": {
+    "n": "Set K4",
+    "t": "6 salmon avocado california rolls, rolled in sesame."
+   },
+   "k5-menu-k5": {
+    "n": "Set K5",
+    "t": "9 beautiful slices of salmon sashimi."
+   },
+   "k6-menu-k6": {
+    "n": "Set K6",
+    "t": "6 salmon maki, 3 salmon sashimi and 3 salmon sushi: salmon in every form."
+   },
+   "b1-menu-b1": {
+    "n": "Set B1",
+    "t": "5 grilled skewers: chicken meatball, chicken, chicken wing, beef and beef with cheese."
+   },
+   "b2-menu-b2": {
+    "n": "Set B2",
+    "t": "6 beef skewers wrapped around a melting cheese centre."
+   },
+   "b4-menu-b4": {
+    "n": "Set B4",
+    "t": "7 grilled skewers: 2 chicken meatballs, 1 chicken, 1 chicken wing, 1 beef and 2 beef with cheese."
+   },
+   "b5-menu-b5": {
+    "n": "Set B5",
+    "t": "6 grilled skewers: 3 beef with cheese and 3 salmon."
+   },
+   "d2-grand-dragon-roll-epice": {
+    "n": "Large spicy dragon roll",
+    "t": "8 generous pieces: shrimp tempura and cream cheese centre, topped with salmon and avocado, lifted with spicy mayo and a hint of chili."
+   },
+   "b-california-saumon-grille": {
+    "n": "Grilled salmon california roll",
+    "t": "8 pieces with a golden, crunchy coating, filled with fried salmon and cucumber, with a drizzle of spicy mayo."
+   },
+   "d-california-dragon": {
+    "n": "California dragon",
+    "t": "8 pieces filled with shrimp tempura and cucumber, wrapped in creamy avocado and topped with sweet sauce."
+   },
+   "a-california-royal-arc-en-ciel": {
+    "n": "Royal rainbow california roll",
+    "t": "8 rainbow pieces: each california roll is topped in turn with salmon, avocado, tuna and sea bream."
+   },
+   "g-california-frit": {
+    "n": "Fried california roll",
+    "t": "8 golden fried pieces, filled with cooked tuna and avocado, topped with sesame sauce and sweet sauce."
+   },
+   "h-cheese-roll-grille": {
+    "n": "Grilled cheese roll",
+    "t": "8 gratinated pieces: fried surimi and cucumber inside, flame-seared cream cheese and tobiko fish roe on top."
+   },
+   "i-futomaki-grille": {
+    "n": "Grilled futomaki",
+    "t": "5 thick slices with grilled nori, filled with salmon, shrimp tempura, avocado, radish and cucumber."
+   },
+   "e1-tempura-crevette": {
+    "n": "Shrimp tempura",
+    "t": "4 tempura shrimp in a light, crispy batter."
+   },
+   "e2-tempura-cheese": {
+    "n": "Cheese tempura",
+    "t": "4 tempura cheese sticks, crisp outside, melting inside."
+   },
+   "np-nem-au-poulet": {
+    "n": "Chicken nems",
+    "t": "4 golden, crispy nems filled with chicken."
+   },
+   "v4-gyoza-au-poulet-grille": {
+    "n": "Grilled chicken gyoza",
+    "t": "6 Japanese chicken dumplings, pan-seared for a crisp, grilled base."
+   },
+   "v3-gyoza-grille-au-flocon-de-neige": {
+    "n": "Snowflake grilled gyoza",
+    "t": "6 grilled gyoza joined by a thin crispy lace: the “snowflake”."
+   },
+   "nc-nem-crevette": {
+    "n": "Shrimp nems",
+    "t": "4 golden, crispy nems filled with shrimp."
+   },
+   "e3-edamame": {
+    "n": "Edamame",
+    "t": "Soybeans in the pod, steamed and lightly salted, perfect for snacking."
+   },
+   "e4-salade-dalgues": {
+    "n": "Seaweed salad",
+    "t": "Marinated wakame seaweed sprinkled with sesame, fresh and crunchy."
+   },
+   "e5-salade-verte-saumon-avocat": {
+    "n": "Green salad with salmon and avocado",
+    "t": "Crisp green salad, diced raw salmon and avocado."
+   },
+   "e6-riz-cantonais-curry": {
+    "n": "Curry Cantonese rice",
+    "t": "Cantonese-style wok-fried rice, flavoured with curry: egg, ham and peas."
+   },
+   "e7-riz-cantonais-nature": {
+    "n": "Plain Cantonese rice",
+    "t": "Cantonese-style wok-fried rice: egg, ham and peas."
+   },
+   "soupe-miso": {
+    "n": "Miso soup",
+    "t": "Miso broth with tofu, wakame seaweed and spring onion."
+   },
+   "salade-de-chou": {
+    "n": "Cabbage salad",
+    "t": "Finely shredded white cabbage and carrot with a light dressing."
+   },
+   "riz-nature": {
+    "n": "Plain rice",
+    "t": "A bowl of steamed white Japanese rice."
+   },
+   "riz-vinaigre": {
+    "n": "Vinegared rice",
+    "t": "A bowl of vinegared sushi rice sprinkled with sesame."
+   },
+   "petit-chirashi": {
+    "n": "Small chirashi",
+    "t": "A small bowl of vinegared rice topped with salmon tartare and avocado, sprinkled with sesame."
+   },
+   "n3-donburi-poisson": {
+    "n": "Fish donburi",
+    "t": "A bowl of rice topped with 12 sashimi (salmon, tuna, sea bream), one grilled eel sushi and one grilled shrimp sushi."
+   },
+   "c1-chirashi-saumon": {
+    "n": "Salmon chirashi",
+    "t": "A rosette of salmon slices on a bed of vinegared rice."
+   },
+   "c3-tartare-saumon": {
+    "n": "Salmon tartare",
+    "t": "Salmon and avocado tartare served over vinegared rice."
+   },
+   "c4-tartare-thon-cuit": {
+    "n": "Cooked tuna tartare",
+    "t": "Cooked tuna and avocado over vinegared rice, with sesame sauce."
+   },
+   "n7-donburi-porc-pane": {
+    "n": "Breaded pork donburi",
+    "t": "Breaded pork and soft scrambled egg over a bowl of rice, katsudon style."
+   },
+   "n1-tonkatsu": {
+    "n": "Tonkatsu",
+    "t": "Crispy breaded pork cutlet, with green salad and rice."
+   },
+   "n2-unagidon": {
+    "n": "Unagidon",
+    "t": "Grilled glazed eel on a bed of egg and onion, with rice."
+   },
+   "n6-gyudon": {
+    "n": "Gyudon",
+    "t": "Sliced beef on a bed of egg and onion, with rice."
+   },
+   "c6-poulet-pane-aigre-doux": {
+    "n": "Sweet and sour breaded chicken",
+    "t": "Breaded chicken topped with sweet and sour sauce on a bed of rice. Also available with chili sauce."
+   },
+   "c5-poulet-pane-original": {
+    "n": "Original breaded chicken",
+    "t": "Breaded chicken on a bed of egg and onion, with rice."
+   },
+   "n5-saumon-don": {
+    "n": "Salmon don",
+    "t": "Large cubes of grilled salmon over a bowl of rice, with mixed vegetables."
+   },
+   "f2-saumon-mi-cuit": {
+    "n": "Half-cooked salmon",
+    "t": "Half-cooked salmon, house sauce and Japanese mayo, with rice and vegetables."
+   },
+   "07-carpaccio-saumon": {
+    "n": "Salmon carpaccio",
+    "t": "18 thin slices of raw salmon arranged in a rosette, with soup, salad and rice."
+   },
+   "08-tartare-saumon": {
+    "n": "Salmon tartare",
+    "t": "Salmon tartare seasoned with a special sauce, with soup, salad and rice."
+   },
+   "poke-bowl": {
+    "n": "Poke bowl",
+    "t": "Rice bowl topped with your choice of salmon, shrimp tempura or fried tofu, with avocado and raw vegetables. Served with a soup or a can."
+   },
+   "bo-bun": {
+    "n": "Bo bun",
+    "t": "Rice vermicelli, raw vegetables and peanuts, topped with your choice of beef, shrimp or chicken. Served with a soup or a can."
+   },
+   "06-soupe-de-nouilles-au-buf": {
+    "n": "Beef noodle soup",
+    "t": "Hot broth with noodles and sliced beef, with vegetables and cabbage salad."
+   },
+   "05-yaki-udon": {
+    "n": "Yaki udon",
+    "t": "Stir-fried udon noodles with vegetables, topped with fried shrimp."
+   },
+   "sa1-saumon-shake": {
+    "n": "Salmon · shake",
+    "t": "10 slices of raw salmon."
+   },
+   "sa2-thon-maguro": {
+    "n": "Tuna · maguro",
+    "t": "10 slices of raw tuna."
+   },
+   "sa3-daurade-tai": {
+    "n": "Sea bream · tai",
+    "t": "10 slices of sea bream, delicate white flesh."
+   },
+   "sa4-maquereau": {
+    "n": "Mackerel",
+    "t": "10 slices of silver-skinned mackerel."
+   },
+   "sa5-assortiment": {
+    "n": "Assortment",
+    "t": "12 assorted sashimi: salmon, tuna and sea bream."
+   },
+   "s1-sushi-saumon": {
+    "n": "Salmon sushi",
+    "t": "2 salmon sushi on vinegared rice."
+   },
+   "s2-sushi-thon": {
+    "n": "Tuna sushi",
+    "t": "2 tuna sushi on vinegared rice."
+   },
+   "s3-sushi-daurade": {
+    "n": "Sea bream sushi",
+    "t": "2 sea bream sushi on vinegared rice."
+   },
+   "s4-sushi-crevette": {
+    "n": "Shrimp sushi",
+    "t": "2 shrimp sushi on vinegared rice."
+   },
+   "s6-sushi-anguille": {
+    "n": "Eel sushi",
+    "t": "2 grilled eel sushi, glazed with sweet sauce."
+   },
+   "s7-sushi-avocat": {
+    "n": "Avocado sushi",
+    "t": "2 avocado sushi held with a strip of nori."
+   },
+   "m21-saumon-avocat": {
+    "n": "Salmon avocado",
+    "t": "6 salmon avocado california rolls, rolled in sesame."
+   },
+   "m22-thon-avocat": {
+    "n": "Tuna avocado",
+    "t": "6 tuna avocado california rolls, rolled in sesame."
+   },
+   "m23-concombre-avocat": {
+    "n": "Cucumber avocado",
+    "t": "6 cucumber avocado california rolls, rolled in sesame."
+   },
+   "m24-avocat-cheese": {
+    "n": "Avocado cream cheese",
+    "t": "6 avocado and cream cheese california rolls, rolled in sesame."
+   },
+   "m25-tempura-crevettes-avocat": {
+    "n": "Shrimp tempura avocado",
+    "t": "6 shrimp tempura and avocado california rolls."
+   },
+   "m26-crevettes-avocat": {
+    "n": "Shrimp avocado",
+    "t": "6 shrimp and avocado california rolls, rolled in sesame."
+   },
+   "m27-croustillant-saumon-avocat": {
+    "n": "Crunchy salmon avocado",
+    "t": "6 crunchy salmon avocado california rolls."
+   },
+   "m28-thon-cuit-avocat": {
+    "n": "Cooked tuna avocado",
+    "t": "Cooked tuna and avocado california rolls, rolled in sesame."
+   },
+   "m29-royal-saumon-avocat": {
+    "n": "Royal salmon avocado",
+    "t": "6 royal salmon avocado california rolls."
+   },
+   "m30-poulet-avocat": {
+    "n": "Chicken avocado",
+    "t": "6 chicken avocado california rolls, rolled in sesame."
+   },
+   "t1-saumon-avocat": {
+    "n": "Salmon avocado",
+    "t": "2 nori cones filled with rice, salmon and avocado."
+   },
+   "t2-thon-avocat": {
+    "n": "Tuna avocado",
+    "t": "2 nori cones filled with rice, tuna and avocado."
+   },
+   "t3-crevette-avocat": {
+    "n": "Shrimp avocado",
+    "t": "2 nori cones filled with rice, shrimp and avocado."
+   },
+   "t4-concombre-avocat": {
+    "n": "Cucumber avocado",
+    "t": "2 nori cones filled with rice, cucumber and avocado."
+   },
+   "m33-saumon": {
+    "n": "Salmon",
+    "t": "6 salmon maki, rolled in nori."
+   },
+   "m34-thon": {
+    "n": "Tuna",
+    "t": "6 tuna maki, rolled in nori."
+   },
+   "m35-anguille": {
+    "n": "Eel",
+    "t": "6 grilled eel maki."
+   },
+   "m36-saumon-cheese-ou-saumon-avocat": {
+    "n": "Salmon cream cheese or salmon avocado",
+    "t": "6 maki of your choice: salmon cream cheese or salmon avocado."
+   },
+   "m37-radis-marines": {
+    "n": "Pickled radish",
+    "t": "6 maki with yellow pickled radish, mild and crunchy."
+   },
+   "m38-thon-cuit": {
+    "n": "Cooked tuna",
+    "t": "6 cooked tuna maki."
+   },
+   "m39-cheese": {
+    "n": "Cream cheese",
+    "t": "6 cream cheese maki."
+   },
+   "m40-concombre": {
+    "n": "Cucumber",
+    "t": "6 cucumber maki, fresh and crunchy."
+   },
+   "m41-avocat": {
+    "n": "Avocado",
+    "t": "6 avocado maki."
+   },
+   "m6-printemps-saumon-avocat": {
+    "n": "Salmon avocado spring roll",
+    "t": "6 rice-paper spring rolls: salmon, avocado and crisp salad."
+   },
+   "m7-printemps-thon-avocat": {
+    "n": "Tuna avocado spring roll",
+    "t": "6 rice-paper spring rolls: tuna, avocado and crisp salad."
+   },
+   "m8-printemps-thon-cuit-avocat": {
+    "n": "Cooked tuna avocado spring roll",
+    "t": "6 rice-paper spring rolls: cooked tuna, avocado and crisp salad."
+   },
+   "m10-printemps-concombre-avocat": {
+    "n": "Cucumber avocado spring roll",
+    "t": "6 rice-paper spring rolls: cucumber, avocado and crisp salad."
+   },
+   "m11-printemps-avocat-cheese": {
+    "n": "Avocado cream cheese spring roll",
+    "t": "6 rice-paper spring rolls: avocado, cream cheese and crisp salad."
+   },
+   "m12-printemps-tempura-crevette-avocat": {
+    "n": "Shrimp tempura avocado spring roll",
+    "t": "6 rice-paper spring rolls: shrimp tempura, avocado and crisp salad."
+   },
+   "m1-roll-cheese": {
+    "n": "Cream cheese roll",
+    "t": "6 pieces wrapped in a slice of salmon, with a cream cheese centre."
+   },
+   "m2-roll-saumon": {
+    "n": "Salmon roll",
+    "t": "Rolls wrapped in a slice of salmon, with a salmon centre."
+   },
+   "m3-roll-cheese-avocat": {
+    "n": "Cream cheese avocado roll",
+    "t": "Rolls wrapped in a slice of salmon, with a cream cheese and avocado centre."
+   },
+   "m4-roll-avocat": {
+    "n": "Avocado roll",
+    "t": "Rolls wrapped in a slice of salmon, with an avocado centre."
+   },
+   "m5-roll-ciboulette": {
+    "n": "Chive roll",
+    "t": "Rolls wrapped in a slice of salmon, cream cheese centre, sprinkled with chives."
+   },
+   "m13-saumon": {
+    "n": "Salmon",
+    "t": "6 all-white rolls, without nori, filled with salmon."
+   },
+   "m14-saumon-cheese": {
+    "n": "Salmon cream cheese",
+    "t": "6 all-white rolls, without nori, filled with salmon and cream cheese."
+   },
+   "m15-cheese": {
+    "n": "Cream cheese",
+    "t": "6 all-white rolls, without nori, filled with cream cheese."
+   },
+   "m16-avocat": {
+    "n": "Avocado",
+    "t": "6 all-white rolls, without nori, filled with avocado."
+   },
+   "y1-boulettes-de-poulet": {
+    "n": "Chicken meatballs",
+    "t": "2 grilled, glazed chicken meatball skewers."
+   },
+   "y2-poulet": {
+    "n": "Chicken",
+    "t": "2 grilled, glazed chicken skewers."
+   },
+   "y3-aile-de-poulet": {
+    "n": "Chicken wing",
+    "t": "2 grilled, glazed chicken wing skewers."
+   },
+   "y4-buf": {
+    "n": "Beef",
+    "t": "2 grilled, glazed beef skewers."
+   },
+   "y5-buf-au-fromage": {
+    "n": "Beef with cheese",
+    "t": "3 beef skewers wrapped around a melting cheese centre."
+   },
+   "y6-saumon": {
+    "n": "Salmon",
+    "t": "2 grilled salmon skewers."
+   },
+   "y7-courgette": {
+    "n": "Courgette",
+    "t": "2 grilled courgette skewers."
+   },
+   "y8-thon": {
+    "n": "Tuna",
+    "t": "2 grilled tuna skewers."
+   },
+   "box-a-partager": {
+    "n": "Sharing box",
+    "t": "For 2, served in a wooden boat: 12 sashimi and 8 assorted sushi, 4 futomaki, 4 salmon maki and 4 tuna maki."
+   },
+   "box-sakura": {
+    "n": "Sakura box",
+    "t": "For 3, served in a wooden boat: 10 sashimi and 10 assorted sushi, and 24 maki (crunchy salmon avocado, shrimp tempura avocado california roll, royal salmon avocado, salmon avocado spring roll)."
+   },
+   "box-duo": {
+    "n": "Duo box",
+    "t": "For 2, served in a wooden boat: 12 sashimi and 8 assorted sushi, 8 salmon avocado california rolls, 4 salmon maki and 4 tuna maki."
+   },
+   "bento-sushi": {
+    "n": "Sushi bento",
+    "t": "Takeaway box: salmon sushi, california rolls, edamame, cabbage salad and rice."
+   },
+   "bento-sashimi": {
+    "n": "Sashimi bento",
+    "t": "Takeaway box: salmon and tuna sashimi, cabbage salad, pickled radish and rice."
+   },
+   "bento-brochettes": {
+    "n": "Skewer bento",
+    "t": "Takeaway box: yakitori skewers, cabbage salad, pickled radish and rice."
+   },
+   "bento-gyoza": {
+    "n": "Gyoza bento",
+    "t": "Takeaway box: grilled gyoza, chicken meatballs, cabbage salad and rice."
+   },
+   "d4-litchi": {
+    "n": "Lychee",
+    "t": "Lychees in light syrup, served well chilled."
+   },
+   "d6-perle-de-coco": {
+    "n": "Coconut pearls",
+    "t": "Steamed glutinous rice balls, rolled in coconut."
+   },
+   "d5-nougat": {
+    "n": "Nougat",
+    "t": "Crunchy Chinese sesame nougat."
+   },
+   "coca-cola": {
+    "n": "Coca-Cola",
+    "t": "Well-chilled can."
+   },
+   "coca-cola-zero": {
+    "n": "Coca-Cola Zero",
+    "t": "Well-chilled can, sugar-free."
+   },
+   "orangina": {
+    "n": "Orangina",
+    "t": "The small round bottle, well chilled."
+   },
+   "ice-tea": {
+    "n": "Ice tea",
+    "t": "Well-chilled can of peach Fuze Tea."
+   },
+   "jus-de-fruits": {
+    "n": "Fruit juice",
+    "t": "A glass of well-chilled fruit juice."
+   },
+   "asahi-tsingtao-33-cl": {
+    "n": "Asahi / Tsingtao 33 cl",
+    "t": "Your choice: Asahi Super Dry, the Japanese lager, or Tsingtao, the Chinese lager. Well-chilled 33 cl bottle."
+   }
+  }
+ }
+}

@@ -3,7 +3,6 @@ import { MENU } from "./menu.js";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-const fmt = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 const norm = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /* ---------- Liens à adapter ---------- */
@@ -18,18 +17,46 @@ document.querySelectorAll("[data-maps]").forEach((a) => (a.href = MAPS_URL));
 const SM = (k) => `img/menu/sm/${k}.webp`;
 const LG = (k) => `img/menu/${k}.webp`;
 
+/* ---------- Langues ---------- */
+const LANGS = { fr: "Français", en: "English", zh: "中文", ja: "日本語", ko: "한국어", es: "Español", it: "Italiano", de: "Deutsch" };
+const LOCALE = { fr: "fr-FR", en: "en-GB", zh: "zh-Hans", ja: "ja-JP", ko: "ko-KR", es: "es-ES", it: "it-IT", de: "de-DE" };
+// Priorité : ?lang= dans l'adresse, puis le choix mémorisé, puis la langue du navigateur, sinon l'anglais.
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS[q]) return q;
+  try { const saved = localStorage.getItem("lang"); if (LANGS[saved]) return saved; } catch {}
+  for (const l of navigator.languages || [navigator.language || ""]) {
+    const c = l.toLowerCase().split("-")[0];
+    if (LANGS[c]) return c;
+  }
+  return "en";
+}
+const cache = {};
+const loadLang = (l) => (cache[l] ||= fetch(`js/i18n/${l}.json`).then((r) => r.json()).then((d) => ({ ui: d.ui || {}, menu: d.menu || {} })));
+let lang = pickLang();
+let T = { ui: {}, menu: {} };
+let fmt;
+const ui = (k, vars = {}) => (T.ui[k] ?? "").replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? "");
+
 /* ---------- Données ---------- */
 const DISHES = [];
 MENU.forEach((g) =>
-  g.sections.forEach((s) =>
+  g.sections.forEach((s, n) =>
     s.items.forEach((it) => {
       it.id = DISHES.length;
-      it.note = s.note || "";
-      it.search = norm(`${it.c} ${it.n} ${it.d || ""} ${it.t || ""} ${s.title || ""} ${g.title}`);
+      it.g = g.id;
+      it.sk = `${g.id}/${n}`;
+      it.sec = s;
       DISHES.push(it);
     })
   )
 );
+// Textes dans la langue courante (repli sur le français)
+const gTitle = (g) => T.menu.g?.[g.id] || g.title;
+const sText = (g, n, s) => ({ title: T.menu.s?.[`${g.id}/${n}`]?.title || s.title || "", note: T.menu.s?.[`${g.id}/${n}`]?.note || s.note || "" });
+const dName = (d) => T.menu.i?.[d.i]?.n || d.n;
+const dDesc = (d) => T.menu.i?.[d.i]?.t || d.t || d.d || "";
+const dNote = (d) => T.menu.s?.[d.sk]?.note || d.sec.note || "";
 
 /* ---------- Rendu de la carte ---------- */
 const card = (d) => `
@@ -38,32 +65,76 @@ const card = (d) => `
       <img loading="lazy" decoding="async" src="${SM(d.i)}" alt="" width="640" height="427" />
       ${d.c ? `<span class="dish__code">${esc(d.c)}</span>` : ""}
     </span>
-    <span class="dish__name">${esc(d.n)}</span>
+    <span class="dish__name">${esc(dName(d))}</span>
     <span class="dish__price">${fmt.format(d.p)}</span>
   </button>`;
 
-$("[data-menu]").innerHTML = MENU.map(
-  (g) => `
-  <section class="cat" id="${g.id}" data-cat>
-    <h2><i class="emo" aria-hidden="true">${g.e}</i>${g.title}<span>${g.jp}</span></h2>
-    ${g.sections
-      .map(
-        (s) => `
-      <div class="sub" data-sub>
-        ${s.title || s.note ? `<div class="sub__head">${s.title ? `<h3>${s.title}</h3>` : ""}${s.note ? `<span>${s.note}</span>` : ""}</div>` : ""}
-        <div class="grid">${s.items.map(card).join("")}</div>
-      </div>`
-      )
-      .join("")}
-  </section>`
-).join("");
-
-/* ---------- Catégories (barre collante + suivi du défilement) ---------- */
 const catsEl = $("[data-cats]");
-catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}"><i class="emo" aria-hidden="true">${g.e}</i>${g.title}</a>`).join("");
-const catLinks = $$("a", catsEl);
+let catLinks = [];
 const stickyOffset = () => $(".cats").offsetHeight + $(".top").offsetHeight;
 
+function renderMenu() {
+  $("[data-menu]").innerHTML = MENU.map(
+    (g) => `
+  <section class="cat" id="${g.id}" data-cat>
+    <h2><i class="emo" aria-hidden="true">${g.e}</i>${esc(gTitle(g))}${lang === "ja" ? "" : `<span>${g.jp}</span>`}</h2>
+    ${g.sections
+      .map((s, n) => {
+        const { title, note } = sText(g, n, s);
+        return `
+      <div class="sub" data-sub>
+        ${title || note ? `<div class="sub__head">${title ? `<h3>${esc(title)}</h3>` : ""}${note ? `<span>${esc(note)}</span>` : ""}</div>` : ""}
+        <div class="grid">${s.items.map(card).join("")}</div>
+      </div>`;
+      })
+      .join("")}
+  </section>`
+  ).join("");
+  catsEl.innerHTML = MENU.map((g) => `<a href="#${g.id}" data-target="${g.id}"><i class="emo" aria-hidden="true">${g.e}</i>${esc(gTitle(g))}</a>`).join("");
+  catLinks = $$("a", catsEl);
+  // Recherche : langue courante + français + codes
+  DISHES.forEach((d) => {
+    const g = MENU.find((x) => x.id === d.g);
+    d.search = norm(`${d.c} ${dName(d)} ${dDesc(d)} ${d.n} ${d.t || ""} ${d.d || ""} ${sText(g, +d.sk.split("/")[1], d.sec).title} ${gTitle(g)}`);
+  });
+}
+
+/* ---------- Textes fixes de la page ---------- */
+function applyUI() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+  document.title = ui("title");
+  $('meta[name="description"]').content = ui("metaDesc");
+  $$("[data-i18n]").forEach((el) => (el.textContent = ui(el.dataset.i18n)));
+  $$("[data-i18n-attr]").forEach((el) =>
+    el.dataset.i18nAttr.split(",").forEach((pair) => {
+      const [attr, key] = pair.split(":");
+      el.setAttribute(attr, ui(key));
+    })
+  );
+  const addr = lang === "fr" ? "151 rue de Charenton, Paris 12<sup>e</sup>" : esc(ui("introAddress"));
+  $("[data-intro]").innerHTML = `${esc(ui("introKind"))} · <a href="${MAPS_URL}" target="_blank" rel="noopener">${addr}</a><br />` +
+    esc(T.ui.introOrder || "")
+      .replace("{phone}", `<a href="tel:0143469719">${esc(ui("introPhone"))}</a>`)
+      .replace("{online}", `<a href="${ORDER_URL}" target="_blank" rel="noopener">${esc(ui("introOnline"))}</a>`);
+  const sel = $("[data-lang]");
+  sel.innerHTML = Object.entries(LANGS).map(([c, name]) => `<option value="${c}"${c === lang ? " selected" : ""}>${name}</option>`).join("");
+}
+
+async function setLang(l, { remember = false } = {}) {
+  T = await loadLang(l);
+  lang = l;
+  if (remember) try { localStorage.setItem("lang", l); } catch {}
+  fmt = new Intl.NumberFormat(LOCALE[l], { style: "currency", currency: "EUR" });
+  if (sheet.open) sheet.close();
+  applyUI();
+  renderMenu();
+  if (input.value) filter(input.value);
+  updateStatus();
+  spyUpdate();
+}
+$("[data-lang]").addEventListener("change", (e) => setLang(e.target.value, { remember: true }));
+
+/* ---------- Catégories (barre collante + suivi du défilement) ---------- */
 function setActive(id) {
   catLinks.forEach((a) => {
     const on = a.dataset.target === id;
@@ -77,16 +148,16 @@ function setActive(id) {
 }
 
 let lockSpy = false;
-catLinks.forEach((a) =>
-  a.addEventListener("click", (e) => {
-    e.preventDefault();
-    const target = document.getElementById(a.dataset.target);
-    lockSpy = true;
-    setActive(a.dataset.target);
-    scrollTo({ top: target.getBoundingClientRect().top + scrollY - stickyOffset() + 2, behavior: "smooth" });
-    setTimeout(() => (lockSpy = false), 900);
-  })
-);
+catsEl.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-target]");
+  if (!a) return;
+  e.preventDefault();
+  const target = document.getElementById(a.dataset.target);
+  lockSpy = true;
+  setActive(a.dataset.target);
+  scrollTo({ top: target.getBoundingClientRect().top + scrollY - stickyOffset() + 2, behavior: "smooth" });
+  setTimeout(() => (lockSpy = false), 900);
+});
 
 function spyUpdate() {
   if (lockSpy) return;
@@ -104,7 +175,6 @@ addEventListener("scroll", () => {
   ticking = true;
   requestAnimationFrame(() => { spyUpdate(); ticking = false; });
 }, { passive: true });
-setActive(MENU[0].id);
 
 /* ---------- Recherche ---------- */
 const box = $("[data-search-box]");
@@ -162,11 +232,11 @@ function openDish(id) {
   sheet.dataset.id = id;
   // Miniature déjà décodée (affichée dans la grille) : ouverture instantanée.
   sheetImg.src = SM(d.i);
-  sheetImg.alt = d.n;
+  sheetImg.alt = dName(d);
   $("[data-sheet-code]").textContent = d.c || "";
-  $("[data-sheet-name]").textContent = d.n;
-  $("[data-sheet-desc]").textContent = d.t || d.d || "";
-  $("[data-sheet-note]").textContent = d.note;
+  $("[data-sheet-name]").textContent = dName(d);
+  $("[data-sheet-desc]").textContent = dDesc(d);
+  $("[data-sheet-note]").textContent = dNote(d);
   $("[data-sheet-price]").textContent = fmt.format(d.p);
   panel.scrollTop = 0;
   sheet.showModal();
@@ -224,7 +294,7 @@ function parisNow() {
   return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), min: (+get("hour") % 24) * 60 + +get("minute") };
 }
 const slots = (day) => (day === 0 ? [[1140, 1380]] : [[720, 900], [1140, 1380]]);
-const h = (m) => `${m / 60}h`;
+const h = (m) => (lang === "fr" ? `${m / 60}h` : `${String(m / 60).padStart(2, "0")}:00`);
 function updateStatus() {
   const { day, min } = parisNow();
   const open = slots(day).find(([a, b]) => min >= a && min < b);
@@ -232,13 +302,15 @@ function updateStatus() {
   const el = $("[data-status]");
   el.className = `status ${open ? "is-open" : "is-closed"}`;
   $("[data-status-text]").textContent = open
-    ? `Ouvert · jusqu'à ${h(open[1])}`
+    ? ui("openUntil", { h: h(open[1]) })
     : laterToday
-      ? `Fermé · ouvre à ${h(laterToday[0])}`
-      : `Fermé · ouvre demain à ${h(slots((day + 1) % 7)[0][0])}`;
+      ? ui("closedOpensAt", { h: h(laterToday[0]) })
+      : ui("closedOpensTomorrow", { h: h(slots((day + 1) % 7)[0][0]) });
   $$("[data-hours] tr").forEach((tr) => tr.classList.toggle("is-today", tr.dataset.days.split(",").includes(String(day))));
 }
-updateStatus();
 setInterval(updateStatus, 60_000);
 
 $("[data-year]").textContent = new Date().getFullYear();
+
+/* ---------- Démarrage ---------- */
+setLang(lang);

@@ -1,0 +1,726 @@
+{
+ "ui": {
+  "langName": "Español",
+  "langLabel": "Idioma",
+  "title": "Toto Sushi · Carta · Restaurante japonés París 12.º",
+  "metaDesc": "La carta de Toto Sushi, 151 rue de Charenton, París 12.º: sushi, sashimi, california, menús, donburi, poke bowls. Pide por teléfono al 01 43 46 97 19.",
+  "directions": "Cómo llegar",
+  "orderOnline": "Pedir online",
+  "order": "Pedir",
+  "call": "Llamar",
+  "menuTitle": "La carta",
+  "introKind": "Restaurante japonés",
+  "introAddress": "151 rue de Charenton, París 12.º",
+  "introOrder": "En sala o para llevar: {phone} o {online}.",
+  "introPhone": "por teléfono",
+  "introOnline": "online",
+  "catsLabel": "Categorías de la carta",
+  "searchLabel": "Buscar un plato",
+  "searchPlaceholder": "Salmón, tempura, vegetariano…",
+  "closeSearch": "Cerrar búsqueda",
+  "empty": "Ningún plato coincide.",
+  "legal": "Fotos no contractuales · Precios con IVA incluido",
+  "credits": "Créditos de las fotos",
+  "hHours": "Horario",
+  "hAddress": "Dirección",
+  "days16": "Lun – sáb",
+  "days0": "Domingo",
+  "slots16": "12:00–15:00 · 19:00–23:00",
+  "slots0": "19:00–23:00",
+  "metro": "Metro Reuilly–Diderot · estación Gare de Lyon",
+  "openMaps": "Abrir en Google Maps",
+  "terraceAlt": "La terraza de Toto Sushi, rue de Charenton, con rolls y una cerveza en la mesa",
+  "terraceCaption": "La terraza, rue de Charenton",
+  "concept": "Concepto de rediseño no oficial",
+  "googleReviews": "Reseñas de Google",
+  "close": "Cerrar",
+  "openUntil": "Abierto · hasta las {h}",
+  "closedOpensAt": "Cerrado · abre a las {h}",
+  "closedOpensTomorrow": "Cerrado · abre mañana a las {h}"
+ },
+ "menu": {
+  "g": {
+   "menus": "Menús",
+   "signatures": "Rolls especiales",
+   "entrees": "Entrantes",
+   "donburi": "Chirashi y donburi",
+   "bowls": "Bowls y fideos",
+   "piece": "Por pieza",
+   "yakitori": "Yakitori",
+   "partager": "Para compartir",
+   "desserts": "Postres y bebidas"
+  },
+  "s": {
+   "menus/0": {
+    "title": "Menús maki",
+    "note": "Con sopa de miso y ensalada"
+   },
+   "menus/1": {
+    "title": "Menús sushi y sashimi",
+    "note": "Con sopa de miso y ensalada"
+   },
+   "menus/2": {
+    "title": "Menús mixtos",
+    "note": "Con sopa, ensalada y arroz"
+   },
+   "menus/3": {
+    "title": "Menús brochetas",
+    "note": "Con sopa, ensalada y arroz"
+   },
+   "entrees/1": {
+    "title": "Acompañamientos",
+    "note": ""
+   },
+   "donburi/0": {
+    "title": "Chirashi",
+    "note": "Con sopa de miso y ensalada"
+   },
+   "donburi/1": {
+    "title": "Donburi",
+    "note": "Con sopa de miso y ensalada"
+   },
+   "donburi/2": {
+    "title": "Carpaccio y tartar",
+    "note": ""
+   },
+   "bowls/0": {
+    "title": "Poke bowl y bo bun",
+    "note": ""
+   },
+   "bowls/1": {
+    "title": "Fideos",
+    "note": ""
+   },
+   "piece/0": {
+    "title": "Sashimi",
+    "note": ""
+   },
+   "piece/1": {
+    "title": "Sushi",
+    "note": ""
+   },
+   "piece/2": {
+    "title": "California",
+    "note": ""
+   },
+   "piece/3": {
+    "title": "Temaki",
+    "note": ""
+   },
+   "piece/4": {
+    "title": "Maki",
+    "note": ""
+   },
+   "piece/5": {
+    "title": "Salmón roll y primavera",
+    "note": ""
+   },
+   "piece/6": {
+    "title": "Neige roll",
+    "note": ""
+   },
+   "partager/0": {
+    "title": "Bandejas",
+    "note": "Con sopas, ensaladas y arroz"
+   },
+   "partager/1": {
+    "title": "Bentos para llevar",
+    "note": ""
+   },
+   "desserts/0": {
+    "title": "Postres",
+    "note": ""
+   },
+   "desserts/1": {
+    "title": "Refrescos",
+    "note": ""
+   },
+   "desserts/2": {
+    "title": "Cervezas",
+    "note": ""
+   }
+  },
+  "i": {
+   "a6-menu-a6": {
+    "n": "Menú A6",
+    "t": "18 piezas: 6 maki de salmón, 6 maki de atún y 6 california de salmón y aguacate. El trío clásico."
+   },
+   "a15-menu-a15": {
+    "n": "Menú A15",
+    "t": "20 piezas: 6 primavera de salmón y aguacate en papel de arroz, 6 salmón roll y 8 california crujientes."
+   },
+   "a12-menu-a12": {
+    "n": "Menú A12",
+    "t": "18 california: 6 de salmón y aguacate, 6 de atún cocido y aguacate y 6 de pollo y aguacate."
+   },
+   "a13-menu-a13": {
+    "n": "Menú A13",
+    "t": "16 california crujientes: 8 de salmón y aguacate y 8 de salmón y aguacate con cebolla frita."
+   },
+   "menu-vegetarien": {
+    "n": "Menú vegetariano",
+    "t": "18 piezas sin pescado ni carne: 6 california de aguacate y queso crema, 6 maki de aguacate y 6 maki de pepino."
+   },
+   "e-maki-grille": {
+    "n": "Maki a la parrilla",
+    "t": "12 piezas a la parrilla, rellenas de salmón, atún cocido, aguacate y surimi, cubiertas con mayonesa japonesa y un toque de mermelada de fresa."
+   },
+   "a16-menu-a16": {
+    "n": "Menú A16",
+    "t": "12 piezas: 6 salmón roll con cebollino y 6 rolls envueltos en tortilla, con queso crema y aguacate."
+   },
+   "c-california-mille-feuilles": {
+    "n": "California milhojas",
+    "t": "Pequeños cuadrados de milhojas: capas de arroz, salmón y atún, coronadas con huevas de pescado masago."
+   },
+   "k20-menu-k20": {
+    "n": "Menú K20",
+    "t": "16 piezas: 8 dragon roll de aguacate y salmón y 8 grandes maki royal con queso crema."
+   },
+   "a1-menu-a1": {
+    "n": "Menú A1",
+    "t": "8 sushi de salmón, bonitas lonchas sobre su arroz avinagrado."
+   },
+   "a22-menu-a22": {
+    "n": "Menú A22",
+    "t": "12 piezas: 8 royal de salmón y aguacate, coronados con una loncha de salmón, y 4 sushi de salmón."
+   },
+   "a19-menu-a19": {
+    "n": "Menú A19",
+    "t": "8 sushi variados (salmón, atún, dorada, gamba) y 6 maki de salmón."
+   },
+   "a23-menu-a23": {
+    "n": "Menú A23",
+    "t": "8 royal de salmón y aguacate y 6 sashimi de salmón, con un bol de arroz."
+   },
+   "a5-menu-a5": {
+    "n": "Menú A5",
+    "t": "6 california de salmón y aguacate, 5 sushi variados, 3 sashimi de salmón y 3 sashimi de atún, con un bol de arroz."
+   },
+   "a7-menu-a7": {
+    "n": "Menú A7",
+    "t": "15 sashimi variados (salmón, atún, dorada) o todo salmón, con un bol de arroz."
+   },
+   "a8-menu-a8": {
+    "n": "Menú A8",
+    "t": "20 sashimi variados: salmón, atún, dorada, caballa y gamba, con arroz."
+   },
+   "f-sushi-grille-caramelise": {
+    "n": "Sushi gratinado caramelizado",
+    "t": "8 sushi gratinados con mayonesa japonesa, dorados por encima: 4 salmón, 2 dorada, 1 gamba, 1 anguila. Salsa picante a elegir."
+   },
+   "g1-menu-g1": {
+    "n": "Menú G1",
+    "t": "6 california de salmón y aguacate y 2 sushi de salmón."
+   },
+   "g2-menu-g2": {
+    "n": "Menú G2",
+    "t": "6 maki de salmón, 3 sushi de salmón y 3 sashimi de salmón."
+   },
+   "g3-menu-g3": {
+    "n": "Menú G3",
+    "t": "6 sushi: 2 atún, 2 salmón, 2 dorada."
+   },
+   "g4-menu-g4": {
+    "n": "Menú G4",
+    "t": "5 brochetas a la parrilla: albóndiga de pollo, pollo, ala de pollo, ternera y ternera con queso."
+   },
+   "k1-menu-k1": {
+    "n": "Menú K1",
+    "t": "8 royal de salmón y aguacate, cada pieza coronada con una loncha de salmón."
+   },
+   "k2-menu-k2": {
+    "n": "Menú K2",
+    "t": "6 primavera de salmón y aguacate, enrollados en papel de arroz con ensalada crujiente."
+   },
+   "k3-menu-k3": {
+    "n": "Menú K3",
+    "t": "6 sushi variados (salmón, atún, dorada, gamba) o todo salmón."
+   },
+   "k4-menu-k4": {
+    "n": "Menú K4",
+    "t": "6 california de salmón y aguacate, rebozados en sésamo."
+   },
+   "k5-menu-k5": {
+    "n": "Menú K5",
+    "t": "9 hermosas lonchas de sashimi de salmón."
+   },
+   "k6-menu-k6": {
+    "n": "Menú K6",
+    "t": "6 maki de salmón, 3 sashimi de salmón y 3 sushi de salmón: el salmón en todas sus formas."
+   },
+   "b1-menu-b1": {
+    "n": "Menú B1",
+    "t": "5 brochetas a la parrilla: albóndiga de pollo, pollo, ala de pollo, ternera y ternera con queso."
+   },
+   "b2-menu-b2": {
+    "n": "Menú B2",
+    "t": "6 brochetas de ternera enrollada alrededor de un corazón de queso fundente."
+   },
+   "b4-menu-b4": {
+    "n": "Menú B4",
+    "t": "7 brochetas a la parrilla: 2 albóndigas de pollo, 1 pollo, 1 ala de pollo, 1 ternera y 2 ternera con queso."
+   },
+   "b5-menu-b5": {
+    "n": "Menú B5",
+    "t": "6 brochetas a la parrilla: 3 ternera con queso y 3 salmón."
+   },
+   "d2-grand-dragon-roll-epice": {
+    "n": "Gran dragon roll picante",
+    "t": "8 piezas generosas: corazón de gamba en tempura y queso crema, coronadas con salmón y aguacate, realzadas con mayonesa picante y un toque de guindilla."
+   },
+   "b-california-saumon-grille": {
+    "n": "California de salmón a la parrilla",
+    "t": "8 piezas con cobertura dorada y crujiente, rellenas de salmón frito y pepino, con un hilo de mayonesa picante."
+   },
+   "d-california-dragon": {
+    "n": "California dragon",
+    "t": "8 piezas rellenas de gamba en tempura y pepino, envueltas en aguacate fundente y cubiertas con salsa dulce."
+   },
+   "a-california-royal-arc-en-ciel": {
+    "n": "California royal arcoíris",
+    "t": "8 piezas arcoíris: cada california va coronado, por turnos, con salmón, aguacate, atún y dorada."
+   },
+   "g-california-frit": {
+    "n": "California frito",
+    "t": "8 piezas fritas y doradas, rellenas de atún cocido y aguacate, cubiertas con salsa de sésamo y salsa dulce."
+   },
+   "h-cheese-roll-grille": {
+    "n": "Cheese roll gratinado",
+    "t": "8 piezas gratinadas: surimi frito y pepino en el interior, queso crema dorado con soplete y huevas de pescado tobiko por encima."
+   },
+   "i-futomaki-grille": {
+    "n": "Futomaki a la parrilla",
+    "t": "5 rodajas grandes con nori tostado, rellenas de salmón, gamba en tempura, aguacate, rábano y pepino."
+   },
+   "e1-tempura-crevette": {
+    "n": "Tempura de gamba",
+    "t": "4 gambas en tempura, con un rebozado ligero y crujiente."
+   },
+   "e2-tempura-cheese": {
+    "n": "Tempura cheese",
+    "t": "4 bastones de queso en tempura, crujientes por fuera y fundentes por dentro."
+   },
+   "np-nem-au-poulet": {
+    "n": "Nem de pollo",
+    "t": "4 nems dorados y crujientes, rellenos de pollo."
+   },
+   "v4-gyoza-au-poulet-grille": {
+    "n": "Gyoza de pollo a la plancha",
+    "t": "6 empanadillas japonesas de pollo, marcadas en la sartén para una base dorada y crujiente."
+   },
+   "v3-gyoza-grille-au-flocon-de-neige": {
+    "n": "Gyoza a la plancha con copo de nieve",
+    "t": "6 gyoza a la plancha, unidos por un fino encaje crujiente: el «copo de nieve»."
+   },
+   "nc-nem-crevette": {
+    "n": "Nem de gamba",
+    "t": "4 nems dorados y crujientes, rellenos de gamba."
+   },
+   "e3-edamame": {
+    "n": "Edamame",
+    "t": "Habas de soja en su vaina, cocidas al vapor y ligeramente saladas, para picar con los dedos."
+   },
+   "e4-salade-dalgues": {
+    "n": "Ensalada de algas",
+    "t": "Algas wakame marinadas y espolvoreadas con sésamo, frescas y crujientes."
+   },
+   "e5-salade-verte-saumon-avocat": {
+    "n": "Ensalada verde de salmón y aguacate",
+    "t": "Ensalada verde crujiente, dados de salmón crudo y aguacate."
+   },
+   "e6-riz-cantonais-curry": {
+    "n": "Arroz cantonés al curry",
+    "t": "Arroz salteado al wok al estilo cantonés, aromatizado con curry: huevo, jamón y guisantes."
+   },
+   "e7-riz-cantonais-nature": {
+    "n": "Arroz cantonés natural",
+    "t": "Arroz salteado al wok al estilo cantonés: huevo, jamón y guisantes."
+   },
+   "soupe-miso": {
+    "n": "Sopa de miso",
+    "t": "Caldo de miso con tofu, algas wakame y cebolleta."
+   },
+   "salade-de-chou": {
+    "n": "Ensalada de col",
+    "t": "Col blanca finamente cortada y zanahoria, con aliño ligero."
+   },
+   "riz-nature": {
+    "n": "Arroz blanco",
+    "t": "Un bol de arroz japonés blanco, cocido al vapor."
+   },
+   "riz-vinaigre": {
+    "n": "Arroz avinagrado",
+    "t": "Un bol de arroz para sushi avinagrado, espolvoreado con sésamo."
+   },
+   "petit-chirashi": {
+    "n": "Chirashi pequeño",
+    "t": "Un bol pequeño de arroz avinagrado con tartar de salmón y aguacate, espolvoreado con sésamo."
+   },
+   "n3-donburi-poisson": {
+    "n": "Donburi de pescado",
+    "t": "Un bol de arroz con 12 sashimi (salmón, atún, dorada), un sushi de anguila a la parrilla y un sushi de gamba a la parrilla."
+   },
+   "c1-chirashi-saumon": {
+    "n": "Chirashi de salmón",
+    "t": "Una roseta de lonchas de salmón sobre una cama de arroz avinagrado."
+   },
+   "c3-tartare-saumon": {
+    "n": "Tartar de salmón",
+    "t": "Tartar de salmón y aguacate, servido sobre arroz avinagrado."
+   },
+   "c4-tartare-thon-cuit": {
+    "n": "Tartar de atún cocido",
+    "t": "Atún cocido y aguacate sobre arroz avinagrado, con salsa de sésamo."
+   },
+   "n7-donburi-porc-pane": {
+    "n": "Donburi de cerdo empanado",
+    "t": "Cerdo empanado y huevo revuelto fundente sobre un bol de arroz, al estilo katsudon."
+   },
+   "n1-tonkatsu": {
+    "n": "Tonkatsu",
+    "t": "Chuleta de cerdo empanada y crujiente, con ensalada verde y arroz."
+   },
+   "n2-unagidon": {
+    "n": "Unagidon",
+    "t": "Anguila a la parrilla y lacada sobre una cama de huevo y cebolla, con arroz."
+   },
+   "n6-gyudon": {
+    "n": "Gyudon",
+    "t": "Ternera laminada sobre una cama de huevo y cebolla, con arroz."
+   },
+   "c6-poulet-pane-aigre-doux": {
+    "n": "Pollo empanado agridulce",
+    "t": "Pollo empanado cubierto con salsa agridulce sobre una cama de arroz. También disponible con salsa chili."
+   },
+   "c5-poulet-pane-original": {
+    "n": "Pollo empanado original",
+    "t": "Pollo empanado sobre una cama de huevo y cebolla, con arroz."
+   },
+   "n5-saumon-don": {
+    "n": "Salmón don",
+    "t": "Dados grandes de salmón a la parrilla sobre un bol de arroz, con una mezcla de verduras."
+   },
+   "f2-saumon-mi-cuit": {
+    "n": "Salmón semicocido",
+    "t": "Salmón semicocido, salsa de la casa y mayonesa japonesa, con arroz y verduras."
+   },
+   "07-carpaccio-saumon": {
+    "n": "Carpaccio de salmón",
+    "t": "18 finas lonchas de salmón crudo dispuestas en roseta, con sopa, ensalada y arroz."
+   },
+   "08-tartare-saumon": {
+    "n": "Tartar de salmón",
+    "t": "Tartar de salmón realzado con una salsa especial, con sopa, ensalada y arroz."
+   },
+   "poke-bowl": {
+    "n": "Poke bowl",
+    "t": "Bol de arroz con topping a elegir de salmón, gamba en tempura o tofu frito, con aguacate y crudités. Servido con una sopa o una lata."
+   },
+   "bo-bun": {
+    "n": "Bo bun",
+    "t": "Fideos de arroz, crudités y cacahuetes, con topping a elegir de ternera, gambas o pollo. Servido con una sopa o una lata."
+   },
+   "06-soupe-de-nouilles-au-buf": {
+    "n": "Sopa de fideos con ternera",
+    "t": "Caldo caliente con fideos y ternera laminada, con verduras y ensalada de col."
+   },
+   "05-yaki-udon": {
+    "n": "Yaki udon",
+    "t": "Fideos udon salteados con verduras, coronados con gambas fritas."
+   },
+   "sa1-saumon-shake": {
+    "n": "Salmón · shaké",
+    "t": "10 lonchas de salmón crudo."
+   },
+   "sa2-thon-maguro": {
+    "n": "Atún · maguro",
+    "t": "10 lonchas de atún crudo."
+   },
+   "sa3-daurade-tai": {
+    "n": "Dorada · tai",
+    "t": "10 lonchas de dorada, carne blanca y delicada."
+   },
+   "sa4-maquereau": {
+    "n": "Caballa",
+    "t": "10 lonchas de caballa de piel plateada."
+   },
+   "sa5-assortiment": {
+    "n": "Surtido",
+    "t": "12 sashimi variados: salmón, atún y dorada."
+   },
+   "s1-sushi-saumon": {
+    "n": "Sushi de salmón",
+    "t": "2 sushi de salmón sobre su arroz avinagrado."
+   },
+   "s2-sushi-thon": {
+    "n": "Sushi de atún",
+    "t": "2 sushi de atún sobre su arroz avinagrado."
+   },
+   "s3-sushi-daurade": {
+    "n": "Sushi de dorada",
+    "t": "2 sushi de dorada sobre su arroz avinagrado."
+   },
+   "s4-sushi-crevette": {
+    "n": "Sushi de gamba",
+    "t": "2 sushi de gamba sobre su arroz avinagrado."
+   },
+   "s6-sushi-anguille": {
+    "n": "Sushi de anguila",
+    "t": "2 sushi de anguila a la parrilla, lacada con salsa dulce."
+   },
+   "s7-sushi-avocat": {
+    "n": "Sushi de aguacate",
+    "t": "2 sushi de aguacate, sujetos con una tira de nori."
+   },
+   "m21-saumon-avocat": {
+    "n": "Salmón aguacate",
+    "t": "6 california de salmón y aguacate, rebozados en sésamo."
+   },
+   "m22-thon-avocat": {
+    "n": "Atún aguacate",
+    "t": "6 california de atún y aguacate, rebozados en sésamo."
+   },
+   "m23-concombre-avocat": {
+    "n": "Pepino aguacate",
+    "t": "6 california de pepino y aguacate, rebozados en sésamo."
+   },
+   "m24-avocat-cheese": {
+    "n": "Aguacate cheese",
+    "t": "6 california de aguacate y queso crema, rebozados en sésamo."
+   },
+   "m25-tempura-crevettes-avocat": {
+    "n": "Tempura de gambas aguacate",
+    "t": "6 california de gamba en tempura y aguacate."
+   },
+   "m26-crevettes-avocat": {
+    "n": "Gambas aguacate",
+    "t": "6 california de gamba y aguacate, rebozados en sésamo."
+   },
+   "m27-croustillant-saumon-avocat": {
+    "n": "Crujiente de salmón aguacate",
+    "t": "6 california crujientes de salmón y aguacate."
+   },
+   "m28-thon-cuit-avocat": {
+    "n": "Atún cocido aguacate",
+    "t": "California de atún cocido y aguacate, rebozado en sésamo."
+   },
+   "m29-royal-saumon-avocat": {
+    "n": "Royal salmón aguacate",
+    "t": "6 california royal de salmón y aguacate."
+   },
+   "m30-poulet-avocat": {
+    "n": "Pollo aguacate",
+    "t": "6 california de pollo y aguacate, rebozados en sésamo."
+   },
+   "t1-saumon-avocat": {
+    "n": "Salmón aguacate",
+    "t": "2 conos de nori rellenos de arroz, salmón y aguacate."
+   },
+   "t2-thon-avocat": {
+    "n": "Atún aguacate",
+    "t": "2 conos de nori rellenos de arroz, atún y aguacate."
+   },
+   "t3-crevette-avocat": {
+    "n": "Gamba aguacate",
+    "t": "2 conos de nori rellenos de arroz, gamba y aguacate."
+   },
+   "t4-concombre-avocat": {
+    "n": "Pepino aguacate",
+    "t": "2 conos de nori rellenos de arroz, pepino y aguacate."
+   },
+   "m33-saumon": {
+    "n": "Salmón",
+    "t": "6 maki de salmón, enrollados en hoja de nori."
+   },
+   "m34-thon": {
+    "n": "Atún",
+    "t": "6 maki de atún, enrollados en hoja de nori."
+   },
+   "m35-anguille": {
+    "n": "Anguila",
+    "t": "6 maki de anguila a la parrilla."
+   },
+   "m36-saumon-cheese-ou-saumon-avocat": {
+    "n": "Salmón cheese o salmón aguacate",
+    "t": "6 maki a elegir: salmón cheese o salmón aguacate."
+   },
+   "m37-radis-marines": {
+    "n": "Rábanos encurtidos",
+    "t": "6 maki de rábano amarillo encurtido, suave y crujiente."
+   },
+   "m38-thon-cuit": {
+    "n": "Atún cocido",
+    "t": "6 maki de atún cocido."
+   },
+   "m39-cheese": {
+    "n": "Cheese",
+    "t": "6 maki de queso crema."
+   },
+   "m40-concombre": {
+    "n": "Pepino",
+    "t": "6 maki de pepino, frescos y crujientes."
+   },
+   "m41-avocat": {
+    "n": "Aguacate",
+    "t": "6 maki de aguacate."
+   },
+   "m6-printemps-saumon-avocat": {
+    "n": "Primavera salmón aguacate",
+    "t": "6 rollitos primavera en papel de arroz: salmón, aguacate y ensalada crujiente."
+   },
+   "m7-printemps-thon-avocat": {
+    "n": "Primavera atún aguacate",
+    "t": "6 rollitos primavera en papel de arroz: atún, aguacate y ensalada crujiente."
+   },
+   "m8-printemps-thon-cuit-avocat": {
+    "n": "Primavera atún cocido aguacate",
+    "t": "6 rollitos primavera en papel de arroz: atún cocido, aguacate y ensalada crujiente."
+   },
+   "m10-printemps-concombre-avocat": {
+    "n": "Primavera pepino aguacate",
+    "t": "6 rollitos primavera en papel de arroz: pepino, aguacate y ensalada crujiente."
+   },
+   "m11-printemps-avocat-cheese": {
+    "n": "Primavera aguacate cheese",
+    "t": "6 rollitos primavera en papel de arroz: aguacate, queso crema y ensalada crujiente."
+   },
+   "m12-printemps-tempura-crevette-avocat": {
+    "n": "Primavera tempura de gamba aguacate",
+    "t": "6 rollitos primavera en papel de arroz: gamba en tempura, aguacate y ensalada crujiente."
+   },
+   "m1-roll-cheese": {
+    "n": "Roll cheese",
+    "t": "6 piezas envueltas en una loncha de salmón, con corazón de queso crema."
+   },
+   "m2-roll-saumon": {
+    "n": "Roll salmón",
+    "t": "Rolls envueltos en una loncha de salmón, con corazón de salmón."
+   },
+   "m3-roll-cheese-avocat": {
+    "n": "Roll cheese aguacate",
+    "t": "Rolls envueltos en una loncha de salmón, con corazón de queso crema y aguacate."
+   },
+   "m4-roll-avocat": {
+    "n": "Roll aguacate",
+    "t": "Rolls envueltos en una loncha de salmón, con corazón de aguacate."
+   },
+   "m5-roll-ciboulette": {
+    "n": "Roll cebollino",
+    "t": "Rolls envueltos en una loncha de salmón, corazón de queso crema, espolvoreados con cebollino."
+   },
+   "m13-saumon": {
+    "n": "Salmón",
+    "t": "6 rolls completamente blancos, sin nori, rellenos de salmón."
+   },
+   "m14-saumon-cheese": {
+    "n": "Salmón cheese",
+    "t": "6 rolls completamente blancos, sin nori, rellenos de salmón y queso crema."
+   },
+   "m15-cheese": {
+    "n": "Cheese",
+    "t": "6 rolls completamente blancos, sin nori, rellenos de queso crema."
+   },
+   "m16-avocat": {
+    "n": "Aguacate",
+    "t": "6 rolls completamente blancos, sin nori, rellenos de aguacate."
+   },
+   "y1-boulettes-de-poulet": {
+    "n": "Albóndigas de pollo",
+    "t": "2 brochetas de albóndigas de pollo a la parrilla y lacadas."
+   },
+   "y2-poulet": {
+    "n": "Pollo",
+    "t": "2 brochetas de pollo a la parrilla y lacado."
+   },
+   "y3-aile-de-poulet": {
+    "n": "Ala de pollo",
+    "t": "2 brochetas de alas de pollo a la parrilla y lacadas."
+   },
+   "y4-buf": {
+    "n": "Ternera",
+    "t": "2 brochetas de ternera a la parrilla y lacada."
+   },
+   "y5-buf-au-fromage": {
+    "n": "Ternera con queso",
+    "t": "3 brochetas de ternera enrollada alrededor de un corazón de queso fundente."
+   },
+   "y6-saumon": {
+    "n": "Salmón",
+    "t": "2 brochetas de salmón a la parrilla."
+   },
+   "y7-courgette": {
+    "n": "Calabacín",
+    "t": "2 brochetas de calabacín a la parrilla."
+   },
+   "y8-thon": {
+    "n": "Atún",
+    "t": "2 brochetas de atún a la parrilla."
+   },
+   "box-a-partager": {
+    "n": "Box para compartir",
+    "t": "Para 2, en un barco de madera: 12 sashimi y 8 sushi variados, 4 futomaki, 4 maki de salmón y 4 maki de atún."
+   },
+   "box-sakura": {
+    "n": "Box Sakura",
+    "t": "Para 3, en un barco de madera: 10 sashimi y 10 sushi variados, y 24 maki (crujiente de salmón y aguacate, california de gamba en tempura y aguacate, royal de salmón y aguacate, primavera de salmón y aguacate)."
+   },
+   "box-duo": {
+    "n": "Box dúo",
+    "t": "Para 2, en un barco de madera: 12 sashimi y 8 sushi variados, 8 california de salmón y aguacate, 4 maki de salmón y 4 maki de atún."
+   },
+   "bento-sushi": {
+    "n": "Bento sushi",
+    "t": "Cofre para llevar: sushi de salmón, california, edamame, ensalada de col y arroz."
+   },
+   "bento-sashimi": {
+    "n": "Bento sashimi",
+    "t": "Cofre para llevar: sashimi de salmón y atún, ensalada de col, rábano encurtido y arroz."
+   },
+   "bento-brochettes": {
+    "n": "Bento brochetas",
+    "t": "Cofre para llevar: brochetas yakitori, ensalada de col, rábano encurtido y arroz."
+   },
+   "bento-gyoza": {
+    "n": "Bento gyoza",
+    "t": "Cofre para llevar: gyoza a la plancha, albóndigas de pollo, ensalada de col y arroz."
+   },
+   "d4-litchi": {
+    "n": "Lichi",
+    "t": "Lichis en almíbar ligero, servidos bien fríos."
+   },
+   "d6-perle-de-coco": {
+    "n": "Perla de coco",
+    "t": "Bolas de arroz glutinoso cocidas al vapor, rebozadas en coco."
+   },
+   "d5-nougat": {
+    "n": "Turrón",
+    "t": "Turrón chino de sésamo, crujiente."
+   },
+   "coca-cola": {
+    "n": "Coca-Cola",
+    "t": "Lata bien fría."
+   },
+   "coca-cola-zero": {
+    "n": "Coca-Cola zero",
+    "t": "Lata bien fría, sin azúcares."
+   },
+   "orangina": {
+    "n": "Orangina",
+    "t": "La pequeña botella redonda, bien fría."
+   },
+   "ice-tea": {
+    "n": "Ice tea",
+    "t": "Lata de Fuze Tea de melocotón, bien fría."
+   },
+   "jus-de-fruits": {
+    "n": "Zumo de frutas",
+    "t": "Un vaso de zumo de frutas bien frío."
+   },
+   "asahi-tsingtao-33-cl": {
+    "n": "Asahi / Tsingtao 33 cl",
+    "t": "A elegir: Asahi Super Dry, la rubia japonesa, o Tsingtao, la rubia china. Botella de 33 cl bien fría."
+   }
+  }
+ }
+}
